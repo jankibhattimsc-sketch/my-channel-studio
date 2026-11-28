@@ -18,6 +18,34 @@
   },
   "books": [
     {
+      "id": "bk-1795910145846-bde3",
+      "title": "MY FIRST A TO Z ALPHABET TRACING BOOK",
+      "subtitle": "26 Fun Single-Dot Letter & Phonics Tracing Worksheets for Kids (A to Z)",
+      "learningGoal": "26 Fun Single-Dot Letter & Phonics Tracing Worksheets for Kids (A to Z)",
+      "ageGroup": "3-6",
+      "category": "Alphabet & Phonics",
+      "learningNeed": "Single-Dot Letter Tracing & Phonics",
+      "skillArea": "Handwriting & Phonics",
+      "pages": 27,
+      "mrp": 149,
+      "price": 0,
+      "paymentLink": "",
+      "description": "Help children build confidence and early learning skills with MY FIRST A TO Z ALPHABET TRACING BOOK. Thoughtfully designed printable A4 sheets with large clear guides, friendly illustrations, and distraction-free spacing for home and classroom practice.",
+      "highlights": [
+        "26 Print-Ready A4 PDF Worksheets",
+        "Ages 3-6 Years Friendly Progression",
+        "Crisp Vector Lines & Ink-Friendly Layout",
+        "Supports Fine Motor Control & Calm Focus"
+      ],
+      "coverUrl": "/uploads/covers/cover_1795910145845_b521.svg",
+      "pdfFile": "book_1795910145838_1ec7.pdf",
+      "samplePdfFile": "sample_1795910145841_bcfc.pdf",
+      "published": true,
+      "featured": false,
+      "salesCount": 0,
+      "createdAt": "2026-11-28T23:55:45.846Z"
+    },
+    {
       "id": "bk-1795794465665-a72e",
       "title": "MY FIRST NUMBER TRACING BOOK",
       "subtitle": "Fun Number Tracing Activities for Little Hands!",

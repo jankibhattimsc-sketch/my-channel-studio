@@ -30,19 +30,91 @@ function findHeadlessBrowser() {
 }
 
 const ALPHABET_BANK = [
-  { letter: 'A', word: 'Apple', color: '#EF4444', iconSvg: '<circle cx="40" cy="44" r="24" fill="#EF4444" stroke="#991B1B" stroke-width="3"/><path d="M40 20 C40 12, 48 10, 52 14" stroke="#78350F" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="18" rx="9" ry="5" fill="#22C55E" transform="rotate(-20 48 18)"/><circle cx="32" cy="40" r="3" fill="#1E293B"/><circle cx="46" cy="40" r="3" fill="#1E293B"/><path d="M34 48 Q39 53 44 48" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
-  { letter: 'B', word: 'Ball', color: '#3B82F6', iconSvg: '<circle cx="40" cy="40" r="25" fill="#FDE047" stroke="#1E293B" stroke-width="3"/><path d="M22 22 Q40 40 22 58" stroke="#EF4444" stroke-width="5" fill="none"/><path d="M58 22 Q40 40 58 58" stroke="#3B82F6" stroke-width="5" fill="none"/><circle cx="40" cy="40" r="25" fill="none" stroke="#1E293B" stroke-width="3"/>' },
-  { letter: 'C', word: 'Cat', color: '#F59E0B', iconSvg: '<polygon points="20,28 24,10 36,22" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/><polygon points="60,28 56,10 44,22" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/><circle cx="40" cy="42" r="22" fill="#FED7AA" stroke="#9A3412" stroke-width="3"/><circle cx="32" cy="39" r="3.2" fill="#1E293B"/><circle cx="48" cy="39" r="3.2" fill="#1E293B"/><polygon points="40,44 37,48 43,48" fill="#EC4899"/><path d="M35 51 Q40 55 45 51" stroke="#9A3412" stroke-width="2.2" fill="none"/>' },
-  { letter: 'D', word: 'Duck', color: '#10B981', iconSvg: '<ellipse cx="42" cy="48" rx="22" ry="16" fill="#FDE047" stroke="#CA8A04" stroke-width="2.8"/><circle cx="30" cy="28" r="13" fill="#FDE047" stroke="#CA8A04" stroke-width="2.8"/><polygon points="18,28 8,32 18,35" fill="#F97316" stroke="#C2410C" stroke-width="2"/><circle cx="26" cy="26" r="2.8" fill="#1E293B"/>' },
-  { letter: 'E', word: 'Egg', color: '#8B5CF6', iconSvg: '<ellipse cx="40" cy="42" rx="20" ry="26" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/><path d="M22 40 Q31 32 40 40 T58 40" stroke="#F472B6" stroke-width="3" fill="none"/><circle cx="34" cy="28" r="3.5" fill="#60A5FA"/><circle cx="46" cy="52" r="3.5" fill="#34D399"/>' },
-  { letter: 'F', word: 'Fish', color: '#06B6D4', iconSvg: '<polygon points="56,40 70,26 70,54" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/><ellipse cx="36" cy="40" rx="23" ry="16" fill="#38BDF8" stroke="#0369A1" stroke-width="3"/><circle cx="24" cy="36" r="3" fill="#1E293B"/><path d="M22 45 Q28 49 33 45" stroke="#0369A1" stroke-width="2.4" fill="none"/>' },
-  { letter: 'G', word: 'Grapes', color: '#7C3AED', iconSvg: '<path d="M40 12 L40 22" stroke="#78350F" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="30" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="48" cy="30" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="28" cy="44" r="8" fill="#9333EA" stroke="#6B21A8" stroke-width="2.2"/><circle cx="40" cy="44" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="52" cy="44" r="8" fill="#9333EA" stroke="#6B21A8" stroke-width="2.2"/><circle cx="40" cy="58" r="8" fill="#7E22CE" stroke="#581C87" stroke-width="2.2"/>' },
-  { letter: 'H', word: 'House', color: '#EC4899', iconSvg: '<polygon points="40,12 14,34 66,34" fill="#FB7185" stroke="#BE123C" stroke-width="2.8"/><rect x="20" y="34" width="40" height="30" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.8"/><rect x="34" y="44" width="12" height="20" rx="2" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2"/>' },
-  { letter: 'I', word: 'Ice Cream', color: '#F43F5E', iconSvg: '<polygon points="26,38 54,38 40,68" fill="#FBBF24" stroke="#B45309" stroke-width="2.6"/><circle cx="40" cy="28" r="15" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.6"/><circle cx="40" cy="14" r="5" fill="#EF4444"/>' },
-  { letter: 'J', word: 'Jellyfish', color: '#6366F1', iconSvg: '<path d="M20 38 A20 20 0 0 1 60 38 Z" fill="#C084FC" stroke="#7E22CE" stroke-width="2.8"/><path d="M26 38 Q22 52 28 64 M36 38 Q32 52 38 64 M46 38 Q50 52 44 64 M54 38 Q58 52 52 64" stroke="#A855F7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="30" r="2.6" fill="#1E293B"/><circle cx="46" cy="30" r="2.6" fill="#1E293B"/>' },
-  { letter: 'K', word: 'Kite', color: '#14B8A6', iconSvg: '<polygon points="40,10 64,34 40,58 16,34" fill="#FBBF24" stroke="#0F766E" stroke-width="3"/><line x1="40" y1="10" x2="40" y2="58" stroke="#0F766E" stroke-width="2"/><line x1="16" y1="34" x2="64" y2="34" stroke="#0F766E" stroke-width="2"/><path d="M40 58 Q48 64 40 70" stroke="#EF4444" stroke-width="3" fill="none"/>' },
-  { letter: 'L', word: 'Lion', color: '#EA580C', iconSvg: '<circle cx="40" cy="40" r="26" fill="#F97316" stroke="#9A3412" stroke-width="2.8"/><circle cx="40" cy="40" r="18" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/><circle cx="34" cy="37" r="2.8" fill="#1E293B"/><circle cx="46" cy="37" r="2.8" fill="#1E293B"/><polygon points="40,42 37,46 43,46" fill="#9A3412"/><path d="M34 49 Q40 53 46 49" stroke="#9A3412" stroke-width="2" fill="none"/>' }
+  { letter: 'A', word: 'Apple', color: '#EF4444', phonics: 'A says /æ/ as in Apple', iconSvg: '<circle cx="40" cy="44" r="24" fill="#EF4444" stroke="#991B1B" stroke-width="3"/><path d="M40 20 C40 12, 48 10, 52 14" stroke="#78350F" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="18" rx="9" ry="5" fill="#22C55E" transform="rotate(-20 48 18)"/><circle cx="32" cy="40" r="3" fill="#1E293B"/><circle cx="46" cy="40" r="3" fill="#1E293B"/><path d="M34 48 Q39 53 44 48" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  { letter: 'B', word: 'Ball', color: '#3B82F6', phonics: 'B says /b/ as in Ball', iconSvg: '<circle cx="40" cy="40" r="25" fill="#FDE047" stroke="#1E293B" stroke-width="3"/><path d="M22 22 Q40 40 22 58" stroke="#EF4444" stroke-width="5" fill="none"/><path d="M58 22 Q40 40 58 58" stroke="#3B82F6" stroke-width="5" fill="none"/><circle cx="40" cy="40" r="25" fill="none" stroke="#1E293B" stroke-width="3"/>' },
+  { letter: 'C', word: 'Cat', color: '#F59E0B', phonics: 'C says /k/ as in Cat', iconSvg: '<polygon points="20,28 24,10 36,22" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/><polygon points="60,28 56,10 44,22" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/><circle cx="40" cy="42" r="22" fill="#FED7AA" stroke="#9A3412" stroke-width="3"/><circle cx="32" cy="39" r="3.2" fill="#1E293B"/><circle cx="48" cy="39" r="3.2" fill="#1E293B"/><polygon points="40,44 37,48 43,48" fill="#EC4899"/><path d="M35 51 Q40 55 45 51" stroke="#9A3412" stroke-width="2.2" fill="none"/>' },
+  { letter: 'D', word: 'Duck', color: '#10B981', phonics: 'D says /d/ as in Duck', iconSvg: '<ellipse cx="42" cy="48" rx="22" ry="16" fill="#FDE047" stroke="#CA8A04" stroke-width="2.8"/><circle cx="30" cy="28" r="13" fill="#FDE047" stroke="#CA8A04" stroke-width="2.8"/><polygon points="18,28 8,32 18,35" fill="#F97316" stroke="#C2410C" stroke-width="2"/><circle cx="26" cy="26" r="2.8" fill="#1E293B"/>' },
+  { letter: 'E', word: 'Elephant', color: '#6366F1', phonics: 'E says /e/ as in Elephant', iconSvg: '<circle cx="42" cy="42" r="22" fill="#CBD5E1" stroke="#475569" stroke-width="2.6"/><circle cx="26" cy="40" r="14" fill="#E2E8F0" stroke="#475569" stroke-width="2.4"/><path d="M18 42 C12 42, 10 54, 18 56" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="36" r="2.8" fill="#1E293B"/>' },
+  { letter: 'F', word: 'Fish', color: '#06B6D4', phonics: 'F says /f/ as in Fish', iconSvg: '<polygon points="56,40 70,26 70,54" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/><ellipse cx="36" cy="40" rx="23" ry="16" fill="#38BDF8" stroke="#0369A1" stroke-width="3"/><circle cx="24" cy="36" r="3" fill="#1E293B"/><path d="M22 45 Q28 49 33 45" stroke="#0369A1" stroke-width="2.4" fill="none"/>' },
+  { letter: 'G', word: 'Grapes', color: '#7C3AED', phonics: 'G says /g/ as in Grapes', iconSvg: '<path d="M40 12 L40 22" stroke="#78350F" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="30" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="48" cy="30" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="28" cy="44" r="8" fill="#9333EA" stroke="#6B21A8" stroke-width="2.2"/><circle cx="40" cy="44" r="8" fill="#A855F7" stroke="#6B21A8" stroke-width="2.2"/><circle cx="52" cy="44" r="8" fill="#9333EA" stroke="#6B21A8" stroke-width="2.2"/><circle cx="40" cy="58" r="8" fill="#7E22CE" stroke="#581C87" stroke-width="2.2"/>' },
+  { letter: 'H', word: 'House', color: '#EC4899', phonics: 'H says /h/ as in House', iconSvg: '<polygon points="40,12 14,34 66,34" fill="#FB7185" stroke="#BE123C" stroke-width="2.8"/><rect x="20" y="34" width="40" height="30" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.8"/><rect x="34" y="44" width="12" height="20" rx="2" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2"/>' },
+  { letter: 'I', word: 'Ice Cream', color: '#F43F5E', phonics: 'I says /aɪ/ as in Ice Cream', iconSvg: '<polygon points="26,38 54,38 40,68" fill="#FBBF24" stroke="#B45309" stroke-width="2.6"/><circle cx="40" cy="28" r="15" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.6"/><circle cx="40" cy="14" r="5" fill="#EF4444"/>' },
+  { letter: 'J', word: 'Jellyfish', color: '#8B5CF6', phonics: 'J says /dʒ/ as in Jellyfish', iconSvg: '<path d="M20 38 A20 20 0 0 1 60 38 Z" fill="#C084FC" stroke="#7E22CE" stroke-width="2.8"/><path d="M26 38 Q22 52 28 64 M36 38 Q32 52 38 64 M46 38 Q50 52 44 64 M54 38 Q58 52 52 64" stroke="#A855F7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="30" r="2.6" fill="#1E293B"/><circle cx="46" cy="30" r="2.6" fill="#1E293B"/>' },
+  { letter: 'K', word: 'Kite', color: '#14B8A6', phonics: 'K says /k/ as in Kite', iconSvg: '<polygon points="40,10 64,34 40,58 16,34" fill="#FBBF24" stroke="#0F766E" stroke-width="3"/><line x1="40" y1="10" x2="40" y2="58" stroke="#0F766E" stroke-width="2"/><line x1="16" y1="34" x2="64" y2="34" stroke="#0F766E" stroke-width="2"/><path d="M40 58 Q48 64 40 70" stroke="#EF4444" stroke-width="3" fill="none"/>' },
+  { letter: 'L', word: 'Lion', color: '#EA580C', phonics: 'L says /l/ as in Lion', iconSvg: '<circle cx="40" cy="40" r="26" fill="#F97316" stroke="#9A3412" stroke-width="2.8"/><circle cx="40" cy="40" r="18" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/><circle cx="34" cy="37" r="2.8" fill="#1E293B"/><circle cx="46" cy="37" r="2.8" fill="#1E293B"/><polygon points="40,42 37,46 43,46" fill="#9A3412"/><path d="M34 49 Q40 53 46 49" stroke="#9A3412" stroke-width="2" fill="none"/>' },
+  { letter: 'M', word: 'Mango', color: '#EAB308', phonics: 'M says /m/ as in Mango', iconSvg: '<ellipse cx="40" cy="44" rx="20" ry="25" fill="#FBBF24" stroke="#D97706" stroke-width="2.8" transform="rotate(-15 40 44)"/><ellipse cx="48" cy="38" rx="8" ry="12" fill="#F43F5E" opacity="0.65" transform="rotate(-15 48 38)"/><path d="M38 18 Q40 10 46 10" stroke="#78350F" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="14" rx="7" ry="4" fill="#22C55E"/>' },
+  { letter: 'N', word: 'Nest', color: '#A16207', phonics: 'N says /n/ as in Nest', iconSvg: '<ellipse cx="40" cy="50" rx="28" ry="14" fill="#B45309" stroke="#78350F" stroke-width="2.6"/><ellipse cx="32" cy="38" rx="7" ry="10" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2"/><ellipse cx="48" cy="38" rx="7" ry="10" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2"/>' },
+  { letter: 'O', word: 'Orange', color: '#F97316', phonics: 'O says /ɒ/ as in Orange', iconSvg: '<circle cx="40" cy="44" r="24" fill="#FB923C" stroke="#C2410C" stroke-width="2.8"/><path d="M40 20 Q42 12 48 12" stroke="#78350F" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="14" rx="7" ry="4" fill="#22C55E"/><circle cx="32" cy="40" r="3" fill="#1E293B"/><circle cx="46" cy="40" r="3" fill="#1E293B"/><path d="M34 48 Q39 53 44 48" stroke="#1E293B" stroke-width="2.2" fill="none"/>' },
+  { letter: 'P', word: 'Pencil', color: '#3B82F6', phonics: 'P says /p/ as in Pencil', iconSvg: '<polygon points="36,12 44,12 44,52 36,52" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/><polygon points="36,52 44,52 40,64" fill="#FED7AA" stroke="#9A3412" stroke-width="2"/><polygon points="38,59 42,59 40,64" fill="#1E293B"/><rect x="36" y="8" width="8" height="6" fill="#F472B6" stroke="#DB2777" stroke-width="1.8"/>' },
+  { letter: 'Q', word: 'Queen', color: '#D97706', phonics: 'Q says /kw/ as in Queen', iconSvg: '<polygon points="20,48 60,48 56,26 48,38 40,22 32,38 24,26" fill="#FACC15" stroke="#B45309" stroke-width="2.6"/><circle cx="24" cy="24" r="3" fill="#EF4444"/><circle cx="40" cy="20" r="3" fill="#3B82F6"/><circle cx="56" cy="24" r="3" fill="#22C55E"/><circle cx="40" cy="56" r="14" fill="#FED7AA" stroke="#B45309" stroke-width="2"/>' },
+  { letter: 'R', word: 'Rainbow', color: '#EC4899', phonics: 'R says /r/ as in Rainbow', iconSvg: '<path d="M16 52 A24 24 0 0 1 64 52" fill="none" stroke="#EF4444" stroke-width="5"/><path d="M22 52 A18 18 0 0 1 58 52" fill="none" stroke="#FBBF24" stroke-width="5"/><path d="M28 52 A12 12 0 0 1 52 52" fill="none" stroke="#22C55E" stroke-width="5"/><path d="M34 52 A6 6 0 0 1 46 52" fill="none" stroke="#3B82F6" stroke-width="5"/>' },
+  { letter: 'S', word: 'Sun', color: '#F59E0B', phonics: 'S says /s/ as in Sun', iconSvg: '<circle cx="40" cy="40" r="18" fill="#FDE047" stroke="#EA580C" stroke-width="2.6"/><g stroke="#F59E0B" stroke-width="3" stroke-linecap="round"><line x1="40" y1="12" x2="40" y2="17"/><line x1="40" y1="63" x2="40" y2="68"/><line x1="12" y1="40" x2="17" y2="40"/><line x1="63" y1="40" x2="68" y2="40"/><line x1="20" y1="20" x2="24" y2="24"/><line x1="56" y1="56" x2="60" y2="60"/><line x1="20" y1="60" x2="24" y2="56"/><line x1="56" y1="24" x2="60" y2="20"/></g><circle cx="34" cy="38" r="2.5" fill="#1E293B"/><circle cx="46" cy="38" r="2.5" fill="#1E293B"/><path d="M35 44 Q40 48 45 44" stroke="#1E293B" stroke-width="2" fill="none"/>' },
+  { letter: 'T', word: 'Tree', color: '#15803D', phonics: 'T says /t/ as in Tree', iconSvg: '<rect x="36" y="44" width="8" height="24" rx="2" fill="#78350F" stroke="#451A03" stroke-width="2"/><circle cx="40" cy="32" r="22" fill="#22C55E" stroke="#15803D" stroke-width="2.6"/><circle cx="30" cy="26" r="14" fill="#4ADE80" opacity="0.6"/>' },
+  { letter: 'U', word: 'Umbrella', color: '#7C3AED', phonics: 'U says /ʌ/ as in Umbrella', iconSvg: '<path d="M16 42 A24 24 0 0 1 64 42 Z" fill="#8B5CF6" stroke="#5B21B6" stroke-width="2.8"/><line x1="40" y1="14" x2="40" y2="18" stroke="#5B21B6" stroke-width="3"/><line x1="40" y1="42" x2="40" y2="58" stroke="#5B21B6" stroke-width="3"/><path d="M40 58 C40 64, 32 64, 32 58" fill="none" stroke="#5B21B6" stroke-width="3" stroke-linecap="round"/>' },
+  { letter: 'V', word: 'Van', color: '#0284C7', phonics: 'V says /v/ as in Van', iconSvg: '<rect x="14" y="28" width="46" height="26" rx="6" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5"/><rect x="42" y="32" width="14" height="12" rx="2" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.8"/><circle cx="25" cy="54" r="6" fill="#1E293B"/><circle cx="50" cy="54" r="6" fill="#1E293B"/>' },
+  { letter: 'W', word: 'Watermelon', color: '#E11D48', phonics: 'W says /w/ as in Watermelon', iconSvg: '<path d="M16 34 A24 24 0 0 0 64 34 Z" fill="#EF4444" stroke="#15803D" stroke-width="4"/><circle cx="28" cy="40" r="2" fill="#1E293B"/><circle cx="40" cy="44" r="2" fill="#1E293B"/><circle cx="52" cy="40" r="2" fill="#1E293B"/>' },
+  { letter: 'X', word: 'Xylophone', color: '#9333EA', phonics: 'X says /ks/ as in Xylophone', iconSvg: '<rect x="18" y="18" width="10" height="42" rx="3" fill="#EF4444"/><rect x="30" y="22" width="10" height="38" rx="3" fill="#FACC15"/><rect x="42" y="26" width="10" height="34" rx="3" fill="#3B82F6"/><rect x="54" y="30" width="10" height="30" rx="3" fill="#22C55E"/>' },
+  { letter: 'Y', word: 'Yo-yo', color: '#DB2777', phonics: 'Y says /j/ as in Yo-yo', iconSvg: '<circle cx="36" cy="42" r="20" fill="#EC4899" stroke="#9D174D" stroke-width="2.8"/><circle cx="36" cy="42" r="10" fill="#F472B6"/><path d="M36 22 Q48 12 40 6" stroke="#475569" stroke-width="2.5" fill="none"/>' },
+  { letter: 'Z', word: 'Zebra', color: '#334155', phonics: 'Z says /z/ as in Zebra', iconSvg: '<ellipse cx="40" cy="42" rx="24" ry="18" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6"/><path d="M28 26 L32 40 M38 24 L40 42 M48 26 L46 40" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="38" r="2.8" fill="#1E293B"/>' }
 ];
+
+const SINGLE_DOT_ALPHA_UPPER = {
+  A: 'M 14 54 L 32 9 L 50 54 M 21 38 L 43 38',
+  B: 'M 18 9 L 18 54 M 18 9 C 42 9, 42 31, 18 31 M 18 31 C 44 31, 44 54, 18 54',
+  C: 'M 48 18 C 38 8, 16 12, 16 31.5 C 16 51, 38 55, 48 45',
+  D: 'M 18 9 L 18 54 M 18 9 C 46 9, 46 54, 18 54',
+  E: 'M 46 9 L 18 9 L 18 54 L 46 54 M 18 31.5 L 39 31.5',
+  F: 'M 46 9 L 18 9 L 18 54 M 18 31.5 L 39 31.5',
+  G: 'M 48 18 C 38 8, 16 12, 16 31.5 C 16 51, 38 55, 48 45 L 48 33 L 34 33',
+  H: 'M 18 9 L 18 54 M 46 9 L 46 54 M 18 31.5 L 46 31.5',
+  I: 'M 22 9 L 42 9 M 32 9 L 32 54 M 22 54 L 42 54',
+  J: 'M 24 9 L 44 9 M 36 9 L 36 42 C 36 55, 18 55, 18 44',
+  K: 'M 18 9 L 18 54 M 44 12 L 19 34 L 46 54',
+  L: 'M 19 9 L 19 54 L 46 54',
+  M: 'M 14 54 L 14 9 L 32 35 L 50 9 L 50 54',
+  N: 'M 18 54 L 18 9 L 46 54 L 46 9',
+  O: 'M 32 9 C 15 9, 15 54, 32 54 C 49 54, 49 9, 32 9 Z',
+  P: 'M 18 54 L 18 9 L 36 9 C 46 9, 46 33, 36 33 L 18 33',
+  Q: 'M 32 9 C 15 9, 15 54, 32 54 C 49 54, 49 9, 32 9 Z M 38 42 L 50 54',
+  R: 'M 18 54 L 18 9 L 36 9 C 46 9, 46 31.5, 36 31.5 L 18 31.5 M 33 31.5 L 47 54',
+  S: 'M 45 18 C 41 9, 19 8, 19 22 C 19 34, 45 31, 45 43 C 45 56, 19 56, 17 45',
+  T: 'M 14 9 L 50 9 M 32 9 L 32 54',
+  U: 'M 18 9 L 18 39 C 18 54, 46 54, 46 39 L 46 9',
+  V: 'M 14 9 L 32 54 L 50 9',
+  W: 'M 12 9 L 22 54 L 32 26 L 42 54 L 52 9',
+  X: 'M 16 9 L 48 54 M 48 9 L 16 54',
+  Y: 'M 16 9 L 32 31.5 L 48 9 M 32 31.5 L 32 54',
+  Z: 'M 16 9 L 48 9 L 16 54 L 48 54'
+};
+
+const SINGLE_DOT_ALPHA_LOWER = {
+  a: 'M 42 24 L 42 54 M 42 34 C 42 22, 19 22, 19 39 C 19 54, 42 54, 42 39',
+  b: 'M 18 9 L 18 54 M 18 40 C 18 24, 44 24, 44 39 C 44 54, 18 54, 18 40',
+  c: 'M 43 30 C 37 23, 19 23, 19 39 C 19 54, 37 54, 43 47',
+  d: 'M 44 9 L 44 54 M 44 40 C 44 24, 18 24, 18 39 C 18 54, 44 54, 44 40',
+  e: 'M 18 39 L 44 39 C 44 23, 19 23, 19 39 C 19 54, 42 54, 44 47',
+  f: 'M 38 9 C 26 9, 26 21, 26 29 L 26 54 M 18 25 L 36 25',
+  g: 'M 43 25 L 43 54 C 43 67, 19 67, 19 57 M 43 36 C 43 24, 19 24, 19 39 C 19 54, 43 54, 43 39',
+  h: 'M 18 9 L 18 54 M 18 34 C 24 23, 44 23, 44 37 L 44 54',
+  i: 'M 31 16 L 31 17.5 M 31 26 L 31 54',
+  j: 'M 36 16 L 36 17.5 M 36 26 L 36 56 C 36 68, 18 68, 18 58',
+  k: 'M 18 9 L 18 54 M 42 25 L 20 40 L 42 54',
+  l: 'M 31 9 L 31 54',
+  m: 'M 14 25 L 14 54 M 14 35 C 18 23, 32 23, 32 37 L 32 54 M 32 35 C 36 23, 50 23, 50 37 L 50 54',
+  n: 'M 18 25 L 18 54 M 18 35 C 24 23, 44 23, 44 37 L 44 54',
+  o: 'M 32 24 C 18 24, 18 54, 32 54 C 46 54, 46 24, 32 24 Z',
+  p: 'M 18 25 L 18 67 M 18 38 C 18 24, 44 24, 44 39 C 44 54, 18 54, 18 38',
+  q: 'M 44 25 L 44 67 M 44 38 C 44 24, 18 24, 18 39 C 18 54, 44 54, 44 38',
+  r: 'M 20 25 L 20 54 M 20 35 C 26 23, 42 23, 42 28',
+  s: 'M 40 29 C 36 23, 22 21, 22 30 C 22 40, 42 38, 42 47 C 42 56, 24 56, 20 49',
+  t: 'M 28 12 L 28 49 C 28 55, 36 55, 40 51 M 18 24 L 38 24',
+  u: 'M 18 25 L 18 43 C 18 54, 44 54, 44 43 L 44 25 M 44 39 L 44 54',
+  v: 'M 16 25 L 32 54 L 48 25',
+  w: 'M 12 25 L 22 54 L 32 36 L 42 54 L 52 25',
+  x: 'M 18 25 L 44 54 M 44 25 L 18 54',
+  y: 'M 16 25 L 32 46 M 46 25 L 24 67',
+  z: 'M 18 25 L 44 25 L 18 54 L 44 54'
+};
 
 const NUMBER_WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
@@ -457,38 +529,119 @@ function buildLineTracingContent(variant = 0) {
 
 function buildAlphabetContent(idx = 0) {
   const item = ALPHABET_BANK[idx % ALPHABET_BANK.length];
-  const pair = `${item.letter}${item.letter.toLowerCase()}`;
-  const dottedRow = (txt) => `
-    <div style="position:relative; height:96px; border-top:2px solid #94A3B8; border-bottom:2px solid #94A3B8; background:#FFFFFF; display:flex; align-items:center; justify-content:space-around; padding:0 16px;">
-      <div style="position:absolute; left:0; right:0; top:50%; border-top:2px dashed #CBD5E1;"></div>
-      <svg viewBox="0 0 620 84" width="100%" height="84" style="position:relative; z-index:2;">
-        <text x="38" y="64" font-family="Nunito Sans, Arial Rounded MT Bold, sans-serif" font-size="68" font-weight="900" fill="${item.color}" opacity="0.9">${escHtml(txt)}</text>
-        ${[160, 275, 390, 505].map(x => `
-          <text x="${x}" y="64" font-family="Nunito Sans, Arial Rounded MT Bold, sans-serif" font-size="68" font-weight="900" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="4 4">${escHtml(txt)}</text>
-        `).join('')}
+  const letterUpper = item.letter;
+  const letterLower = item.letter.toLowerCase();
+  const upperPath = SINGLE_DOT_ALPHA_UPPER[letterUpper] || SINGLE_DOT_ALPHA_UPPER.A;
+  const lowerPath = SINGLE_DOT_ALPHA_LOWER[letterLower] || SINGLE_DOT_ALPHA_LOWER.a;
+
+  const cols = [128, 218, 308, 398, 488, 578];
+
+  // Ruled 3-Line Handwriting Guideline: Blue Top, Dashed Midline, Red Baseline
+  const ruledLineSvg = (innerContent) => `
+    <div style="position:relative; height:80px; background:#FFFFFF; border-radius:12px; border:1px solid #E2E8F0; padding:2px 10px; display:flex; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+      <svg viewBox="0 0 670 76" width="100%" height="76" preserveAspectRatio="xMidYMid meet" style="display:block;">
+        <!-- Top Guideline (Cap height) -->
+        <line x1="8" y1="12" x2="662" y2="12" stroke="#93C5FD" stroke-width="1.8"/>
+        <!-- Midline (Dashed) -->
+        <line x1="8" y1="38" x2="662" y2="38" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <!-- Baseline (Solid red) -->
+        <line x1="8" y1="62" x2="662" y2="62" stroke="#F87171" stroke-width="2"/>
+        ${innerContent}
       </svg>
     </div>
   `;
+
+  // Row 1: Uppercase letters (1 solid color model + 6 single-dot letters)
+  const row1 = ruledLineSvg(`
+    <g transform="translate(30, 4) scale(1.05)">
+      <path d="${upperPath}" fill="none" stroke="${item.color}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    ${cols.map(cx => `
+      <g transform="translate(${cx}, 4) scale(1.05)">
+        <path d="${upperPath}" fill="none" stroke="#475569" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
+      </g>
+    `).join('')}
+  `);
+
+  // Row 2: Lowercase letters (1 solid color model + 6 single-dot letters)
+  const row2 = ruledLineSvg(`
+    <g transform="translate(30, 4) scale(1.05)">
+      <path d="${lowerPath}" fill="none" stroke="${item.color}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    ${cols.map(cx => `
+      <g transform="translate(${cx}, 4) scale(1.05)">
+        <path d="${lowerPath}" fill="none" stroke="#475569" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
+      </g>
+    `).join('')}
+  `);
+
+  // Row 3: Pairs Aa Aa Aa Aa Aa (Single dots)
+  const pairCols = [28, 160, 292, 424, 556];
+  const row3 = ruledLineSvg(`
+    ${pairCols.map((cx, i) => `
+      <g transform="translate(${cx}, 4) scale(1.05)">
+        <path d="${upperPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 4 : 3.8}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.5"'}/>
+      </g>
+      <g transform="translate(${cx + 46}, 4) scale(1.05)">
+        <path d="${lowerPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 4 : 3.8}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.5"'}/>
+      </g>
+    `).join('')}
+  `);
+
+  // Row 4: Word Tracing in Single Dots with letter spacing
+  const wordLetters = item.word.toUpperCase().split('');
+  const wordSpacing = Math.min(76, Math.floor(460 / Math.max(wordLetters.length, 1)));
+  const wordStartX = 90;
+  const row4 = ruledLineSvg(`
+    <text x="24" y="44" font-family="'Nunito Sans', Arial, sans-serif" font-size="16" font-weight="900" fill="${item.color}">WORD:</text>
+    ${wordLetters.map((ch, i) => {
+      const p = SINGLE_DOT_ALPHA_UPPER[ch] || '';
+      return p ? `
+        <g transform="translate(${wordStartX + (i * wordSpacing)}, 4) scale(1.05)">
+          <path d="${p}" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
+        </g>
+      ` : '';
+    }).join('')}
+  `);
+
   return `
-    <div style="display:flex; flex-direction:column; gap:18px; height:100%; justify-content:space-between;">
-      <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:18px; align-items:center; background:#F8FAFC; border:2px solid #E2E8F0; border-radius:20px; padding:18px 24px;">
-        <div>
-          <div style="font-size:15px; font-weight:800; color:#64748B; text-transform:uppercase; margin-bottom:4px;">Letter of the Page</div>
-          <svg viewBox="0 0 280 120" width="100%" height="120">
-            <text x="16" y="102" font-family="Nunito Sans, sans-serif" font-size="112" font-weight="900" fill="#EFF6FF" stroke="${item.color}" stroke-width="4" stroke-dasharray="8 6">${escHtml(pair)}</text>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:12px;">
+      <!-- Hero Card: Big Letters + Cute Illustration -->
+      <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; align-items:center; background:#F8FAFC; border:2.5px solid #E2E8F0; border-radius:20px; padding:12px 18px;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px; background:#FFFFFF; border-radius:16px; padding:8px 14px; border:2px solid ${item.color}33;">
+          <svg viewBox="0 0 130 76" width="130" height="76">
+            <g transform="translate(4, 4) scale(1.15)">
+              <path d="${upperPath}" fill="none" stroke="${item.color}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(68, 4) scale(1.15)">
+              <path d="${lowerPath}" fill="none" stroke="${item.color}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
           </svg>
+          <div style="font-size:26px; font-weight:900; color:${item.color}; letter-spacing:1px;">${item.letter}${item.letter.toLowerCase()}</div>
         </div>
-        <div style="text-align:center; background:#FFFFFF; border-radius:18px; padding:14px; border:2px solid #E2E8F0;">
-          <svg viewBox="0 0 80 80" width="96" height="96">${item.iconSvg}</svg>
-          <div style="font-size:24px; font-weight:900; color:${item.color}; margin-top:4px;">${escHtml(item.letter)} is for ${escHtml(item.word)}</div>
+        <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border-radius:16px; padding:10px 14px; border:2px solid #E2E8F0;">
+          <svg viewBox="0 0 80 80" width="68" height="68" style="flex-shrink:0;">${item.iconSvg}</svg>
+          <div>
+            <div style="font-size:21px; font-weight:900; color:#1E293B; line-height:1.2;">
+              <span style="color:${item.color}; font-size:25px;">${item.letter}</span> is for <b>${item.word}</b>
+            </div>
+            <div style="font-size:12px; font-weight:700; color:#64748B; margin-top:3px;">
+              ${item.phonics}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <div style="font-size:15px; font-weight:800; color:#334155;">Trace the Uppercase &amp; Lowercase Letters:</div>
-        ${dottedRow(item.letter)}
-        ${dottedRow(item.letter.toLowerCase())}
-        ${dottedRow(pair)}
+      <!-- Single-Dot Ruled Tracing Lines -->
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:13px; font-weight:800; color:#475569; display:flex; justify-content:space-between;">
+          <span>Trace Uppercase <b>${item.letter}</b> &bull; Lowercase <b>${item.letter.toLowerCase()}</b> &bull; Word <b>${item.word}</b>:</span>
+          <span style="color:#10B981;">● Single-Dot Guides</span>
+        </div>
+        ${row1}
+        ${row2}
+        ${row3}
+        ${row4}
       </div>
     </div>
   `;
@@ -755,8 +908,9 @@ async function generateWorksheetPack({
   const cleanTopic = isGenericShortcut
     ? `Best Kids Learning & Tracing Activity Workbook (Ages ${ageGroup})`
     : rawTopic;
-  const totalPages = Math.max(1, Math.min(20, Number(pageCount) || 10));
   const style = inferWorksheetStyle(cleanTopic, worksheetType);
+  const defaultPageCount = (style === 'alphabet') ? 26 : 10;
+  const totalPages = Math.max(1, Math.min(60, Number(pageCount) || defaultPageCount));
   const putCoverInPdf = typeof includeCoverInPdf === 'boolean'
     ? includeCoverInPdf
     : totalPages > 1;
@@ -773,8 +927,9 @@ async function generateWorksheetPack({
     }
   }
 
-  const bookTitle = aiSeo?.title || cleanTopic;
-  const bookSubtitle = aiSeo?.subtitle || `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`;
+  const isAlphaTheme = style === 'alphabet';
+  const bookTitle = aiSeo?.title || (isAlphaTheme && /alphabet|a to z|a-z|kidsworksheet/i.test(cleanTopic) ? 'MY FIRST A TO Z ALPHABET TRACING BOOK' : cleanTopic);
+  const bookSubtitle = aiSeo?.subtitle || (isAlphaTheme ? '26 Fun Single-Dot Letter & Phonics Tracing Worksheets for Kids (A to Z)' : `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`);
   const bookDescription = aiSeo?.description || `Help children build confidence and early learning skills with ${bookTitle}. Thoughtfully designed printable A4 sheets with large clear guides, friendly illustrations, and distraction-free spacing for home and classroom practice.`;
   const highlights = Array.isArray(aiSeo?.highlights) && aiSeo.highlights.length
     ? aiSeo.highlights.slice(0, 5)
@@ -806,7 +961,7 @@ async function generateWorksheetPack({
     `);
   }
 
-  const sheetTotal = style === 'tracing_1_to_10' ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
+  const sheetTotal = (style === 'tracing_1_to_10' || style === 'alphabet') ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
   const mixSequence = ['line_tracing', 'alphabet', 'numbers', 'shapes_matching', 'math_addition', 'coloring', 'emotions'];
   for (let idx = 0; idx < sheetTotal; idx++) {
     const p = hasCoverPage ? idx + 2 : idx + 1;
@@ -816,10 +971,12 @@ async function generateWorksheetPack({
     if (activeKind === 'tracing_1_to_10') {
       const traceNum = (idx % 10) + 1;
       frame = pageFrame(p, pdfTotal, `Number ${traceNum} Tracing`, `Trace number ${traceNum} carefully over the single dots along every line!`, '', buildFullPage1to10TracingContent(idx));
+    } else if (activeKind === 'alphabet') {
+      const alphaIdx = idx % ALPHABET_BANK.length;
+      const alphaItem = ALPHABET_BANK[alphaIdx];
+      frame = pageFrame(p, pdfTotal, `Letter ${alphaItem.letter} Tracing`, `Trace the uppercase & lowercase letter ${alphaItem.letter} over single dots!`, alphaItem.color, buildAlphabetContent(alphaIdx));
     } else if (activeKind === 'line_tracing') {
       frame = pageFrame(p, pdfTotal, 'Line Tracing', 'Follow the dotted paths slowly with your crayon or pencil!', '#397BB5', buildLineTracingContent(idx));
-    } else if (activeKind === 'alphabet') {
-      frame = pageFrame(p, pdfTotal, 'Alphabet Tracing', 'Say the letter sound aloud, color the picture, and trace each line!', '#2563EB', buildAlphabetContent(idx));
     } else if (activeKind === 'numbers') {
       frame = pageFrame(p, pdfTotal, 'Number Practice', 'Count each picture aloud, check the Ten-Frame, and trace carefully!', '#EA580C', buildNumberContent(idx + 1));
     } else if (activeKind === 'shapes_matching') {
@@ -935,8 +1092,22 @@ function exportWorkbookToPdf(fullPrintableHtml, fileSlug = 'kids_worksheet') {
     fs.writeFileSync(tmpHtml, fullPrintableHtml, 'utf8');
     execFileSync(
       browser,
-      ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${outPdf}`, `file:///${tmpHtml.replace(/\\/g, '/')}`],
-      { timeout: 30000 }
+      [
+        '--headless=new',
+        '--disable-gpu',
+        '--no-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-background-networking',
+        '--disable-component-update',
+        '--disable-extensions',
+        '--disable-sync',
+        '--disable-default-apps',
+        '--disable-features=OptimizationGuideModelDownloading,OptimizationHints',
+        '--no-pdf-header-footer',
+        `--print-to-pdf=${outPdf}`,
+        `file:///${tmpHtml.replace(/\\/g, '/')}`
+      ],
+      { timeout: 60000 }
     );
     const pdfBuffer = fs.readFileSync(outPdf);
     return {

@@ -1,9 +1,9 @@
 import { copyToClipboard } from '../utils/clipboard.js?v=90.0';
 
 const PRESET_TOPICS = [
-  { label: '🔢 1 to 10 Single-Dots (1 Page Each)', topic: 'Single-Line Single-Dots Number Tracing 1 to 10 (One Number Per Page)', type: 'tracing_1_to_10', age: '4-6', need: 'Fine Motor Skills', pages: 10 },
-  { label: '1️⃣ Number 1-10 + Ten Frames', topic: 'Number Tracing 1 to 10 & Ten Frames Counting', type: 'numbers', age: '4-6', need: 'Early Learning', pages: 8 },
-  { label: '🔤 Alphabet Tracing A-Z', topic: 'Alphabet Tracing A to Z Phonics Pack', type: 'alphabet', age: '4-6', need: 'Early Learning', pages: 8 },
+  { label: '🔤 A to Z Single-Dots (26 Letters)', topic: 'Single-Dot A to Z Alphabet Tracing Book (26 Letters A through Z)', type: 'alphabet', age: '3-6', need: 'Early Learning & Phonics', pages: 26 },
+  { label: '🔢 1 to 10 Single-Dots (10 Numbers)', topic: 'Single-Line Single-Dots Number Tracing 1 to 10 (One Number Per Page)', type: 'tracing_1_to_10', age: '3-5', need: 'Fine Motor Skills', pages: 10 },
+  { label: '1️⃣ Number 1-10 + Ten Frames', topic: 'Number Tracing 1 to 10 & Ten Frames Counting', type: 'numbers', age: '4-6', need: 'Early Learning', pages: 10 },
   { label: '✏️ Pre-Writing Lines', topic: 'Pre-Writing Lines, Loops & Zigzag Tracing', type: 'line_tracing', age: '2-5', need: 'Fine Motor Skills', pages: 5 },
   { label: '🔺 Shape Matching', topic: 'Visual Shape & Shadow Matching Game', type: 'shapes_matching', age: '2-5', need: 'Autism Support', pages: 5 },
   { label: '➕ Picture Addition Math', topic: 'Visual Picture Addition & Counting Math', type: 'math_addition', age: '6-8', need: 'ADHD Activities', pages: 8 },
@@ -113,6 +113,14 @@ export async function renderKidsWorksheet(container) {
               style="padding: 10px 14px; border-radius: 10px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.35); color: #7dd3fc; font-weight: 700; text-decoration: none; font-size: 13px;">
               🌐 Live Store જુઓ
             </a>
+            <a href="https://special-kids-worksheets.onrender.com/admin" target="_blank" rel="noopener"
+              style="padding: 10px 14px; border-radius: 10px; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.5); color: #c7d2fe; font-weight: 700; text-decoration: none; font-size: 13px;">
+              🔐 Cloud Admin Store (PIN: 1234)
+            </a>
+            <a href="http://localhost:5050/admin" target="_blank" rel="noopener"
+              style="padding: 10px 14px; border-radius: 10px; background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.5); color: #6ee7b7; font-weight: 700; text-decoration: none; font-size: 13px;">
+              💻 Local Admin Store (Port 5050)
+            </a>
           </div>
         </div>
       </div>
@@ -146,15 +154,15 @@ export async function renderKidsWorksheet(container) {
           <div>
             <label for="kw-type" style="display: block; font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">📚 Worksheet Style</label>
             <select id="kw-type" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13.5px;">
-              <option value="auto">🌟 Auto Best Mix (Balanced Pack)</option>
-              <option value="tracing_1_to_10">🔢 1 to 10 Single-Dots (1 Number Per Page)</option>
+              <option value="alphabet" selected>🔤 A to Z Single-Dots (1 Letter Per Page, 26 Sheets)</option>
+              <option value="tracing_1_to_10">🔢 1 to 10 Single-Dots (1 Number Per Page, 10 Sheets)</option>
               <option value="numbers">1️⃣ Number Tracing & Ten-Frames</option>
-              <option value="alphabet">🔤 Alphabet Tracing & Phonics</option>
               <option value="line_tracing">✏️ Pre-Writing Line Tracing</option>
               <option value="shapes_matching">🔺 Visual Shape Matching</option>
               <option value="math_addition">➕ Picture Addition Math</option>
               <option value="coloring">🦁 Bold Animal Coloring</option>
               <option value="emotions">😊 Emotions & Social Skills</option>
+              <option value="auto">🌟 Auto Best Mix (Balanced Pack)</option>
             </select>
           </div>
 
@@ -162,7 +170,7 @@ export async function renderKidsWorksheet(container) {
             <label for="kw-age" style="display: block; font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">👶 Age Group</label>
             <select id="kw-age" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13.5px;">
               <option value="2-5">2-5 Years (Toddler / Pre-K)</option>
-              <option value="4-6" selected>4-6 Years (Kindergarten)</option>
+              <option value="3-6" selected>3-6 Years (Preschool / Kindergarten)</option>
               <option value="6-8">6-8 Years (Early Primary)</option>
               <option value="8-10+">8-10+ Years (Skill Booster)</option>
             </select>
@@ -171,12 +179,11 @@ export async function renderKidsWorksheet(container) {
           <div>
             <label for="kw-pages" style="display: block; font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">📄 Total Pages</label>
             <select id="kw-pages" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13.5px;">
-              <option value="1">1 Page (Single Full Sheet)</option>
-              <option value="5">5 Pages (Quick Starter)</option>
-              <option value="8" selected>8 Pages (Best Standard Pack)</option>
-              <option value="10">10 Pages (Full Workbook)</option>
-              <option value="12">12 Pages (Mega Pack)</option>
-              <option value="15">15 Pages (Complete Edition)</option>
+              <option value="26" selected>26 Pages (A to Z Full Letters)</option>
+              <option value="10">10 Pages (1 to 10 Numbers)</option>
+              <option value="8">8 Pages (Starter Pack)</option>
+              <option value="5">5 Pages (Mini Pack)</option>
+              <option value="1">1 Page (Single Sheet)</option>
             </select>
           </div>
 
@@ -295,6 +302,13 @@ export async function renderKidsWorksheet(container) {
               🚀 Live Store પર Publish કરો
             </button>
             <div id="kw-publish-status" style="margin-top: 10px; font-size: 13px; color: #fbcfe8;"></div>
+            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(148,163,184,0.25); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11.5px;">
+              <span style="color: #94a3b8;">Admin PIN: <b style="color: #fde047;">1234</b></span>
+              <div style="display: flex; gap: 10px;">
+                <a href="https://special-kids-worksheets.onrender.com/admin" target="_blank" rel="noopener" style="color: #a5b4fc; text-decoration: underline; font-weight: 700;">🔐 Cloud Admin</a>
+                <a href="http://localhost:5050/admin" target="_blank" rel="noopener" style="color: #6ee7b7; text-decoration: underline; font-weight: 700;">💻 Local Admin</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
