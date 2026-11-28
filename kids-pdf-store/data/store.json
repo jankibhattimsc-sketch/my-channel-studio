@@ -10,6 +10,8 @@
     "defaultPaymentLink": "",
     "razorpayKeyId": "",
     "razorpayKeySecret": "",
+    "adsenseClientId": "",
+    "adsenseSlotId": "",
     "deliveryMode": "auto_utr",
     "adminPin": "1234",
     "maxDownloadsPerOrder": 5

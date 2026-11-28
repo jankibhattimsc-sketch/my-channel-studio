@@ -146,67 +146,15 @@ function buildCoverSvg({ title, ageGroup, learningNeed, pageCount, style }) {
 
   const rainbowArtUri = getRainbowKidsCoverArtDataUri();
   if (rainbowArtUri) {
-    const fredokaUri = getFredokaFontDataUri();
-    const fontFaceRule = fredokaUri
-      ? `<style>@font-face { font-family: 'FredokaBook'; src: url('${fredokaUri}') format('woff2'); font-weight: 600 700; }</style>`
-      : '';
-    const kidsFont = fredokaUri ? "'FredokaBook', 'Comic Sans MS', cursive, sans-serif" : "'Comic Sans MS', 'Trebuchet MS', sans-serif";
-
-    const render3DLetter = (ch, x, y, rot, frontHex, sideHex, fontSize = 130) => {
-      const steps = [7, 6, 5, 4, 3, 2, 1].map((d) => `
-        <text x="${d}" y="${d}" font-family="${kidsFont}" font-size="${fontSize}" font-weight="700"
-          fill="${sideHex}" stroke="${sideHex}" stroke-width="2" stroke-linejoin="round" text-anchor="middle">${ch}</text>
-      `).join('');
-      return `
-        <g transform="translate(${x}, ${y}) rotate(${rot})">
-          ${steps}
-          <text x="0" y="0" font-family="${kidsFont}" font-size="${fontSize}" font-weight="700"
-            fill="${frontHex}" stroke="${sideHex}" stroke-width="2" stroke-linejoin="round" style="paint-order: stroke;" text-anchor="middle">${ch}</text>
-        </g>
-      `;
-    };
-
-    const is1to10 = style === 'tracing_1_to_10' || style === 'numbers';
-    const cloudTopLine = is1to10
-      ? '1 TO 10'
-      : (style === 'alphabet' ? 'ALPHABET' : (style === 'coloring' ? 'COLORING' : 'KIDS FUN'));
-    const cloudMidLine = (style === 'coloring') ? 'ACTIVITY' : 'TRACING';
-    const cloudBotLine = 'BOOK';
-
     return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780">
   <defs>
-    ${fontFaceRule}
     <clipPath id="rainbowCoverClip">
-      <rect x="0" y="0" width="600" height="780"/>
+      <rect x="0" y="0" width="600" height="780" rx="16"/>
     </clipPath>
   </defs>
-
   <g clip-path="url(#rainbowCoverClip)">
     <image href="${rainbowArtUri}" x="0" y="0" width="600" height="780" preserveAspectRatio="xMidYMid slice"/>
   </g>
-
-  <!-- Giant Colorful 3D-Extruded KIDS Banner Across Top Sky -->
-  ${render3DLetter('K', 132, 142, -9, '#FFD400', '#A21CAF', 132)}
-
-  <!-- Tall Red Pillar / Crayon Block "I" -->
-  <g transform="translate(226, 40)">
-    <rect x="6" y="6" width="38" height="104" rx="4" fill="#9F1239"/>
-    <rect x="0" y="0" width="38" height="104" rx="4" fill="#EF4444" stroke="#9F1239" stroke-width="1.8"/>
-    <rect x="11" y="14" width="16" height="76" rx="2" fill="#FB7185" opacity="0.55"/>
-    <line x1="2" y1="11" x2="36" y2="11" stroke="#FDA4AF" stroke-width="2.5"/>
-    <line x1="2" y1="93" x2="36" y2="93" stroke="#FDA4AF" stroke-width="2.5"/>
-  </g>
-
-  ${render3DLetter('D', 348, 140, -2, '#9333EA', '#581C87', 134)}
-  ${render3DLetter('S', 468, 144, 6, '#EC4899', '#831843', 132)}
-
-  <!-- Bold Royal-Blue Title Centered Cleanly Inside White Cloud -->
-  <text x="300" y="518" font-family="${kidsFont}" font-size="30" font-weight="700" letter-spacing="1.5"
-    fill="#E11D48" text-anchor="middle">${escHtml(cloudTopLine)}</text>
-  <text x="300" y="574" font-family="${kidsFont}" font-size="54" font-weight="700" letter-spacing="1"
-    fill="#1D4ED8" text-anchor="middle">${escHtml(cloudMidLine)}</text>
-  <text x="300" y="628" font-family="${kidsFont}" font-size="54" font-weight="700" letter-spacing="1.5"
-    fill="#1D4ED8" text-anchor="middle">${escHtml(cloudBotLine)}</text>
 </svg>`;
   }
 

@@ -562,7 +562,7 @@ export async function renderKidsWorksheet(container) {
           category: currentPack.category,
           learningNeed: currentPack.learningNeed,
           skillArea: currentPack.skillArea,
-          pages: `${currentPack.pagesHtml.length} Printable A4 Pages`,
+          pages: currentPack.pagesHtml.length,
           price: Number(priceEl.value || 0),
           mrp: Number(priceEl.value || 0) > 0 ? Math.round(Number(priceEl.value) * 1.5) : 149,
           description: currentPack.description,
@@ -575,8 +575,9 @@ export async function renderKidsWorksheet(container) {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Store publish failed');
       }
-      const slug = data.book?.slug ? `${storeUrl.replace(/\/+$/, '')}/book/${data.book.slug}` : storeUrl;
-      publishStatusEl.innerHTML = `✅ Live Store પર Publish થઈ ગઈ! <a href="${escapeHtml(slug)}" target="_blank" rel="noopener" style="color:#6ee7b7; font-weight:800; text-decoration:underline;">Store પર જુઓ ↗</a>`;
+      const bookRef = data.book?.slug || data.book?.id;
+      const liveBookUrl = bookRef ? `${storeUrl.replace(/\/+$/, '')}/book/${bookRef}` : storeUrl;
+      publishStatusEl.innerHTML = `✅ Live Store પર Publish થઈ ગઈ! <a href="${escapeHtml(liveBookUrl)}" target="_blank" rel="noopener" style="color:#6ee7b7; font-weight:800; text-decoration:underline;">Store પર જુઓ ↗</a>`;
     } catch (err) {
       publishStatusEl.innerHTML = `<span style="color:#fca5a5;">❌ ${escapeHtml(err.message)}</span>`;
     } finally {
