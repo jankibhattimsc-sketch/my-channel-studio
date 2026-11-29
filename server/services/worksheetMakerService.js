@@ -3,6 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const openaiService = require('./openaiService');
+const { COLORING_CONCEPTS } = require('./coloringBooksData');
 
 const BASE_ROOT = path.join(__dirname, '..', '..');
 const DOWNLOAD_DIR = path.join(BASE_ROOT, 'public', 'download');
@@ -139,7 +140,11 @@ function inferWorksheetStyle(topic = '', explicitType = 'auto') {
   if (t.includes('alphabet') || t.includes('a-z') || t.includes('abc') || t.includes('letter')) return 'alphabet_capital';
   if (t.includes('number') || t.includes('count') || t.includes('1-10') || t.includes('1 to 10')) return 'numbers';
   if (t.includes('add') || t.includes('math') || t.includes('sum')) return 'math_addition';
-  if (t.includes('color') || t.includes('colour') || t.includes('animal')) return 'coloring';
+  if (t.includes('fruit')) return 'coloring_fruits';
+  if (t.includes('vehicle') || t.includes('car') || t.includes('transport')) return 'coloring_vehicles';
+  if (t.includes('vegetable') || t.includes('veggie') || t.includes('nature') || t.includes('flower')) return 'coloring_vegetables';
+  if (t.includes('animal')) return 'coloring_animals';
+  if (t.includes('color') || t.includes('colour')) return 'coloring_fruits';
   if (t.includes('shape') || t.includes('match')) return 'shapes_matching';
   if (t.includes('emotion') || t.includes('feel') || t.includes('social')) return 'emotions';
   if (t.includes('line') || t.includes('pre-writing') || t.includes('pencil')) return 'line_tracing';
@@ -728,52 +733,48 @@ function buildMathAdditionContent(variant = 0) {
   `;
 }
 
-function buildColoringContent(variant = 0) {
-  const drawings = [
-    {
-      label: 'Happy Lion',
-      svg: `
-        <circle cx="220" cy="210" r="145" fill="#FFFFFF" stroke="#1E293B" stroke-width="7" stroke-dasharray="16 8"/>
-        <circle cx="220" cy="210" r="105" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <circle cx="145" cy="128" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <circle cx="295" cy="128" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <circle cx="182" cy="192" r="13" fill="#1E293B"/><circle cx="258" cy="192" r="13" fill="#1E293B"/>
-        <circle cx="186" cy="187" r="4" fill="#FFFFFF"/><circle cx="262" cy="187" r="4" fill="#FFFFFF"/>
-        <polygon points="220,218 202,240 238,240" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
-        <path d="M188 258 Q220 286 252 258" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
-      `
-    },
-    {
-      label: 'Friendly Whale',
-      svg: `
-        <path d="M80 245 C80 140, 260 130, 325 225 C345 255, 385 230, 405 185 C425 225, 415 280, 365 290 C310 302, 275 305, 190 305 C115 305, 80 285, 80 245 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <circle cx="142" cy="222" r="11" fill="#1E293B"/><circle cx="145" cy="218" r="3.5" fill="#FFFFFF"/>
-        <path d="M125 260 Q165 280 205 260" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
-        <path d="M210 145 Q195 95 160 100 M210 145 Q235 90 265 102" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
-        <path d="M40 340 Q95 315 150 340 T260 340 T370 340 T440 340" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
-      `
-    },
-    {
-      label: 'Space Rocket',
-      svg: `
-        <path d="M220 55 C285 115, 295 235, 265 305 L175 305 C145 235, 155 115, 220 55 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <polygon points="172,225 118,305 175,285" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <polygon points="268,225 322,305 265,285" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <circle cx="220" cy="172" r="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
-        <path d="M192 305 Q220 390 248 305" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
-        <polygon points="95,110 104,132 128,134 110,149 115,172 95,160 75,172 80,149 62,134 86,132" fill="#FFFFFF" stroke="#1E293B" stroke-width="4.5"/>
-        <polygon points="348,95 356,115 378,117 361,131 366,152 348,141 330,152 335,131 318,117 340,115" fill="#FFFFFF" stroke="#1E293B" stroke-width="4.5"/>
-      `
-    }
-  ];
-  const d = drawings[variant % drawings.length];
+function buildColoringContent(variant = 0, conceptKey = 'coloring_fruits') {
+  const concept = COLORING_CONCEPTS[conceptKey] || COLORING_CONCEPTS.coloring_fruits;
+  const item = concept.items[variant % concept.items.length];
+  const coloredRefSvg = item.svg(true);
+  const outlineSvg = item.svg(false);
+  const swatchesHtml = (item.swatches || []).map(s => `
+    <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:#FFFFFF; border:1.5px solid #CBD5E1; font-size:12px; font-weight:800; color:#334155;">
+      <span style="width:14px; height:14px; border-radius:50%; background:${s.hex}; border:1.5px solid #1E293B; display:inline-block;"></span>
+      ${escHtml(s.name)}
+    </span>
+  `).join('');
+
   return `
-    <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%;">
-      <div style="width:100%; flex:1; display:flex; align-items:center; justify-content:center; border:2px dashed #CBD5E1; border-radius:22px; background:#FFFFFF; padding:12px;">
-        <svg viewBox="0 0 440 400" width="92%" height="410">${d.svg}</svg>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; gap:10px;">
+      <!-- Top Color Reference Box: Colored Picture + Color Swatches -->
+      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; background:#F8FAFC; border:2px solid #CBD5E1; border-radius:18px; padding:10px 16px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:94px; height:84px; background:#FFFFFF; border:2px solid ${concept.accent}44; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:4px; flex-shrink:0;">
+            <svg viewBox="0 0 400 360" width="84" height="76">${coloredRefSvg}</svg>
+          </div>
+          <div>
+            <div style="font-size:15px; font-weight:900; color:${concept.accent}; text-transform:uppercase; letter-spacing:0.5px;">
+              🎨 Color Guide: ${escHtml(item.label)}
+            </div>
+            <div style="font-size:12.5px; font-weight:700; color:#475569; margin:2px 0 6px;">
+              Look at the colored picture and fill the same colors below!
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${swatchesHtml}
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="margin-top:14px; font-size:28px; font-weight:900; color:#1E293B; letter-spacing:4px; border:2px solid #E2E8F0; border-radius:14px; padding:10px 28px; background:#F8FAFC;">
-        ${escHtml(d.label.toUpperCase())}
+
+      <!-- Large Bold B&W Outline Canvas for Coloring -->
+      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; border:2.5px dashed #94A3B8; border-radius:22px; background:#FFFFFF; padding:8px;">
+        <svg viewBox="0 0 400 360" width="90%" height="100%" style="max-height:390px;">${outlineSvg}</svg>
+      </div>
+
+      <!-- Bottom Word Label -->
+      <div style="font-size:24px; font-weight:900; color:#1E293B; letter-spacing:5px; border:2px solid #E2E8F0; border-radius:14px; padding:6px 28px; background:#F8FAFC;">
+        ${escHtml(item.label.toUpperCase())}
       </div>
     </div>
   `;
@@ -821,7 +822,8 @@ async function generateWorksheetPack({
     : rawTopic;
   const style = inferWorksheetStyle(cleanTopic, worksheetType);
   const isAlphaTheme = style === 'alphabet' || style === 'alphabet_capital' || style === 'alphabet_small';
-  const defaultPageCount = isAlphaTheme ? 26 : 10;
+  const coloringConcept = COLORING_CONCEPTS[style] || (style === 'coloring' ? COLORING_CONCEPTS.coloring_fruits : null);
+  const defaultPageCount = isAlphaTheme ? 26 : (coloringConcept ? coloringConcept.items.length : 10);
   const totalPages = Math.max(1, Math.min(60, Number(pageCount) || defaultPageCount));
   const putCoverInPdf = typeof includeCoverInPdf === 'boolean'
     ? includeCoverInPdf
@@ -845,8 +847,16 @@ async function generateWorksheetPack({
   const defaultAlphaSub = style === 'alphabet_small'
     ? '26 Fun Single-Dot Small Letters (a to z) Tracing Worksheets for Kids'
     : '26 Fun Single-Dot Capital Letters (A to Z) Tracing Worksheets for Kids';
-  const bookTitle = aiSeo?.title || (isAlphaTheme && /alphabet|a to z|a-z|capital|small|kidsworksheet/i.test(cleanTopic) ? defaultAlphaTitle : cleanTopic);
-  const bookSubtitle = aiSeo?.subtitle || (isAlphaTheme ? defaultAlphaSub : `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`);
+  const bookTitle = aiSeo?.title || (
+    coloringConcept
+      ? coloringConcept.bookTitle
+      : (isAlphaTheme && /alphabet|a to z|a-z|capital|small|kidsworksheet/i.test(cleanTopic) ? defaultAlphaTitle : cleanTopic)
+  );
+  const bookSubtitle = aiSeo?.subtitle || (
+    coloringConcept
+      ? coloringConcept.bookSubtitle
+      : (isAlphaTheme ? defaultAlphaSub : `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`)
+  );
   const bookDescription = aiSeo?.description || `Help children build confidence and early learning skills with ${bookTitle}. Thoughtfully designed printable A4 sheets with large clear guides, friendly illustrations, and distraction-free spacing for home and classroom practice.`;
   const highlights = Array.isArray(aiSeo?.highlights) && aiSeo.highlights.length
     ? aiSeo.highlights.slice(0, 5)
@@ -878,8 +888,8 @@ async function generateWorksheetPack({
     `);
   }
 
-  const sheetTotal = (style === 'tracing_1_to_10' || isAlphaTheme) ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
-  const mixSequence = ['line_tracing', 'alphabet_capital', 'numbers', 'shapes_matching', 'math_addition', 'coloring', 'emotions'];
+  const sheetTotal = (style === 'tracing_1_to_10' || isAlphaTheme || Boolean(coloringConcept)) ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
+  const mixSequence = ['line_tracing', 'alphabet_capital', 'numbers', 'shapes_matching', 'math_addition', 'coloring_fruits', 'emotions'];
   for (let idx = 0; idx < sheetTotal; idx++) {
     const p = hasCoverPage ? idx + 2 : idx + 1;
     const pdfTotal = hasCoverPage ? sheetTotal + 1 : sheetTotal;
@@ -905,8 +915,11 @@ async function generateWorksheetPack({
       frame = pageFrame(p, pdfTotal, 'Shape Matching', 'Look at each colorful shape on the left and draw a line to match!', '#059669', buildShapesMatchingContent(idx));
     } else if (activeKind === 'math_addition') {
       frame = pageFrame(p, pdfTotal, 'Picture Addition', 'Count both picture groups and write the total inside the dashed box!', '#4F46E5', buildMathAdditionContent(idx));
-    } else if (activeKind === 'coloring') {
-      frame = pageFrame(p, pdfTotal, 'Creative Coloring', 'Use your favorite bright crayons to color inside the bold outlines!', '#DB2777', buildColoringContent(idx));
+    } else if (activeKind === 'coloring' || activeKind.startsWith('coloring_')) {
+      const cKey = activeKind === 'coloring' ? 'coloring_fruits' : activeKind;
+      const cObj = COLORING_CONCEPTS[cKey] || COLORING_CONCEPTS.coloring_fruits;
+      const cItem = cObj.items[idx % cObj.items.length];
+      frame = pageFrame(p, pdfTotal, `${cItem.label} Coloring`, `Look at the colored ${cItem.label} at the top and fill the same colors!`, cObj.accent, buildColoringContent(idx, cKey));
     } else {
       frame = pageFrame(p, pdfTotal, 'Feelings & Words', 'Look at each friendly face and trace the emotion word underneath!', '#7C3AED', buildEmotionsContent());
     }

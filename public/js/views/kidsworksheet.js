@@ -8,7 +8,10 @@ const PRESET_TOPICS = [
   { label: '✏️ Pre-Writing Lines', topic: 'Pre-Writing Lines, Loops & Zigzag Tracing', type: 'line_tracing', age: '2-5', need: 'Fine Motor Skills', pages: 5 },
   { label: '🔺 Shape Matching', topic: 'Visual Shape & Shadow Matching Game', type: 'shapes_matching', age: '2-5', need: 'Autism Support', pages: 5 },
   { label: '➕ Picture Addition Math', topic: 'Visual Picture Addition & Counting Math', type: 'math_addition', age: '6-8', need: 'ADHD Activities', pages: 8 },
-  { label: '🦁 Animal Coloring Book', topic: 'Cute Animals Bold Outline Coloring Book', type: 'coloring', age: '2-5', need: 'Fine Motor Skills', pages: 8 },
+  { label: '🍎 Fruits Coloring + Color Guide', topic: 'My First Fruits Coloring Book with Top Color Reference Guide', type: 'coloring_fruits', age: '2-5', need: 'Fine Motor Skills', pages: 10 },
+  { label: '🦁 Animals Coloring + Color Guide', topic: 'My First Animals Coloring Book with Top Color Reference Guide', type: 'coloring_animals', age: '2-5', need: 'Fine Motor Skills', pages: 8 },
+  { label: '🚗 Vehicles Coloring + Color Guide', topic: 'My First Vehicles Coloring Book with Top Color Reference Guide', type: 'coloring_vehicles', age: '3-6', need: 'Fine Motor Skills', pages: 6 },
+  { label: '🥕 Veggies & Nature + Color Guide', topic: 'My First Vegetables & Nature Coloring Book with Color Guide', type: 'coloring_vegetables', age: '3-6', need: 'Early Learning', pages: 6 },
   { label: '😊 Emotions & Social Skills', topic: 'Emotions Recognition & Calm Feelings Pack', type: 'emotions', age: '4-6', need: 'Autism Support', pages: 5 },
   { label: '🌟 All-in-One Special Kids Pack', topic: 'Complete Special Kids Learning Workbook', type: 'auto', age: '4-6', need: 'Autism Support', pages: 8 }
 ];
@@ -162,7 +165,10 @@ export async function renderKidsWorksheet(container) {
               <option value="line_tracing">✏️ Pre-Writing Line Tracing</option>
               <option value="shapes_matching">🔺 Visual Shape Matching</option>
               <option value="math_addition">➕ Picture Addition Math</option>
-              <option value="coloring">🦁 Bold Animal Coloring</option>
+              <option value="coloring_fruits">🍎 Fruits Coloring (with Top Color Guide)</option>
+              <option value="coloring_animals">🦁 Animals Coloring (with Top Color Guide)</option>
+              <option value="coloring_vehicles">🚗 Vehicles Coloring (with Top Color Guide)</option>
+              <option value="coloring_vegetables">🥕 Vegetables & Nature Coloring (Color Guide)</option>
               <option value="emotions">😊 Emotions & Social Skills</option>
               <option value="auto">🌟 Auto Best Mix (Balanced Pack)</option>
             </select>
