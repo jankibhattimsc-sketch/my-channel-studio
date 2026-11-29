@@ -1,7 +1,8 @@
 import { copyToClipboard } from '../utils/clipboard.js?v=90.0';
 
 const PRESET_TOPICS = [
-  { label: '🔤 A to Z Single-Dots (26 Letters)', topic: 'Single-Dot A to Z Alphabet Tracing Book (26 Letters A through Z)', type: 'alphabet', age: '3-6', need: 'Early Learning & Phonics', pages: 26 },
+  { label: '🔠 Capital A to Z Single-Dots (26 Pages)', topic: 'Single-Dot Capital A to Z Alphabet Tracing Book (26 Letters A through Z)', type: 'alphabet_capital', age: '3-6', need: 'Early Learning & Phonics', pages: 26 },
+  { label: '🔡 Small a to z Single-Dots (26 Pages)', topic: 'Single-Dot Small a to z Alphabet Tracing Book (26 Letters a through z)', type: 'alphabet_small', age: '3-6', need: 'Early Learning & Phonics', pages: 26 },
   { label: '🔢 1 to 10 Single-Dots (10 Numbers)', topic: 'Single-Line Single-Dots Number Tracing 1 to 10 (One Number Per Page)', type: 'tracing_1_to_10', age: '3-5', need: 'Fine Motor Skills', pages: 10 },
   { label: '1️⃣ Number 1-10 + Ten Frames', topic: 'Number Tracing 1 to 10 & Ten Frames Counting', type: 'numbers', age: '4-6', need: 'Early Learning', pages: 10 },
   { label: '✏️ Pre-Writing Lines', topic: 'Pre-Writing Lines, Loops & Zigzag Tracing', type: 'line_tracing', age: '2-5', need: 'Fine Motor Skills', pages: 5 },
@@ -154,8 +155,9 @@ export async function renderKidsWorksheet(container) {
           <div>
             <label for="kw-type" style="display: block; font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px;">📚 Worksheet Style</label>
             <select id="kw-type" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13.5px;">
-              <option value="alphabet" selected>🔤 A to Z Single-Dots (1 Letter Per Page, 26 Sheets)</option>
-              <option value="tracing_1_to_10">🔢 1 to 10 Single-Dots (1 Number Per Page, 10 Sheets)</option>
+              <option value="alphabet_capital" selected>🔠 Capital A to Z Single-Dots (26 Sheets)</option>
+              <option value="alphabet_small">🔡 Small a to z Single-Dots (26 Sheets)</option>
+              <option value="tracing_1_to_10">🔢 1 to 10 Single-Dots (10 Sheets)</option>
               <option value="numbers">1️⃣ Number Tracing & Ten-Frames</option>
               <option value="line_tracing">✏️ Pre-Writing Line Tracing</option>
               <option value="shapes_matching">🔺 Visual Shape Matching</option>

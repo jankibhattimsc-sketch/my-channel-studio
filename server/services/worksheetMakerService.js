@@ -88,13 +88,13 @@ const SINGLE_DOT_ALPHA_UPPER = {
 };
 
 const SINGLE_DOT_ALPHA_LOWER = {
-  a: 'M 42 24 L 42 54 M 42 34 C 42 22, 19 22, 19 39 C 19 54, 42 54, 42 39',
-  b: 'M 18 9 L 18 54 M 18 40 C 18 24, 44 24, 44 39 C 44 54, 18 54, 18 40',
+  a: 'M 42 24 L 42 54 M 42 35 C 39 22, 19 22, 19 39 C 19 54, 38 54, 42 44',
+  b: 'M 18 9 L 18 54 M 18 35 C 22 24, 44 24, 44 39 C 44 54, 22 54, 18 44',
   c: 'M 43 30 C 37 23, 19 23, 19 39 C 19 54, 37 54, 43 47',
-  d: 'M 44 9 L 44 54 M 44 40 C 44 24, 18 24, 18 39 C 18 54, 44 54, 44 40',
+  d: 'M 44 9 L 44 54 M 44 35 C 40 24, 18 24, 18 39 C 18 54, 40 54, 44 44',
   e: 'M 18 39 L 44 39 C 44 23, 19 23, 19 39 C 19 54, 42 54, 44 47',
   f: 'M 38 9 C 26 9, 26 21, 26 29 L 26 54 M 18 25 L 36 25',
-  g: 'M 43 25 L 43 54 C 43 67, 19 67, 19 57 M 43 36 C 43 24, 19 24, 19 39 C 19 54, 43 54, 43 39',
+  g: 'M 43 25 L 43 54 C 43 67, 19 67, 19 57 M 43 35 C 40 24, 19 24, 19 39 C 19 54, 39 54, 43 44',
   h: 'M 18 9 L 18 54 M 18 34 C 24 23, 44 23, 44 37 L 44 54',
   i: 'M 31 16 L 31 17.5 M 31 26 L 31 54',
   j: 'M 36 16 L 36 17.5 M 36 26 L 36 56 C 36 68, 18 68, 18 58',
@@ -103,12 +103,12 @@ const SINGLE_DOT_ALPHA_LOWER = {
   m: 'M 14 25 L 14 54 M 14 35 C 18 23, 32 23, 32 37 L 32 54 M 32 35 C 36 23, 50 23, 50 37 L 50 54',
   n: 'M 18 25 L 18 54 M 18 35 C 24 23, 44 23, 44 37 L 44 54',
   o: 'M 32 24 C 18 24, 18 54, 32 54 C 46 54, 46 24, 32 24 Z',
-  p: 'M 18 25 L 18 67 M 18 38 C 18 24, 44 24, 44 39 C 44 54, 18 54, 18 38',
-  q: 'M 44 25 L 44 67 M 44 38 C 44 24, 18 24, 18 39 C 18 54, 44 54, 44 38',
+  p: 'M 18 25 L 18 67 M 18 35 C 22 24, 44 24, 44 39 C 44 54, 22 54, 18 44',
+  q: 'M 44 25 L 44 67 M 44 35 C 40 24, 18 24, 18 39 C 18 54, 40 54, 44 44',
   r: 'M 20 25 L 20 54 M 20 35 C 26 23, 42 23, 42 28',
   s: 'M 40 29 C 36 23, 22 21, 22 30 C 22 40, 42 38, 42 47 C 42 56, 24 56, 20 49',
   t: 'M 28 12 L 28 49 C 28 55, 36 55, 40 51 M 18 24 L 38 24',
-  u: 'M 18 25 L 18 43 C 18 54, 44 54, 44 43 L 44 25 M 44 39 L 44 54',
+  u: 'M 18 25 L 18 43 C 18 54, 44 54, 44 43 L 44 25',
   v: 'M 16 25 L 32 54 L 48 25',
   w: 'M 12 25 L 22 54 L 32 36 L 42 54 L 52 25',
   x: 'M 18 25 L 44 54 M 44 25 L 18 54',
@@ -134,7 +134,9 @@ function inferWorksheetStyle(topic = '', explicitType = 'auto') {
   if ((t.includes('1-10') || t.includes('1 to 10') || t.includes('1_10')) && !t.includes('ten frame') && !t.includes('ten-frame') && !t.includes('math')) {
     return 'tracing_1_to_10';
   }
-  if (t.includes('alphabet') || t.includes('a-z') || t.includes('abc') || t.includes('letter')) return 'alphabet';
+  if (t.includes('small') || t.includes('lowercase')) return 'alphabet_small';
+  if (t.includes('capital') || t.includes('uppercase')) return 'alphabet_capital';
+  if (t.includes('alphabet') || t.includes('a-z') || t.includes('abc') || t.includes('letter')) return 'alphabet_capital';
   if (t.includes('number') || t.includes('count') || t.includes('1-10') || t.includes('1 to 10')) return 'numbers';
   if (t.includes('add') || t.includes('math') || t.includes('sum')) return 'math_addition';
   if (t.includes('color') || t.includes('colour') || t.includes('animal')) return 'coloring';
@@ -527,30 +529,20 @@ function buildLineTracingContent(variant = 0) {
   </div>`;
 }
 
-function buildAlphabetContent(idx = 0) {
+function buildAlphabetContent(idx = 0, caseMode = 'capital') {
   const item = ALPHABET_BANK[idx % ALPHABET_BANK.length];
-  const upperPath = SINGLE_DOT_ALPHA_UPPER[item.letter] || SINGLE_DOT_ALPHA_UPPER.A;
-  const lowerPath = SINGLE_DOT_ALPHA_LOWER[item.letter.toLowerCase()] || SINGLE_DOT_ALPHA_LOWER.a;
+  const isSmall = caseMode === 'small';
+  const letterPath = isSmall
+    ? (SINGLE_DOT_ALPHA_LOWER[item.letter.toLowerCase()] || SINGLE_DOT_ALPHA_LOWER.a)
+    : (SINGLE_DOT_ALPHA_UPPER[item.letter] || SINGLE_DOT_ALPHA_UPPER.A);
 
-  // 8 letters per row, exactly like 1 to 10 single dot tracing!
+  // 8 letters per row, 9 full rows — exact same layout as 1 to 10 single dot tracing!
   const cols = [12, 95, 178, 261, 344, 427, 510, 593];
-  
-  // 9 Full Rows: 5 rows of Uppercase + 4 rows of Lowercase
-  const rowPaths = [
-    upperPath,
-    upperPath,
-    upperPath,
-    upperPath,
-    upperPath,
-    lowerPath,
-    lowerPath,
-    lowerPath,
-    lowerPath
-  ];
+  const rowIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
   return `
     <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:5px;">
-      ${rowPaths.map((letterPath) => `
+      ${rowIndices.map(() => `
         <div style="flex:1; min-height:76px; display:flex; align-items:center; background:#FFFFFF;">
           <svg viewBox="0 0 680 86" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
             <line x1="8" y1="73" x2="672" y2="73" stroke="#94A3B8" stroke-width="2"/>
@@ -828,7 +820,8 @@ async function generateWorksheetPack({
     ? `Best Kids Learning & Tracing Activity Workbook (Ages ${ageGroup})`
     : rawTopic;
   const style = inferWorksheetStyle(cleanTopic, worksheetType);
-  const defaultPageCount = (style === 'alphabet') ? 26 : 10;
+  const isAlphaTheme = style === 'alphabet' || style === 'alphabet_capital' || style === 'alphabet_small';
+  const defaultPageCount = isAlphaTheme ? 26 : 10;
   const totalPages = Math.max(1, Math.min(60, Number(pageCount) || defaultPageCount));
   const putCoverInPdf = typeof includeCoverInPdf === 'boolean'
     ? includeCoverInPdf
@@ -846,9 +839,14 @@ async function generateWorksheetPack({
     }
   }
 
-  const isAlphaTheme = style === 'alphabet';
-  const bookTitle = aiSeo?.title || (isAlphaTheme && /alphabet|a to z|a-z|kidsworksheet/i.test(cleanTopic) ? 'MY FIRST A TO Z ALPHABET TRACING BOOK' : cleanTopic);
-  const bookSubtitle = aiSeo?.subtitle || (isAlphaTheme ? '26 Fun Single-Dot Letter & Phonics Tracing Worksheets for Kids (A to Z)' : `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`);
+  const defaultAlphaTitle = style === 'alphabet_small'
+    ? 'MY FIRST SMALL a TO z TRACING BOOK'
+    : 'MY FIRST CAPITAL A TO Z TRACING BOOK';
+  const defaultAlphaSub = style === 'alphabet_small'
+    ? '26 Fun Single-Dot Small Letters (a to z) Tracing Worksheets for Kids'
+    : '26 Fun Single-Dot Capital Letters (A to Z) Tracing Worksheets for Kids';
+  const bookTitle = aiSeo?.title || (isAlphaTheme && /alphabet|a to z|a-z|capital|small|kidsworksheet/i.test(cleanTopic) ? defaultAlphaTitle : cleanTopic);
+  const bookSubtitle = aiSeo?.subtitle || (isAlphaTheme ? defaultAlphaSub : `Calm, fun printable ${style.replace('_', ' ')} activities for Ages ${ageGroup}`);
   const bookDescription = aiSeo?.description || `Help children build confidence and early learning skills with ${bookTitle}. Thoughtfully designed printable A4 sheets with large clear guides, friendly illustrations, and distraction-free spacing for home and classroom practice.`;
   const highlights = Array.isArray(aiSeo?.highlights) && aiSeo.highlights.length
     ? aiSeo.highlights.slice(0, 5)
@@ -880,8 +878,8 @@ async function generateWorksheetPack({
     `);
   }
 
-  const sheetTotal = (style === 'tracing_1_to_10' || style === 'alphabet') ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
-  const mixSequence = ['line_tracing', 'alphabet', 'numbers', 'shapes_matching', 'math_addition', 'coloring', 'emotions'];
+  const sheetTotal = (style === 'tracing_1_to_10' || isAlphaTheme) ? totalPages : (hasCoverPage ? totalPages - 1 : totalPages);
+  const mixSequence = ['line_tracing', 'alphabet_capital', 'numbers', 'shapes_matching', 'math_addition', 'coloring', 'emotions'];
   for (let idx = 0; idx < sheetTotal; idx++) {
     const p = hasCoverPage ? idx + 2 : idx + 1;
     const pdfTotal = hasCoverPage ? sheetTotal + 1 : sheetTotal;
@@ -890,10 +888,15 @@ async function generateWorksheetPack({
     if (activeKind === 'tracing_1_to_10') {
       const traceNum = (idx % 10) + 1;
       frame = pageFrame(p, pdfTotal, `Number ${traceNum} Tracing`, `Trace number ${traceNum} carefully over the single dots along every line!`, '', buildFullPage1to10TracingContent(idx));
-    } else if (activeKind === 'alphabet') {
+    } else if (activeKind === 'alphabet' || activeKind === 'alphabet_capital') {
       const alphaIdx = idx % ALPHABET_BANK.length;
       const alphaItem = ALPHABET_BANK[alphaIdx];
-      frame = pageFrame(p, pdfTotal, `Letter ${alphaItem.letter} Tracing`, `Trace the uppercase & lowercase letter ${alphaItem.letter} over single dots!`, alphaItem.color, buildAlphabetContent(alphaIdx));
+      frame = pageFrame(p, pdfTotal, `Capital ${alphaItem.letter} Tracing`, `Trace capital letter ${alphaItem.letter} carefully over the single dots along every line!`, alphaItem.color, buildAlphabetContent(alphaIdx, 'capital'));
+    } else if (activeKind === 'alphabet_small') {
+      const alphaIdx = idx % ALPHABET_BANK.length;
+      const alphaItem = ALPHABET_BANK[alphaIdx];
+      const smallChar = alphaItem.letter.toLowerCase();
+      frame = pageFrame(p, pdfTotal, `Small ${smallChar} Tracing`, `Trace small letter ${smallChar} carefully over the single dots along every line!`, alphaItem.color, buildAlphabetContent(alphaIdx, 'small'));
     } else if (activeKind === 'line_tracing') {
       frame = pageFrame(p, pdfTotal, 'Line Tracing', 'Follow the dotted paths slowly with your crayon or pencil!', '#397BB5', buildLineTracingContent(idx));
     } else if (activeKind === 'numbers') {
