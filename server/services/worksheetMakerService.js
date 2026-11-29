@@ -469,16 +469,20 @@ function buildCuteFrameOrnaments(theme) {
   return sideSvg(false) + sideSvg(true) + topLeftCorner + topRightCorner + bottomLeftCorner + bottomRightCorner;
 }
 
-function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml) {
+function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml, cleanWhite = false) {
   const theme = PAGE_FRAME_THEMES[(pageNum - 1) % PAGE_FRAME_THEMES.length];
   const pillColor = accentColor || theme.accent;
-  const ornaments = buildCuteFrameOrnaments(theme);
+  const ornaments = cleanWhite ? '' : buildCuteFrameOrnaments(theme);
+  const pageBg = cleanWhite ? '#FFFFFF' : `linear-gradient(135deg, ${theme.outerBg} 0%, #FFFFFF 50%, ${theme.outerBg} 100%)`;
+  const innerBorderColor = cleanWhite ? '#334155' : theme.border;
+  const instrBg = cleanWhite ? '#F8FAFC' : theme.pillBg;
+  const instrBorder = cleanWhite ? '#CBD5E1' : theme.dash;
 
   return `
-    <div class="ws-page" style="background: linear-gradient(135deg, ${theme.outerBg} 0%, #FFFFFF 50%, ${theme.outerBg} 100%);">
-      <div style="position:absolute; inset:5mm; border:3px dashed ${theme.dash}; border-radius:26px; pointer-events:none; z-index:2;"></div>
+    <div class="ws-page" style="background: ${pageBg};">
+      ${cleanWhite ? '' : `<div style="position:absolute; inset:5mm; border:3px dashed ${theme.dash}; border-radius:26px; pointer-events:none; z-index:2;"></div>`}
       ${ornaments}
-      <div class="ws-inner-border" style="border-color: ${theme.border}; box-shadow: 0 0 0 4px #FFFFFF;">
+      <div class="ws-inner-border" style="border-color: ${innerBorderColor}; box-shadow: 0 0 0 4px #FFFFFF;">
         <div class="ws-top-bar">
           <div class="ws-name-row">
             <span><strong>Name:</strong> ___________________________</span>
@@ -486,7 +490,7 @@ function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml
           </div>
           <div class="ws-title-pill" style="background: ${pillColor}; color: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">${escHtml(tag)}</div>
         </div>
-        <div class="ws-instruction-box" style="background: ${theme.pillBg}; border: 1.5px solid ${theme.dash};">
+        <div class="ws-instruction-box" style="background: ${instrBg}; border: 1.5px solid ${instrBorder};">
           <span class="ws-star-badge">★</span>
           <span>${escHtml(instruction)}</span>
         </div>
@@ -739,42 +743,39 @@ function buildColoringContent(variant = 0, conceptKey = 'coloring_fruits') {
   const coloredRefSvg = item.svg(true);
   const outlineSvg = item.svg(false);
   const swatchesHtml = (item.swatches || []).map(s => `
-    <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:#FFFFFF; border:1.5px solid #CBD5E1; font-size:12px; font-weight:800; color:#334155;">
-      <span style="width:14px; height:14px; border-radius:50%; background:${s.hex}; border:1.5px solid #1E293B; display:inline-block;"></span>
+    <span style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:#FFFFFF; border:1.5px solid #CBD5E1; font-size:13px; font-weight:800; color:#334155;">
+      <span style="width:16px; height:16px; border-radius:50%; background:${s.hex}; border:1.5px solid #1E293B; display:inline-block;"></span>
       ${escHtml(s.name)}
     </span>
   `).join('');
 
   return `
-    <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; gap:10px;">
-      <!-- Top Color Reference Box: Colored Picture + Color Swatches -->
-      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; background:#F8FAFC; border:2px solid #CBD5E1; border-radius:18px; padding:10px 16px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:94px; height:84px; background:#FFFFFF; border:2px solid ${concept.accent}44; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:4px; flex-shrink:0;">
-            <svg viewBox="0 0 400 360" width="84" height="76">${coloredRefSvg}</svg>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:14px; background:#FFFFFF;">
+      <!-- Main Large B&W Outline Canvas (Pure White Page) -->
+      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; border:2px dashed #CBD5E1; border-radius:20px; background:#FFFFFF; padding:10px;">
+        <svg viewBox="0 0 400 360" width="94%" height="100%" style="max-height:470px;">${outlineSvg}</svg>
+      </div>
+
+      <!-- Bottom Larger Sample Colour Box + Word + Color Swatches -->
+      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:18px; background:#FFFFFF; border:2.5px solid #94A3B8; border-radius:20px; padding:12px 18px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px; flex-shrink:0;">
+          <div style="width:168px; height:148px; background:#FFFFFF; border:2px solid ${concept.accent}55; border-radius:16px; display:flex; align-items:center; justify-content:center; padding:6px;">
+            <svg viewBox="0 0 400 360" width="154" height="136">${coloredRefSvg}</svg>
           </div>
-          <div>
-            <div style="font-size:15px; font-weight:900; color:${concept.accent}; text-transform:uppercase; letter-spacing:0.5px;">
-              🎨 Color Guide: ${escHtml(item.label)}
-            </div>
-            <div style="font-size:12.5px; font-weight:700; color:#475569; margin:2px 0 6px;">
-              Look at the colored picture and fill the same colors below!
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${swatchesHtml}
-            </div>
+          <span style="font-size:11px; font-weight:900; color:${concept.accent}; letter-spacing:1px; text-transform:uppercase;">🎨 Sample Color</span>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:10px;">
+          <div style="font-size:32px; font-weight:900; color:#1E293B; letter-spacing:4px; line-height:1.1;">
+            ${escHtml(item.label.toUpperCase())}
+          </div>
+          <div style="font-size:14px; font-weight:700; color:#475569;">
+            Look at the sample color picture on the left and color the big drawing above!
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+            ${swatchesHtml}
           </div>
         </div>
-      </div>
-
-      <!-- Large Bold B&W Outline Canvas for Coloring -->
-      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; border:2.5px dashed #94A3B8; border-radius:22px; background:#FFFFFF; padding:8px;">
-        <svg viewBox="0 0 400 360" width="90%" height="100%" style="max-height:390px;">${outlineSvg}</svg>
-      </div>
-
-      <!-- Bottom Word Label -->
-      <div style="font-size:24px; font-weight:900; color:#1E293B; letter-spacing:5px; border:2px solid #E2E8F0; border-radius:14px; padding:6px 28px; background:#F8FAFC;">
-        ${escHtml(item.label.toUpperCase())}
       </div>
     </div>
   `;
@@ -919,7 +920,7 @@ async function generateWorksheetPack({
       const cKey = activeKind === 'coloring' ? 'coloring_fruits' : activeKind;
       const cObj = COLORING_CONCEPTS[cKey] || COLORING_CONCEPTS.coloring_fruits;
       const cItem = cObj.items[idx % cObj.items.length];
-      frame = pageFrame(p, pdfTotal, `${cItem.label} Coloring`, `Look at the colored ${cItem.label} at the top and fill the same colors!`, cObj.accent, buildColoringContent(idx, cKey));
+      frame = pageFrame(p, pdfTotal, `${cItem.label} Coloring`, `Look at the sample colored ${cItem.label} at the bottom and fill the same colors!`, cObj.accent, buildColoringContent(idx, cKey), true);
     } else {
       frame = pageFrame(p, pdfTotal, 'Feelings & Words', 'Look at each friendly face and trace the emotion word underneath!', '#7C3AED', buildEmotionsContent());
     }
