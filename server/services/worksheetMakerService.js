@@ -474,9 +474,9 @@ function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml
   const pillColor = accentColor || theme.accent;
   if (cleanWhite) {
     return `
-      <div class="ws-page" style="background: #FFFFFF; padding: 12mm;">
-        <div style="width:100%; height:100%; background:#FFFFFF; display:flex; flex-direction:column; gap:10px; box-sizing:border-box;">
-          <div class="ws-top-bar">
+      <div class="ws-page" style="background: #FFFFFF; padding: 10mm;">
+        <div style="width:100%; height:100%; background:#FFFFFF; border:2px solid #CBD5E1; border-radius:28px; padding:18px 24px; display:flex; flex-direction:column; gap:8px; box-sizing:border-box; position:relative;">
+          <div class="ws-top-bar" style="border-bottom:1.5px solid #E2E8F0; padding-bottom:8px;">
             <div class="ws-name-row">
               <span><strong>Name:</strong> ___________________________</span>
               <span><strong>Date:</strong> _____________</span>
@@ -485,6 +485,10 @@ function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml
           </div>
           <div class="ws-body-area" style="flex:1; min-height:0; overflow:hidden;">
             ${innerHtml}
+          </div>
+          <div class="ws-footer-bar" style="border-top:1px solid #F1F5F9; padding-top:6px;">
+            <span>✨ Special Kids Coloring Book</span>
+            <span class="ws-reward-stars">Great Job! ★ ★ ★ &nbsp;|&nbsp; Page ${pageNum} of ${totalPages}</span>
           </div>
         </div>
       </div>
@@ -752,22 +756,49 @@ function buildMathAdditionContent(variant = 0) {
   `;
 }
 
+function renderCrayonSvg(hex, name) {
+  return `
+    <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+      <svg viewBox="0 0 36 80" width="28" height="62">
+        <polygon points="18,4 10,22 26,22" fill="${hex}" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="9" y="22" width="18" height="52" rx="3" fill="${hex}" stroke="#1E293B" stroke-width="2.2"/>
+        <rect x="9" y="30" width="18" height="6" fill="#1E293B" opacity="0.22"/>
+        <rect x="9" y="60" width="18" height="6" fill="#1E293B" opacity="0.22"/>
+        <ellipse cx="18" cy="48" rx="4.5" ry="9" fill="#1E293B" opacity="0.18"/>
+      </svg>
+      <span style="font-size:11px; font-weight:800; color:#475569;">${escHtml(name)}</span>
+    </div>
+  `;
+}
+
 function buildColoringContent(variant = 0, conceptKey = 'coloring_fruits') {
   const concept = COLORING_CONCEPTS[conceptKey] || COLORING_CONCEPTS.coloring_fruits;
   const item = concept.items[variant % concept.items.length];
   const coloredRefSvg = item.svg(true);
   const outlineSvg = item.svg(false);
+  const crayonsHtml = (item.swatches || []).map(s => renderCrayonSvg(s.hex, s.name)).join('');
 
   return `
-    <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; gap:12px; background:#FFFFFF;">
-      <!-- Main Giant B&W Bold Outline Drawing (No Squares/Boxes) -->
-      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#FFFFFF; padding:4px;">
-        <svg viewBox="0 0 400 360" width="96%" height="100%" style="max-height:610px;">${outlineSvg}</svg>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; gap:8px; background:#FFFFFF;">
+      <!-- Main Giant B&W Bold Outline Drawing (Fills Canvas Generously, Zero Squares) -->
+      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#FFFFFF;">
+        <svg viewBox="20 15 360 335" width="98%" height="100%" style="max-height:600px;">${outlineSvg}</svg>
       </div>
 
-      <!-- Bottom Larger Colored Reference Image (No Square Box, Pure Clean Floating) -->
-      <div style="width:100%; display:flex; align-items:center; justify-content:center; padding-bottom:6px;">
-        <svg viewBox="0 0 400 360" width="245" height="220">${coloredRefSvg}</svg>
+      <!-- Bottom Balanced Section: Bigger Colored Reference Picture + Cute Crayons + Word -->
+      <div style="width:100%; display:flex; align-items:center; justify-content:space-evenly; gap:20px; padding:6px 12px;">
+        <div style="display:flex; align-items:center; justify-content:center;">
+          <svg viewBox="20 15 360 335" width="215" height="200">${coloredRefSvg}</svg>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <div style="font-size:34px; font-weight:900; color:${concept.accent}; letter-spacing:5px; line-height:1;">
+            ${escHtml(item.label.toUpperCase())}
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:16px; margin-top:4px;">
+            ${crayonsHtml}
+          </div>
+        </div>
       </div>
     </div>
   `;
