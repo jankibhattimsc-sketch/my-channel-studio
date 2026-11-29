@@ -534,115 +534,98 @@ function buildAlphabetContent(idx = 0) {
   const upperPath = SINGLE_DOT_ALPHA_UPPER[letterUpper] || SINGLE_DOT_ALPHA_UPPER.A;
   const lowerPath = SINGLE_DOT_ALPHA_LOWER[letterLower] || SINGLE_DOT_ALPHA_LOWER.a;
 
-  const cols = [128, 218, 308, 398, 488, 578];
+  const cols = [18, 110, 202, 294, 386, 478, 570];
+  const pairCols = [18, 150, 282, 414, 546];
 
-  // Ruled 3-Line Handwriting Guideline: Blue Top, Dashed Midline, Red Baseline
-  const ruledLineSvg = (innerContent) => `
-    <div style="position:relative; height:80px; background:#FFFFFF; border-radius:12px; border:1px solid #E2E8F0; padding:2px 10px; display:flex; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-      <svg viewBox="0 0 670 76" width="100%" height="76" preserveAspectRatio="xMidYMid meet" style="display:block;">
-        <!-- Top Guideline (Cap height) -->
-        <line x1="8" y1="12" x2="662" y2="12" stroke="#93C5FD" stroke-width="1.8"/>
-        <!-- Midline (Dashed) -->
-        <line x1="8" y1="38" x2="662" y2="38" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
-        <!-- Baseline (Solid red) -->
-        <line x1="8" y1="62" x2="662" y2="62" stroke="#F87171" stroke-width="2"/>
-        ${innerContent}
+  // Ruled Row Component with Baseline & Midline
+  const renderLetterRow = (path, isUpper = true) => `
+    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
+      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
+        <!-- Model letter in item color -->
+        <g transform="translate(${cols[0]}, 8) scale(1.15)">
+          <path d="${path}" fill="none" stroke="${item.color}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- 6 Single-dot tracing letters -->
+        ${cols.slice(1).map(cx => `
+          <g transform="translate(${cx}, 8) scale(1.15)">
+            <path d="${path}" fill="none" stroke="#475569" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.2"/>
+          </g>
+        `).join('')}
       </svg>
     </div>
   `;
 
-  // Row 1: Uppercase letters (1 solid color model + 6 single-dot letters)
-  const row1 = ruledLineSvg(`
-    <g transform="translate(30, 4) scale(1.05)">
-      <path d="${upperPath}" fill="none" stroke="${item.color}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    ${cols.map(cx => `
-      <g transform="translate(${cx}, 4) scale(1.05)">
-        <path d="${upperPath}" fill="none" stroke="#475569" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
-      </g>
-    `).join('')}
-  `);
+  // Row of Pairs Aa Aa Aa Aa Aa
+  const renderPairRow = () => `
+    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
+      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
+        ${pairCols.map((cx, i) => `
+          <g transform="translate(${cx}, 8) scale(1.15)">
+            <path d="${upperPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 3.8 : 3.6}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.2"'}/>
+          </g>
+          <g transform="translate(${cx + 48}, 8) scale(1.15)">
+            <path d="${lowerPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 3.8 : 3.6}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.2"'}/>
+          </g>
+        `).join('')}
+      </svg>
+    </div>
+  `;
 
-  // Row 2: Lowercase letters (1 solid color model + 6 single-dot letters)
-  const row2 = ruledLineSvg(`
-    <g transform="translate(30, 4) scale(1.05)">
-      <path d="${lowerPath}" fill="none" stroke="${item.color}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    ${cols.map(cx => `
-      <g transform="translate(${cx}, 4) scale(1.05)">
-        <path d="${lowerPath}" fill="none" stroke="#475569" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
-      </g>
-    `).join('')}
-  `);
-
-  // Row 3: Pairs Aa Aa Aa Aa Aa (Single dots)
-  const pairCols = [28, 160, 292, 424, 556];
-  const row3 = ruledLineSvg(`
-    ${pairCols.map((cx, i) => `
-      <g transform="translate(${cx}, 4) scale(1.05)">
-        <path d="${upperPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 4 : 3.8}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.5"'}/>
-      </g>
-      <g transform="translate(${cx + 46}, 4) scale(1.05)">
-        <path d="${lowerPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 4 : 3.8}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.5"'}/>
-      </g>
-    `).join('')}
-  `);
-
-  // Row 4: Word Tracing in Single Dots with letter spacing
+  // Row of Word Tracing in Single-Dots
   const wordLetters = item.word.toUpperCase().split('');
-  const wordSpacing = Math.min(76, Math.floor(460 / Math.max(wordLetters.length, 1)));
-  const wordStartX = 90;
-  const row4 = ruledLineSvg(`
-    <text x="24" y="44" font-family="'Nunito Sans', Arial, sans-serif" font-size="16" font-weight="900" fill="${item.color}">WORD:</text>
-    ${wordLetters.map((ch, i) => {
-      const p = SINGLE_DOT_ALPHA_UPPER[ch] || '';
-      return p ? `
-        <g transform="translate(${wordStartX + (i * wordSpacing)}, 4) scale(1.05)">
-          <path d="${p}" fill="none" stroke="#334155" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.5"/>
-        </g>
-      ` : '';
-    }).join('')}
-  `);
+  const wordSpacing = Math.min(84, Math.floor(480 / Math.max(wordLetters.length, 1)));
+  const wordStartX = 110;
+  const renderWordRow = () => `
+    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
+      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
+        <text x="18" y="52" font-family="'Nunito Sans', Arial, sans-serif" font-size="20" font-weight="900" fill="${item.color}">WORD:</text>
+        ${wordLetters.map((ch, i) => {
+          const p = SINGLE_DOT_ALPHA_UPPER[ch] || '';
+          return p ? `
+            <g transform="translate(${wordStartX + (i * wordSpacing)}, 8) scale(1.15)">
+              <path d="${p}" fill="none" stroke="#334155" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.2"/>
+            </g>
+          ` : '';
+        }).join('')}
+      </svg>
+    </div>
+  `;
 
   return `
-    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:12px;">
-      <!-- Hero Card: Big Letters + Cute Illustration -->
-      <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; align-items:center; background:#F8FAFC; border:2.5px solid #E2E8F0; border-radius:20px; padding:12px 18px;">
-        <div style="display:flex; align-items:center; justify-content:center; gap:16px; background:#FFFFFF; border-radius:16px; padding:8px 14px; border:2px solid ${item.color}33;">
-          <svg viewBox="0 0 130 76" width="130" height="76">
-            <g transform="translate(4, 4) scale(1.15)">
-              <path d="${upperPath}" fill="none" stroke="${item.color}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g transform="translate(68, 4) scale(1.15)">
-              <path d="${lowerPath}" fill="none" stroke="${item.color}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-          </svg>
-          <div style="font-size:26px; font-weight:900; color:${item.color}; letter-spacing:1px;">${item.letter}${item.letter.toLowerCase()}</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border-radius:16px; padding:10px 14px; border:2px solid #E2E8F0;">
-          <svg viewBox="0 0 80 80" width="68" height="68" style="flex-shrink:0;">${item.iconSvg}</svg>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:4px;">
+      <!-- Top Letter Card: Cute Icon + Phonics + Big Model -->
+      <div style="display:flex; align-items:center; justify-content:space-between; background:#F8FAFC; border:2px solid #E2E8F0; border-radius:16px; padding:8px 18px; margin-bottom:4px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <svg viewBox="0 0 80 80" width="56" height="56" style="flex-shrink:0;">${item.iconSvg}</svg>
           <div>
-            <div style="font-size:21px; font-weight:900; color:#1E293B; line-height:1.2;">
-              <span style="color:${item.color}; font-size:25px;">${item.letter}</span> is for <b>${item.word}</b>
+            <div style="font-size:22px; font-weight:900; color:#1E293B;">
+              <span style="color:${item.color}; font-size:26px;">${item.letter}</span> is for <b>${item.word}</b>
             </div>
-            <div style="font-size:12px; font-weight:700; color:#64748B; margin-top:3px;">
+            <div style="font-size:12px; font-weight:700; color:#64748B;">
               ${item.phonics}
             </div>
           </div>
         </div>
+        <div style="display:flex; align-items:center; gap:10px; background:#FFFFFF; border:2px solid ${item.color}33; border-radius:14px; padding:4px 16px;">
+          <span style="font-size:32px; font-weight:900; color:${item.color};">${item.letter}</span>
+          <span style="font-size:28px; font-weight:900; color:${item.color};">${item.letter.toLowerCase()}</span>
+        </div>
       </div>
 
-      <!-- Single-Dot Ruled Tracing Lines -->
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <div style="font-size:13px; font-weight:800; color:#475569; display:flex; justify-content:space-between;">
-          <span>Trace Uppercase <b>${item.letter}</b> &bull; Lowercase <b>${item.letter.toLowerCase()}</b> &bull; Word <b>${item.word}</b>:</span>
-          <span style="color:#10B981;">● Single-Dot Guides</span>
-        </div>
-        ${row1}
-        ${row2}
-        ${row3}
-        ${row4}
-      </div>
+      <!-- 7 Full Spacious Single-Dot Tracing Rows with Baselines -->
+      ${renderLetterRow(upperPath, true)}
+      ${renderLetterRow(upperPath, true)}
+      ${renderLetterRow(lowerPath, false)}
+      ${renderLetterRow(lowerPath, false)}
+      ${renderPairRow()}
+      ${renderPairRow()}
+      ${renderWordRow()}
     </div>
   `;
 }
@@ -1123,5 +1106,8 @@ function exportWorkbookToPdf(fullPrintableHtml, fileSlug = 'kids_worksheet') {
 
 module.exports = {
   generateWorksheetPack,
-  exportWorkbookToPdf
+  exportWorkbookToPdf,
+  ALPHABET_BANK,
+  SINGLE_DOT_ALPHA_UPPER,
+  SINGLE_DOT_ALPHA_LOWER
 };
