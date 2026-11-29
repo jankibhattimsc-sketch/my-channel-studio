@@ -470,19 +470,27 @@ function buildCuteFrameOrnaments(theme) {
 }
 
 function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml, cleanWhite = false) {
+  if (cleanWhite) {
+    return `
+      <div class="ws-page" style="background: #FFFFFF; padding: 10mm;">
+        <div style="width:100%; height:100%; background:#FFFFFF; border:3px solid #1E293B; border-radius:26px; padding:18px; display:flex; flex-direction:column; box-sizing:border-box;">
+          <div class="ws-body-area" style="flex:1; min-height:0; overflow:hidden;">
+            ${innerHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   const theme = PAGE_FRAME_THEMES[(pageNum - 1) % PAGE_FRAME_THEMES.length];
   const pillColor = accentColor || theme.accent;
-  const ornaments = cleanWhite ? '' : buildCuteFrameOrnaments(theme);
-  const pageBg = cleanWhite ? '#FFFFFF' : `linear-gradient(135deg, ${theme.outerBg} 0%, #FFFFFF 50%, ${theme.outerBg} 100%)`;
-  const innerBorderColor = cleanWhite ? '#334155' : theme.border;
-  const instrBg = cleanWhite ? '#F8FAFC' : theme.pillBg;
-  const instrBorder = cleanWhite ? '#CBD5E1' : theme.dash;
+  const ornaments = buildCuteFrameOrnaments(theme);
 
   return `
-    <div class="ws-page" style="background: ${pageBg};">
-      ${cleanWhite ? '' : `<div style="position:absolute; inset:5mm; border:3px dashed ${theme.dash}; border-radius:26px; pointer-events:none; z-index:2;"></div>`}
+    <div class="ws-page" style="background: linear-gradient(135deg, ${theme.outerBg} 0%, #FFFFFF 50%, ${theme.outerBg} 100%);">
+      <div style="position:absolute; inset:5mm; border:3px dashed ${theme.dash}; border-radius:26px; pointer-events:none; z-index:2;"></div>
       ${ornaments}
-      <div class="ws-inner-border" style="border-color: ${innerBorderColor}; box-shadow: 0 0 0 4px #FFFFFF;">
+      <div class="ws-inner-border" style="border-color: ${theme.border}; box-shadow: 0 0 0 4px #FFFFFF;">
         <div class="ws-top-bar">
           <div class="ws-name-row">
             <span><strong>Name:</strong> ___________________________</span>
@@ -490,7 +498,7 @@ function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml
           </div>
           <div class="ws-title-pill" style="background: ${pillColor}; color: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">${escHtml(tag)}</div>
         </div>
-        <div class="ws-instruction-box" style="background: ${instrBg}; border: 1.5px solid ${instrBorder};">
+        <div class="ws-instruction-box" style="background: ${theme.pillBg}; border: 1.5px solid ${theme.dash};">
           <span class="ws-star-badge">★</span>
           <span>${escHtml(instruction)}</span>
         </div>
@@ -742,39 +750,18 @@ function buildColoringContent(variant = 0, conceptKey = 'coloring_fruits') {
   const item = concept.items[variant % concept.items.length];
   const coloredRefSvg = item.svg(true);
   const outlineSvg = item.svg(false);
-  const swatchesHtml = (item.swatches || []).map(s => `
-    <span style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:#FFFFFF; border:1.5px solid #CBD5E1; font-size:13px; font-weight:800; color:#334155;">
-      <span style="width:16px; height:16px; border-radius:50%; background:${s.hex}; border:1.5px solid #1E293B; display:inline-block;"></span>
-      ${escHtml(s.name)}
-    </span>
-  `).join('');
 
   return `
-    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:14px; background:#FFFFFF;">
-      <!-- Main Large B&W Outline Canvas (Pure White Page) -->
-      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; border:2px dashed #CBD5E1; border-radius:20px; background:#FFFFFF; padding:10px;">
-        <svg viewBox="0 0 400 360" width="94%" height="100%" style="max-height:470px;">${outlineSvg}</svg>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; gap:16px; background:#FFFFFF;">
+      <!-- Main Giant B&W Bold Outline Canvas -->
+      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#FFFFFF; padding:8px;">
+        <svg viewBox="0 0 400 360" width="96%" height="100%" style="max-height:600px;">${outlineSvg}</svg>
       </div>
 
-      <!-- Bottom Larger Sample Colour Box + Word + Color Swatches -->
-      <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:18px; background:#FFFFFF; border:2.5px solid #94A3B8; border-radius:20px; padding:12px 18px;">
-        <div style="display:flex; flex-direction:column; align-items:center; gap:4px; flex-shrink:0;">
-          <div style="width:168px; height:148px; background:#FFFFFF; border:2px solid ${concept.accent}55; border-radius:16px; display:flex; align-items:center; justify-content:center; padding:6px;">
-            <svg viewBox="0 0 400 360" width="154" height="136">${coloredRefSvg}</svg>
-          </div>
-          <span style="font-size:11px; font-weight:900; color:${concept.accent}; letter-spacing:1px; text-transform:uppercase;">🎨 Sample Color</span>
-        </div>
-
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:10px;">
-          <div style="font-size:32px; font-weight:900; color:#1E293B; letter-spacing:4px; line-height:1.1;">
-            ${escHtml(item.label.toUpperCase())}
-          </div>
-          <div style="font-size:14px; font-weight:700; color:#475569;">
-            Look at the sample color picture on the left and color the big drawing above!
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
-            ${swatchesHtml}
-          </div>
+      <!-- Bottom Larger Sample Reference Image (Zero Text Clutter) -->
+      <div style="width:100%; display:flex; align-items:center; justify-content:center; padding-top:10px; border-top:2px dashed #CBD5E1;">
+        <div style="width:240px; height:215px; background:#FFFFFF; border:2.5px solid #94A3B8; border-radius:24px; display:flex; align-items:center; justify-content:center; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.04);">
+          <svg viewBox="0 0 400 360" width="215" height="192">${coloredRefSvg}</svg>
         </div>
       </div>
     </div>
