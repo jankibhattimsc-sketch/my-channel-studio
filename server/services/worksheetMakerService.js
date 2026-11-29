@@ -529,103 +529,39 @@ function buildLineTracingContent(variant = 0) {
 
 function buildAlphabetContent(idx = 0) {
   const item = ALPHABET_BANK[idx % ALPHABET_BANK.length];
-  const letterUpper = item.letter;
-  const letterLower = item.letter.toLowerCase();
-  const upperPath = SINGLE_DOT_ALPHA_UPPER[letterUpper] || SINGLE_DOT_ALPHA_UPPER.A;
-  const lowerPath = SINGLE_DOT_ALPHA_LOWER[letterLower] || SINGLE_DOT_ALPHA_LOWER.a;
+  const upperPath = SINGLE_DOT_ALPHA_UPPER[item.letter] || SINGLE_DOT_ALPHA_UPPER.A;
+  const lowerPath = SINGLE_DOT_ALPHA_LOWER[item.letter.toLowerCase()] || SINGLE_DOT_ALPHA_LOWER.a;
 
-  const cols = [18, 110, 202, 294, 386, 478, 570];
-  const pairCols = [18, 150, 282, 414, 546];
-
-  // Ruled Row Component with Baseline & Midline
-  const renderLetterRow = (path, isUpper = true) => `
-    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
-      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
-        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
-        <!-- Model letter in item color -->
-        <g transform="translate(${cols[0]}, 8) scale(1.15)">
-          <path d="${path}" fill="none" stroke="${item.color}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-        <!-- 6 Single-dot tracing letters -->
-        ${cols.slice(1).map(cx => `
-          <g transform="translate(${cx}, 8) scale(1.15)">
-            <path d="${path}" fill="none" stroke="#475569" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.2"/>
-          </g>
-        `).join('')}
-      </svg>
-    </div>
-  `;
-
-  // Row of Pairs Aa Aa Aa Aa Aa
-  const renderPairRow = () => `
-    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
-      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
-        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
-        ${pairCols.map((cx, i) => `
-          <g transform="translate(${cx}, 8) scale(1.15)">
-            <path d="${upperPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 3.8 : 3.6}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.2"'}/>
-          </g>
-          <g transform="translate(${cx + 48}, 8) scale(1.15)">
-            <path d="${lowerPath}" fill="none" stroke="${i === 0 ? item.color : '#475569'}" stroke-width="${i === 0 ? 3.8 : 3.6}" stroke-linecap="round" stroke-linejoin="round" ${i === 0 ? '' : 'stroke-dasharray="0.2 7.2"'}/>
-          </g>
-        `).join('')}
-      </svg>
-    </div>
-  `;
-
-  // Row of Word Tracing in Single-Dots
-  const wordLetters = item.word.toUpperCase().split('');
-  const wordSpacing = Math.min(84, Math.floor(480 / Math.max(wordLetters.length, 1)));
-  const wordStartX = 110;
-  const renderWordRow = () => `
-    <div style="flex:1; min-height:68px; display:flex; align-items:center; background:#FFFFFF;">
-      <svg viewBox="0 0 680 84" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
-        <line x1="8" y1="44" x2="672" y2="44" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <line x1="8" y1="72" x2="672" y2="72" stroke="#94A3B8" stroke-width="2"/>
-        <text x="18" y="52" font-family="'Nunito Sans', Arial, sans-serif" font-size="20" font-weight="900" fill="${item.color}">WORD:</text>
-        ${wordLetters.map((ch, i) => {
-          const p = SINGLE_DOT_ALPHA_UPPER[ch] || '';
-          return p ? `
-            <g transform="translate(${wordStartX + (i * wordSpacing)}, 8) scale(1.15)">
-              <path d="${p}" fill="none" stroke="#334155" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.2"/>
-            </g>
-          ` : '';
-        }).join('')}
-      </svg>
-    </div>
-  `;
+  // 8 letters per row, exactly like 1 to 10 single dot tracing!
+  const cols = [12, 95, 178, 261, 344, 427, 510, 593];
+  
+  // 9 Full Rows: 5 rows of Uppercase + 4 rows of Lowercase
+  const rowPaths = [
+    upperPath,
+    upperPath,
+    upperPath,
+    upperPath,
+    upperPath,
+    lowerPath,
+    lowerPath,
+    lowerPath,
+    lowerPath
+  ];
 
   return `
-    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:4px;">
-      <!-- Top Letter Card: Cute Icon + Phonics + Big Model -->
-      <div style="display:flex; align-items:center; justify-content:space-between; background:#F8FAFC; border:2px solid #E2E8F0; border-radius:16px; padding:8px 18px; margin-bottom:4px;">
-        <div style="display:flex; align-items:center; gap:14px;">
-          <svg viewBox="0 0 80 80" width="56" height="56" style="flex-shrink:0;">${item.iconSvg}</svg>
-          <div>
-            <div style="font-size:22px; font-weight:900; color:#1E293B;">
-              <span style="color:${item.color}; font-size:26px;">${item.letter}</span> is for <b>${item.word}</b>
-            </div>
-            <div style="font-size:12px; font-weight:700; color:#64748B;">
-              ${item.phonics}
-            </div>
-          </div>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:5px;">
+      ${rowPaths.map((letterPath) => `
+        <div style="flex:1; min-height:76px; display:flex; align-items:center; background:#FFFFFF;">
+          <svg viewBox="0 0 680 86" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
+            <line x1="8" y1="73" x2="672" y2="73" stroke="#94A3B8" stroke-width="2"/>
+            ${cols.map((cx) => `
+              <g transform="translate(${cx}, 8) scale(1.15)">
+                <path d="${letterPath}" fill="none" stroke="#475569" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 7.2"/>
+              </g>
+            `).join('')}
+          </svg>
         </div>
-        <div style="display:flex; align-items:center; gap:10px; background:#FFFFFF; border:2px solid ${item.color}33; border-radius:14px; padding:4px 16px;">
-          <span style="font-size:32px; font-weight:900; color:${item.color};">${item.letter}</span>
-          <span style="font-size:28px; font-weight:900; color:${item.color};">${item.letter.toLowerCase()}</span>
-        </div>
-      </div>
-
-      <!-- 7 Full Spacious Single-Dot Tracing Rows with Baselines -->
-      ${renderLetterRow(upperPath, true)}
-      ${renderLetterRow(upperPath, true)}
-      ${renderLetterRow(lowerPath, false)}
-      ${renderLetterRow(lowerPath, false)}
-      ${renderPairRow()}
-      ${renderPairRow()}
-      ${renderWordRow()}
+      `).join('')}
     </div>
   `;
 }
