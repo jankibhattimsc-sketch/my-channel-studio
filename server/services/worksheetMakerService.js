@@ -472,8 +472,8 @@ function buildCuteFrameOrnaments(theme) {
 function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml, cleanWhite = false) {
   if (cleanWhite) {
     return `
-      <div class="ws-page" style="background: #FFFFFF; padding: 10mm;">
-        <div style="width:100%; height:100%; background:#FFFFFF; border:3px solid #1E293B; border-radius:26px; padding:18px; display:flex; flex-direction:column; box-sizing:border-box;">
+      <div class="ws-page" style="background: #FFFFFF; padding: 12mm;">
+        <div style="width:100%; height:100%; background:#FFFFFF; display:flex; flex-direction:column; box-sizing:border-box;">
           <div class="ws-body-area" style="flex:1; min-height:0; overflow:hidden;">
             ${innerHtml}
           </div>
@@ -752,17 +752,15 @@ function buildColoringContent(variant = 0, conceptKey = 'coloring_fruits') {
   const outlineSvg = item.svg(false);
 
   return `
-    <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; gap:16px; background:#FFFFFF;">
-      <!-- Main Giant B&W Bold Outline Canvas -->
-      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#FFFFFF; padding:8px;">
-        <svg viewBox="0 0 400 360" width="96%" height="100%" style="max-height:600px;">${outlineSvg}</svg>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; align-items:center; height:100%; gap:12px; background:#FFFFFF;">
+      <!-- Main Giant B&W Bold Outline Drawing (No Squares/Boxes) -->
+      <div style="width:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#FFFFFF; padding:4px;">
+        <svg viewBox="0 0 400 360" width="96%" height="100%" style="max-height:610px;">${outlineSvg}</svg>
       </div>
 
-      <!-- Bottom Larger Sample Reference Image (Zero Text Clutter) -->
-      <div style="width:100%; display:flex; align-items:center; justify-content:center; padding-top:10px; border-top:2px dashed #CBD5E1;">
-        <div style="width:240px; height:215px; background:#FFFFFF; border:2.5px solid #94A3B8; border-radius:24px; display:flex; align-items:center; justify-content:center; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.04);">
-          <svg viewBox="0 0 400 360" width="215" height="192">${coloredRefSvg}</svg>
-        </div>
+      <!-- Bottom Larger Colored Reference Image (No Square Box, Pure Clean Floating) -->
+      <div style="width:100%; display:flex; align-items:center; justify-content:center; padding-bottom:6px;">
+        <svg viewBox="0 0 400 360" width="245" height="220">${coloredRefSvg}</svg>
       </div>
     </div>
   `;
