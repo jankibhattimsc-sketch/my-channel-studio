@@ -470,10 +470,19 @@ function buildCuteFrameOrnaments(theme) {
 }
 
 function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml, cleanWhite = false) {
+  const theme = PAGE_FRAME_THEMES[(pageNum - 1) % PAGE_FRAME_THEMES.length];
+  const pillColor = accentColor || theme.accent;
   if (cleanWhite) {
     return `
       <div class="ws-page" style="background: #FFFFFF; padding: 12mm;">
-        <div style="width:100%; height:100%; background:#FFFFFF; display:flex; flex-direction:column; box-sizing:border-box;">
+        <div style="width:100%; height:100%; background:#FFFFFF; display:flex; flex-direction:column; gap:10px; box-sizing:border-box;">
+          <div class="ws-top-bar">
+            <div class="ws-name-row">
+              <span><strong>Name:</strong> ___________________________</span>
+              <span><strong>Date:</strong> _____________</span>
+            </div>
+            <div class="ws-title-pill" style="background: ${pillColor}; color: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">${escHtml(tag)}</div>
+          </div>
           <div class="ws-body-area" style="flex:1; min-height:0; overflow:hidden;">
             ${innerHtml}
           </div>
@@ -482,8 +491,6 @@ function pageFrame(pageNum, totalPages, tag, instruction, accentColor, innerHtml
     `;
   }
 
-  const theme = PAGE_FRAME_THEMES[(pageNum - 1) % PAGE_FRAME_THEMES.length];
-  const pillColor = accentColor || theme.accent;
   const ornaments = buildCuteFrameOrnaments(theme);
 
   return `
