@@ -42,6 +42,16 @@ app.use(express.json({ limit: '500mb' }));
 app.use(express.urlencoded({ extended: true, limit: '500mb' }));
 app.use(express.raw({ type: ['video/*', 'application/octet-stream'], limit: '500mb' }));
 
+// Studio Admin Password Verification
+const STUDIO_ADMIN_PIN = String(process.env.STUDIO_ADMIN_PIN || '1234').trim();
+app.post('/api/studio-auth/verify', (req, res) => {
+  const pin = String(req.body?.pin || '').trim();
+  if (!pin || pin !== STUDIO_ADMIN_PIN) {
+    return res.status(401).json({ success: false, error: 'ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.' });
+  }
+  res.json({ success: true });
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');

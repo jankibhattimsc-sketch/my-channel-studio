@@ -180,6 +180,12 @@
       </div>
 
       <nav class="nav-menu">
+        <a class="nav-item" href="#autopipeline" data-view="autopipeline" id="nav-autopipeline" style="background: linear-gradient(90deg, rgba(37,99,235,0.16), rgba(16,185,129,0.12)); border: 1px solid rgba(59,130,246,0.45); margin-bottom: 6px;">
+          <span class="nav-icon">⚡</span>
+          <span>ઓટો વિડિયો (Topic → WhatsApp)</span>
+          <span class="badge-pill" style="background: #16a34a; color: #fff;">AUTO</span>
+        </a>
+
         <a class="nav-item active" href="#home" data-view="home" id="nav-home">
           <span class="nav-icon">📊</span>
           <span>૧. 48h YouTube AI Studio</span>
@@ -397,6 +403,10 @@
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav id="mobile-nav" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+    <a class="mobile-nav-item" href="#autopipeline" data-view="autopipeline" style="color: #16a34a; font-weight: 800;">
+      <span class="mobile-icon">⚡</span>
+      <span>Auto</span>
+    </a>
     <a class="mobile-nav-item active" href="#home" data-view="home">
       <span class="mobile-icon">📊</span>
       <span>૧. 48h Main</span>
@@ -484,6 +494,53 @@
 
   <!-- Local Tesseract OCR Engine for YouTube Studio Screenshot Processing -->
   <script src="/vendor/tesseract.min.js"></script>
+
+  <!-- Studio Admin Password Lock Overlay -->
+  <div id="studio-lock-overlay" style="position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg,#0f172a,#1e293b); display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; color:#0f172a; max-width:400px; width:100%; border-radius:18px; padding:28px 24px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🔐</div>
+      <h2 style="margin:0 0 6px; font-size:1.3rem;">Gyan Yatra AI Studio</h2>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:#64748b;">આગળ વધવા માટે Admin Password નાખો</p>
+      <input id="studio-lock-pin" type="password" inputmode="numeric" placeholder="Admin Password (PIN)" style="width:100%; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1rem; text-align:center; margin-bottom:12px; box-sizing:border-box;" />
+      <div id="studio-lock-err" style="color:#dc2626; font-size:0.84rem; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
+      <button id="studio-lock-btn" type="button" style="width:100%; padding:12px; border:none; border-radius:10px; background:#2563eb; color:#ffffff; font-size:1rem; font-weight:800; cursor:pointer;">🔓 Unlock Studio</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const overlay = document.getElementById('studio-lock-overlay');
+      const pinInp = document.getElementById('studio-lock-pin');
+      const errEl = document.getElementById('studio-lock-err');
+      const btn = document.getElementById('studio-lock-btn');
+      if (sessionStorage.getItem('gy_studio_unlocked') === '1') {
+        overlay.style.display = 'none';
+        return;
+      }
+      async function unlock() {
+        const pin = (pinInp.value || '').trim();
+        errEl.textContent = '';
+        btn.disabled = true;
+        try {
+          const r = await fetch('/api/studio-auth/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const d = await r.json();
+          if (!r.ok || !d.success) throw new Error(d.error || 'Invalid password');
+          sessionStorage.setItem('gy_studio_unlocked', '1');
+          overlay.style.display = 'none';
+        } catch (e) {
+          errEl.textContent = e.message;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+      btn.addEventListener('click', unlock);
+      pinInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+      setTimeout(() => pinInp.focus(), 100);
+    })();
+  </script>
 
   <!-- Main ES Module Script with Cache Busting -->
   <script type="module" src="/js/app.js?v=104.2"></script>

@@ -29,6 +29,7 @@ import { renderSmartAsk } from './views/smartask.js?v=102.1';
 import { renderFacebookTool } from './views/facebook.js?v=101.5';
 import { renderTalkingAvatar } from './views/talkingavatar.js?v=103.2';
 import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
+import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {
@@ -332,6 +333,7 @@ class App {
       avatar: '🗣️ ૧૪. AI Talking Avatar (ફોટો + Speech → અસલી વિડિયો)',
       kidsworksheet: '🧩 ૧૫. Kids Worksheet AI Studio (A4 PDF + Store Publish)',
       worksheet: '🧩 ૧૫. Kids Worksheet AI Studio (A4 PDF + Store Publish)',
+      autopipeline: '⚡ ઓટો વિડિયો પાઇપલાઇન (Topic → WhatsApp Speech → Video)',
       home: '📊 ૧. 48h YouTube AI Studio',
       dashboard: '📊 ૧. 48h YouTube AI Studio',
       pastetopics: '📝 ૨. Paste Topics (મારા વિષયો પેસ્ટ કરો)',
@@ -453,6 +455,9 @@ class App {
         case 'kidsworksheet':
         case 'worksheet':
           await renderKidsWorksheet(this.container, navCallback);
+          break;
+        case 'autopipeline':
+          await renderAutoPipeline(this.container, navCallback);
           break;
         case 'analytics':
           await renderAnalytics(this.container, navCallback);

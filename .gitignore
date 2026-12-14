@@ -30,3 +30,5 @@ ai_engines/SadTalker/
 public/uploads/avatars/
 data/avatar_jobs/
 kids-pdf-store/data/*.tmp*
+kids-pdf-store/firebase-dist/
+a-to-z-flashcards/

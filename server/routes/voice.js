@@ -1466,4 +1466,124 @@ router.post('/facebook-trim-video', async (req, res) => {
   }
 });
 
+// Auto Pipeline: Single Continuous Speech Audio (Mic/WhatsApp) + Slides -> Instant 1080p MP4 Video
+router.post('/auto-pipeline-video', async (req, res) => {
+  const fs = require('fs');
+  const path = require('path');
+  const os = require('os');
+  const { spawnSync } = require('child_process');
+  let workDir = '';
+
+  try {
+    const { slides = [], audioBase64 = '', audioExt = 'webm', topic = 'video' } = req.body || {};
+    if (!Array.isArray(slides) || slides.length === 0) {
+      return res.status(400).json({ success: false, error: 'ઓછામાં ઓછી ૧ સ્લાઇડ જરૂરી છે.' });
+    }
+    if (!audioBase64 || audioBase64.length < 64) {
+      return res.status(400).json({ success: false, error: 'ઓડિયો રેકોર્ડિંગ અથવા ફાઇલ જરૂરી છે.' });
+    }
+
+    const ffmpeg = require('ffmpeg-static');
+    if (!ffmpeg || !fs.existsSync(ffmpeg)) {
+      return res.status(503).json({ success: false, error: 'FFmpeg binary not available on server' });
+    }
+
+    const outDir = path.join(__dirname, '..', '..', 'public', 'videos');
+    if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+
+    workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gyan-auto-'));
+
+    const safeExt = String(audioExt || 'webm').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() || 'webm';
+    const aComma = audioBase64.indexOf('base64,');
+    const aClean = (aComma !== -1 ? audioBase64.slice(aComma + 7) : audioBase64).replace(/\s/g, '');
+    const audioPath = path.join(workDir, `speech_input.${safeExt}`);
+    fs.writeFileSync(audioPath, Buffer.from(aClean, 'base64'));
+
+    // Probe exact audio duration via ffmpeg -i
+    const probe = spawnSync(ffmpeg, ['-i', audioPath], { timeout: 30000 });
+    const probeErr = (probe.stderr || '').toString();
+    let totalDuration = slides.length * 6;
+    const durMatch = probeErr.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+    if (durMatch) {
+      const parsed = Number(durMatch[1]) * 3600 + Number(durMatch[2]) * 60 + Number(durMatch[3]);
+      if (parsed > 0.5) totalDuration = parsed;
+    }
+
+    // Write slides & build concat demuxer list proportional to slide weights
+    const weights = slides.map(s => Math.max(1, Number(s?.weight) || 1));
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    const concatLines = [];
+    let lastSlidePath = '';
+
+    for (let i = 0; i < slides.length; i++) {
+      const imgB64 = String(slides[i]?.imageBase64 || '');
+      const imgComma = imgB64.indexOf('base64,');
+      const imgClean = (imgComma !== -1 ? imgB64.slice(imgComma + 7) : imgB64).replace(/\s/g, '');
+      const imgPath = path.join(workDir, `slide_${i}.jpg`);
+      fs.writeFileSync(imgPath, Buffer.from(imgClean, 'base64'));
+      lastSlidePath = imgPath;
+
+      const dur = Math.max(1.0, (totalDuration * weights[i]) / totalWeight);
+      const escaped = imgPath.replace(/\\/g, '/').replace(/'/g, "'\\''");
+      concatLines.push(`file '${escaped}'`);
+      concatLines.push(`duration ${dur.toFixed(3)}`);
+    }
+    if (lastSlidePath) {
+      const escapedLast = lastSlidePath.replace(/\\/g, '/').replace(/'/g, "'\\''");
+      concatLines.push(`file '${escapedLast}'`);
+    }
+
+    const concatFile = path.join(workDir, 'slides.txt');
+    fs.writeFileSync(concatFile, concatLines.join('\n'), 'utf8');
+
+    const safeSlug = String(topic || 'video').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32) || 'video';
+    const outName = `auto_${safeSlug}_${Date.now()}.mp4`;
+    const outPath = path.join(outDir, outName);
+
+    const ffArgs = [
+      '-y',
+      '-f', 'concat',
+      '-safe', '0',
+      '-i', concatFile,
+      '-i', audioPath,
+      '-vf', 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=white,format=yuv420p',
+      '-c:v', 'libx264',
+      '-tune', 'stillimage',
+      '-preset', 'ultrafast',
+      '-crf', '22',
+      '-r', '30',
+      '-c:a', 'aac',
+      '-b:a', '192k',
+      '-ar', '44100',
+      '-ac', '2',
+      '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+      '-movflags', '+faststart',
+      '-shortest',
+      outPath
+    ];
+
+    const r = spawnSync(ffmpeg, ffArgs, { timeout: 180000 });
+    if (r.status !== 0 || !fs.existsSync(outPath)) {
+      throw new Error((r.stderr || '').toString().slice(-350) || 'FFmpeg auto-pipeline failed');
+    }
+
+    const sizeBytes = fs.statSync(outPath).size;
+    res.json({
+      success: true,
+      filename: outName,
+      videoUrl: `/videos/${outName}`,
+      durationSeconds: Number(totalDuration.toFixed(1)),
+      slideCount: slides.length,
+      sizeBytes
+    });
+  } catch (err) {
+    console.error('[AutoPipelineVideo Error]:', err);
+    res.status(500).json({ success: false, error: err.message });
+  } finally {
+    if (workDir) {
+      try { fs.rmSync(workDir, { recursive: true, force: true }); } catch (_) {}
+    }
+  }
+});
+
 module.exports = router;
