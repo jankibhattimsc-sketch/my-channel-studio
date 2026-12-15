@@ -22,7 +22,7 @@
  */
 
 import { projectState, isContentMatchingTopic, buildTopicProjectKit } from '../utils/projectState.js';
-import { showNoticeToast } from '../utils/clipboard.js';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js';
 import { api } from '../api.js';
 import {
   getProjectPresentation,
@@ -3714,16 +3714,7 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
 
     // Paste Entire Script (Top & Pane 2 buttons)
     const handlePasteEntireScript = async () => {
-      let pastedText = '';
-      try {
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          pastedText = await navigator.clipboard.readText();
-        }
-      } catch (_) { }
-
-      if (!pastedText) {
-        pastedText = prompt('અહીં સંપૂર્ણ વિડીયોની આખી સ્ક્રિપ્ટ પેસ્ટ કરો (Ctrl+V):');
-      }
+      const pastedText = await readClipboardOrOpenPasteModal('સંપૂર્ણ વિડીયોની આખી સ્ક્રિપ્ટ પેસ્ટ કરો');
 
       if (pastedText && pastedText.trim()) {
         teleprompterViewMode = 'full';

@@ -6,7 +6,7 @@
  */
 
 import { projectState, isContentMatchingTopic, buildTopicProjectKit } from '../utils/projectState.js';
-import { showNoticeToast } from '../utils/clipboard.js';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js';
 import { openFolderNotebookModal } from '../utils/folderNotebookModal.js';
 import { getAllSlideAudioRecords, saveSlideAudioRecord, clearAllProjectSlideAudios, uploadAudioToServer } from '../utils/audioStorage.js';
 import { getProjectPresentation, getProjectPresentationList, saveProjectPresentation, getPresentationViewUrl } from '../utils/presentationStorage.js';
@@ -7713,53 +7713,21 @@ export async function renderVideoEditor(container, navigateTo) {
     }
 
     container.querySelector('#btn-video-paste-chatgpt-script')?.addEventListener('click', async () => {
-      try {
-        let text = '';
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          text = await navigator.clipboard.readText();
-        }
-        if (!text) {
-          text = prompt('ChatGPT સ્ક્રિપ્ટ અહીં પેસ્ટ કરો (Ctrl+V):');
-        }
-        if (text && text.trim()) {
-          await handleVideoApplyChatGptScript(text);
-        }
-      } catch (_) {
-        const text = prompt('ChatGPT સ્ક્રિપ્ટ અહીં પેસ્ટ કરો (Ctrl+V):');
-        if (text && text.trim()) {
-          await handleVideoApplyChatGptScript(text);
-        }
+      const text = await readClipboardOrOpenPasteModal('ChatGPT ની આખી સ્ક્રિપ્ટ પેસ્ટ કરો');
+      if (text && text.trim()) {
+        await handleVideoApplyChatGptScript(text.trim());
       }
     });
 
     container.querySelector('#btn-video-paste-script')?.addEventListener('click', async () => {
-      try {
-        let text = '';
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          text = await navigator.clipboard.readText();
-        }
-        if (!text) {
-          text = prompt('આ સ્લાઇડ માટેની સ્ક્રિપ્ટ અહીં પેસ્ટ કરો:');
-        }
-        if (text && text.trim()) {
-          if (text.includes('[સ્લાઇડ') || text.includes('[Slide') || text.includes('### સ્લાઇડ') || text.length > 500) {
-            await handleVideoApplyChatGptScript(text);
-          } else {
-            if (videoScriptTa) videoScriptTa.value = text.trim();
-            saveCurrentClipScript(text.trim(), true);
-            renderView();
-          }
-        }
-      } catch (_) {
-        const text = prompt('આ સ્લાઇડ માટેની સ્ક્રિપ્ટ અહીં પેસ્ટ કરો:');
-        if (text && text.trim()) {
-          if (text.includes('[સ્લાઇડ') || text.includes('[Slide') || text.includes('### સ્લાઇડ') || text.length > 500) {
-            await handleVideoApplyChatGptScript(text);
-          } else {
-            if (videoScriptTa) videoScriptTa.value = text.trim();
-            saveCurrentClipScript(text.trim(), true);
-            renderView();
-          }
+      const text = await readClipboardOrOpenPasteModal('સ્લાઇડ / વિડીયો સ્ક્રિપ્ટ પેસ્ટ કરો');
+      if (text && text.trim()) {
+        if (text.includes('[સ્લાઇડ') || text.includes('[Slide') || text.includes('### સ્લાઇડ') || text.length > 500) {
+          await handleVideoApplyChatGptScript(text.trim());
+        } else {
+          if (videoScriptTa) videoScriptTa.value = text.trim();
+          saveCurrentClipScript(text.trim(), true);
+          renderView();
         }
       }
     });
@@ -7839,16 +7807,7 @@ export async function renderVideoEditor(container, navigateTo) {
 
     // Paste Entire Script for Video Editor
     container.querySelector('#btn-video-paste-full-script')?.addEventListener('click', async () => {
-      let pastedText = '';
-      try {
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          pastedText = await navigator.clipboard.readText();
-        }
-      } catch (_) {}
-
-      if (!pastedText) {
-        pastedText = prompt('અહીં સંપૂર્ણ વિડીયોની આખી સ્ક્રિપ્ટ પેસ્ટ કરો (Ctrl+V):');
-      }
+      const pastedText = await readClipboardOrOpenPasteModal('સંપૂર્ણ વિડીયોની આખી સ્ક્રિપ્ટ પેસ્ટ કરો');
 
       if (pastedText && pastedText.trim()) {
         const fTa = container.querySelector('#video-full-script-textarea');

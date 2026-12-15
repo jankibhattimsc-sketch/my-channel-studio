@@ -188,3 +188,55 @@ function executeDomCopy(text, targetElement) {
   document.body.removeChild(textarea);
   return successful;
 }
+
+/**
+ * Mobile-safe full-text paste helper:
+ * Reads clipboard if permitted; otherwise opens a multi-line textarea modal
+ * (never uses window.prompt(), which truncates long scripts on mobile).
+ */
+export async function readClipboardOrOpenPasteModal(title = 'અહીં આખી સ્ક્રિપ્ટ પેસ્ટ કરો') {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+      const txt = await navigator.clipboard.readText();
+      if (txt && txt.trim()) return txt.trim();
+    }
+  } catch (_) {}
+
+  return new Promise((resolve) => {
+    const prev = document.getElementById('gy-mobile-paste-modal');
+    if (prev) prev.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'gy-mobile-paste-modal';
+    overlay.style.cssText = 'position:fixed; inset:0; z-index:99998; background:rgba(15,23,42,0.72); display:flex; align-items:center; justify-content:center; padding:16px;';
+    overlay.innerHTML = `
+      <div style="background:#ffffff; color:#0f172a; width:100%; max-width:560px; border-radius:16px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.35); display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.05rem;">📋 ${title}</strong>
+          <button type="button" id="gy-pm-close" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:#64748b;">×</button>
+        </div>
+        <div style="font-size:0.82rem; color:#475569;">નીચેના બોક્સમાં લાંબુ દબાવીને (Long Press) <b>Paste</b> કરો — આખી સ્ક્રિપ્ટ કપાયા વગર પૂરી આવશે.</div>
+        <textarea id="gy-pm-ta" rows="10" placeholder="અહીં આખી સ્ક્રિપ્ટ પેસ્ટ કરો..." style="width:100%; padding:12px; border:1.5px solid #3b82f6; border-radius:10px; font-size:0.95rem; line-height:1.55; box-sizing:border-box; color:#0f172a; background:#f8fafc;"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <span id="gy-pm-count" style="font-size:0.78rem; font-weight:700; color:#64748b;">0 શબ્દો</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="gy-pm-cancel" style="padding:10px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-weight:700; cursor:pointer;">રદ કરો</button>
+            <button type="button" id="gy-pm-apply" style="padding:10px 18px; border-radius:8px; border:none; background:#16a34a; color:#ffffff; font-weight:800; cursor:pointer;">✅ આખી સ્ક્રિપ્ટ ઉમેરો</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const ta = overlay.querySelector('#gy-pm-ta');
+    const cnt = overlay.querySelector('#gy-pm-count');
+    ta.addEventListener('input', () => {
+      const w = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      cnt.textContent = `${w} શબ્દો (${ta.value.length} અક્ષરો)`;
+    });
+    const close = (val) => { overlay.remove(); resolve(val); };
+    overlay.querySelector('#gy-pm-close').addEventListener('click', () => close(''));
+    overlay.querySelector('#gy-pm-cancel').addEventListener('click', () => close(''));
+    overlay.querySelector('#gy-pm-apply').addEventListener('click', () => close(ta.value.trim()));
+    setTimeout(() => ta.focus(), 60);
+  });
+}
