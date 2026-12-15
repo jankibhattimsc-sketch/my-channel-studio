@@ -15,7 +15,7 @@
 
 import { api } from '../api.js';
 import { projectState, isContentMatchingTopic, buildTopicProjectKit } from '../utils/projectState.js';
-import { copyToClipboard, showNoticeToast } from '../utils/clipboard.js';
+import { copyToClipboard, showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js';
 import { formatIndianDateTimeDisplay } from '../utils/dateTimeIntelligence.js';
 import { parseChatGptScriptText, validateScriptFidelity, validateSlideWiseScriptFidelity } from '../utils/externalSlideParser.js';
 import { saveScriptToDatabase, syncProjectScriptWithDatabase, restoreScriptVersionFromDb } from '../utils/scriptDbSync.js';
@@ -854,6 +854,9 @@ ${slidesBlock}
             </div>
 
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="btn-mobile-paste-import" class="btn btn-outline" style="font-weight: 800; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #38bdf8; color: #38bdf8; background: rgba(56,189,248,0.1); cursor: pointer;">
+                📋 આખી સ્ક્રિપ્ટ પેસ્ટ કરો (Mobile)
+              </button>
               <button id="btn-submit-import-script" class="btn btn-primary" style="font-weight: 900; font-size: 0.95rem; padding: 10px 24px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
                 <span>💾</span> ${hasImportedScript ? '🔄 સ્ક્રિપ્ટ અપડેટ કરો & સેવ કરો' : '💾 Script Import કરો & સેવ કરો'}
               </button>
@@ -1011,6 +1014,16 @@ ${slidesBlock}
       if (pText) {
         copyToClipboard(pText);
         showNoticeToast('✓ ChatGPT Script Prompt ક્લિપબોર્ડમાં કોપી થઈ ગયો!', 'success');
+      }
+    });
+
+    // Mobile-safe full-script paste button in Scriptwriter
+    container.querySelector('#btn-mobile-paste-import')?.addEventListener('click', async () => {
+      const txt = await readClipboardOrOpenPasteModal('ChatGPT ની આખી સ્ક્રિપ્ટ પેસ્ટ કરો');
+      if (txt && txt.trim()) {
+        const ta = container.querySelector('#textarea-import-script');
+        if (ta) ta.value = txt.trim();
+        await handleImportScriptFromChatGpt(txt.trim(), false);
       }
     });
 

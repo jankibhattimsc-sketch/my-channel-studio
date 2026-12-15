@@ -1947,6 +1947,28 @@ class ProjectStateManager {
   // --- CLOUD FIRESTORE SYNCHRONIZATION & MIGRATION ---
 
   initCloudSync() {
+    // 1. Cross-Device Server Sync (works across PC, Mobile, and any other Laptop)
+    fetch('/api/sync/projects')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.success || !Array.isArray(data.projects) || data.projects.length === 0) return;
+        const localHasContent = this.projects.some(p =>
+          (p.script?.fullText && p.script.fullText.trim().length > 0) ||
+          (p.slide?.slides && p.slide.slides.length > 0)
+        );
+        const localLatest = this.projects.reduce((max, p) => Math.max(max, Date.parse(p.updatedAt || 0) || 0), 0);
+        const serverLatest = Date.parse(data.updatedAt || 0) || 0;
+        if (!localHasContent || serverLatest > localLatest + 2000) {
+          this.projects = data.projects;
+          if (data.activeProjectId) this.activeProjectId = data.activeProjectId;
+          localStorage.setItem(STORAGE_PROJECTS_KEY, JSON.stringify(this.projects));
+          localStorage.setItem(STORAGE_ACTIVE_ID_KEY, this.activeProjectId || '');
+          window.dispatchEvent(new CustomEvent('projectsListUpdated', { detail: this.projects }));
+          window.dispatchEvent(new CustomEvent('projectStateUpdated', { detail: this.getActiveProject() }));
+        }
+      })
+      .catch(() => {});
+
     try {
       firebaseService.onAuthChange(async (user) => {
         if (user && user.uid) {
@@ -2044,6 +2066,15 @@ class ProjectStateManager {
     if (this.cloudSyncTimer) clearTimeout(this.cloudSyncTimer);
 
     this.cloudSyncTimer = setTimeout(async () => {
+      // Cross-device server sync
+      try {
+        await fetch('/api/sync/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projects: this.projects, activeProjectId: this.activeProjectId })
+        });
+      } catch (_) {}
+
       const uid = firebaseService.getAuthUID();
       if (!uid) return;
 

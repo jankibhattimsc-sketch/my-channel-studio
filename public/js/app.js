@@ -1,6 +1,6 @@
 import { api } from './api.js?v=103.2';
 import { copyToClipboard } from './utils/clipboard.js?v=90.0';
-import { projectState } from './utils/projectState.js?v=101.7';
+import { projectState } from './utils/projectState.js?v=102.0';
 import { renderProjects } from './views/projects.js?v=90.0';
 import { renderHome } from './views/home.js?v=100.2';
 import { renderPasteTopics } from './views/pastetopics.js?v=99.9';
@@ -10,7 +10,7 @@ import { renderTopics } from './views/topics.js?v=90.0';
 import { renderTopicProductionPlanner } from './views/planner.js?v=90.0';
 import { renderSEO } from './views/seo.js?v=90.0';
 import { renderThumbnails } from './views/thumbnails.js?v=90.0';
-import { renderScriptWriter } from './views/scriptwriter.js?v=101.6';
+import { renderScriptWriter } from './views/scriptwriter.js?v=102.0';
 import { renderChatGPT } from './views/chatgpt.js?v=90.0';
 import { renderSlidePrompts } from './views/slideprompts.js?v=101.7';
 import { renderResearch } from './views/research.js?v=90.0';
@@ -30,6 +30,7 @@ import { renderFacebookTool } from './views/facebook.js?v=101.5';
 import { renderTalkingAvatar } from './views/talkingavatar.js?v=103.2';
 import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
 import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
+import { renderAdsReport } from './views/adsreport.js?v=1.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {
@@ -334,6 +335,7 @@ class App {
       kidsworksheet: '🧩 ૧૫. Kids Worksheet AI Studio (A4 PDF + Store Publish)',
       worksheet: '🧩 ૧૫. Kids Worksheet AI Studio (A4 PDF + Store Publish)',
       autopipeline: '⚡ ઓટો વિડિયો પાઇપલાઇન (Topic → WhatsApp Speech → Video)',
+      adsreport: '📊 Google Ads & AdMob Complete Profit Report',
       home: '📊 ૧. 48h YouTube AI Studio',
       dashboard: '📊 ૧. 48h YouTube AI Studio',
       pastetopics: '📝 ૨. Paste Topics (મારા વિષયો પેસ્ટ કરો)',
@@ -458,6 +460,9 @@ class App {
           break;
         case 'autopipeline':
           await renderAutoPipeline(this.container, navCallback);
+          break;
+        case 'adsreport':
+          await renderAdsReport(this.container, navCallback);
           break;
         case 'analytics':
           await renderAnalytics(this.container, navCallback);

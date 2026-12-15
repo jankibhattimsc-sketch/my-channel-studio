@@ -75,6 +75,31 @@ app.post('/api/studio-auth/change-pin', (req, res) => {
   res.json({ success: true });
 });
 
+// Cross-Device Studio Projects & Scripts Sync (PC <-> Mobile <-> Another Laptop)
+const STUDIO_SYNC_FILE = path.join(__dirname, '..', 'data', 'studio_sync.json');
+app.get('/api/sync/projects', (req, res) => {
+  try {
+    if (fs.existsSync(STUDIO_SYNC_FILE)) {
+      const data = JSON.parse(fs.readFileSync(STUDIO_SYNC_FILE, 'utf8'));
+      return res.json({ success: true, ...data });
+    }
+  } catch (_) {}
+  res.json({ success: true, projects: [], activeProjectId: null, updatedAt: null });
+});
+app.post('/api/sync/projects', (req, res) => {
+  try {
+    const { projects = [], activeProjectId = null } = req.body || {};
+    if (!Array.isArray(projects)) return res.status(400).json({ success: false, error: 'Invalid projects array' });
+    const dir = path.dirname(STUDIO_SYNC_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const payload = { projects, activeProjectId, updatedAt: new Date().toISOString() };
+    fs.writeFileSync(STUDIO_SYNC_FILE, JSON.stringify(payload), 'utf8');
+    res.json({ success: true, updatedAt: payload.updatedAt });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');
@@ -206,6 +231,7 @@ app.use('/api/planner', plannerRoutes);
 app.use('/api/preview', previewRoutes);
 app.use('/api/avatar', avatarRoutes);
 app.use('/api/worksheet-studio', worksheetsRoutes);
+app.use('/api/ads-report', require('./routes/adsReport'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
