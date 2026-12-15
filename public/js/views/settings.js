@@ -31,6 +31,18 @@ export async function renderSettings(container, navigateTo) {
         </button>
       </div>
 
+      <!-- Studio Admin Password Changer -->
+      <div class="card" style="margin-bottom: 24px; border-left: 4px solid #3b82f6;">
+        <h4 style="font-size: 1.05rem; font-weight: 800; color: #ffffff; margin: 0 0 6px;">🔐 Studio Admin Password બદલો (તમારી રીતે નવો પાસવર્ડ સેટ કરો)</h4>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0 0 12px;">હાલનો પાસવર્ડ (<b>1234</b>) નાખીને તમે ગમે ત્યારે તમારો પોતાનો નવો પાસવર્ડ સેટ કરી શકો છો.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input id="studio-cur-pin" type="password" placeholder="હાલનો પાસવર્ડ (1234)" style="flex:1; min-width:170px; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#ffffff;" />
+          <input id="studio-new-pin" type="password" placeholder="નવો પાસવર્ડ (ઓછામાં ઓછા ૪ અંક)" style="flex:1; min-width:190px; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#ffffff;" />
+          <button id="btn-change-studio-pin" type="button" class="btn btn-primary" style="padding:10px 16px;">💾 પાસવર્ડ સેવ કરો</button>
+        </div>
+        <div id="studio-pin-msg" style="margin-top:8px; font-size:0.84rem; font-weight:700;"></div>
+      </div>
+
       <!-- Current Status Banners -->
       <div class="grid-2" style="margin-bottom: 24px;">
         <div class="card" style="border-left: 4px solid ${status.isGoogleConfigured ? 'var(--accent-emerald)' : 'var(--accent-amber)'};">
@@ -179,6 +191,31 @@ export async function renderSettings(container, navigateTo) {
         const text = e.currentTarget.getAttribute('data-copy');
         copyToClipboard(text, 'લિંક કોપી થઈ ગઈ!');
       });
+    });
+
+    // Change Studio Admin Password
+    container.querySelector('#btn-change-studio-pin')?.addEventListener('click', async () => {
+      const curEl = container.querySelector('#studio-cur-pin');
+      const newEl = container.querySelector('#studio-new-pin');
+      const msgEl = container.querySelector('#studio-pin-msg');
+      msgEl.textContent = '⏳ સેવ થઈ રહ્યું છે...';
+      msgEl.style.color = '#93c5fd';
+      try {
+        const r = await fetch('/api/studio-auth/change-pin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPin: curEl.value.trim(), newPin: newEl.value.trim() })
+        });
+        const d = await r.json();
+        if (!r.ok || !d.success) throw new Error(d.error || 'પાસવર્ડ બદલાયો નથી.');
+        curEl.value = '';
+        newEl.value = '';
+        msgEl.style.color = '#34d399';
+        msgEl.textContent = '✅ નવો Admin Password સફળતાપૂર્વક સેટ થઈ ગયો છે!';
+      } catch (err) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = '⚠️ ' + err.message;
+      }
     });
 
     // Save Settings

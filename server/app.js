@@ -42,13 +42,36 @@ app.use(express.json({ limit: '500mb' }));
 app.use(express.urlencoded({ extended: true, limit: '500mb' }));
 app.use(express.raw({ type: ['video/*', 'application/octet-stream'], limit: '500mb' }));
 
-// Studio Admin Password Verification
-const STUDIO_ADMIN_PIN = String(process.env.STUDIO_ADMIN_PIN || '1234').trim();
+// Studio Admin Password Verification & Self-Service Change
+const STUDIO_AUTH_FILE = path.join(__dirname, '..', 'data', 'studio_auth.json');
+function getStudioAdminPin() {
+  try {
+    if (fs.existsSync(STUDIO_AUTH_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(STUDIO_AUTH_FILE, 'utf8'));
+      if (parsed && parsed.pin) return String(parsed.pin).trim();
+    }
+  } catch (_) {}
+  return String(process.env.STUDIO_ADMIN_PIN || '1234').trim();
+}
 app.post('/api/studio-auth/verify', (req, res) => {
   const pin = String(req.body?.pin || '').trim();
-  if (!pin || pin !== STUDIO_ADMIN_PIN) {
+  if (!pin || pin !== getStudioAdminPin()) {
     return res.status(401).json({ success: false, error: 'ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.' });
   }
+  res.json({ success: true });
+});
+app.post('/api/studio-auth/change-pin', (req, res) => {
+  const currentPin = String(req.body?.currentPin || '').trim();
+  const newPin = String(req.body?.newPin || '').trim();
+  if (!currentPin || currentPin !== getStudioAdminPin()) {
+    return res.status(401).json({ success: false, error: 'હાલનો (જૂનો) પાસવર્ડ ખોટો છે.' });
+  }
+  if (newPin.length < 4) {
+    return res.status(400).json({ success: false, error: 'નવો પાસવર્ડ ઓછામાં ઓછો ૪ અંક/અક્ષરનો રાખો.' });
+  }
+  const dir = path.dirname(STUDIO_AUTH_FILE);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(STUDIO_AUTH_FILE, JSON.stringify({ pin: newPin, updatedAt: new Date().toISOString() }, null, 2), 'utf8');
   res.json({ success: true });
 });
 
