@@ -1,5 +1,5 @@
 import { api } from './api.js?v=103.2';
-import { copyToClipboard } from './utils/clipboard.js?v=90.0';
+import { copyToClipboard } from './utils/clipboard.js?v=92.0';
 import { projectState } from './utils/projectState.js?v=102.0';
 import { renderProjects } from './views/projects.js?v=90.0';
 import { renderHome } from './views/home.js?v=100.2';
@@ -15,13 +15,13 @@ import { renderChatGPT } from './views/chatgpt.js?v=90.0';
 import { renderSlidePrompts } from './views/slideprompts.js?v=101.7';
 import { renderResearch } from './views/research.js?v=90.0';
 import { renderSettings } from './views/settings.js?v=101.0';
-import { renderMyVoice } from './views/myvoice.js?v=100.0';
+import { renderMyVoice } from './views/myvoice.js?v=101.0';
 import { renderSlideEditor } from './views/slideeditor.js?v=99.0';
 import { renderWorkspace } from './views/workspace.js?v=99.9';
 import { renderSEODescription } from './views/seodescription.js?v=99.0';
 import { renderEditing } from './views/editing.js?v=99.0';
 import { renderCanva } from './views/canva.js?v=99.0';
-import { renderVideoEditor } from './views/videoeditor.js?v=102.0';
+import { renderVideoEditor } from './views/videoeditor.js?v=103.0';
 import { renderVideoEditDemo } from './views/videoEditDemo.js?v=99.0';
 import { renderSavedHub } from './views/savedhub.js?v=1.0';
 import { renderSavedAudios } from './views/savedaudios.js?v=101.4';
@@ -32,7 +32,7 @@ import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
 import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { renderAdsReport } from './views/adsreport.js?v=1.0';
 import { renderPromptMaker } from './views/promptmaker.js?v=1.0';
-import { renderScriptApply } from './views/scriptapply.js?v=1.0';
+import { renderScriptApply } from './views/scriptapply.js?v=2.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {

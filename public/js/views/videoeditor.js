@@ -6,7 +6,7 @@
  */
 
 import { projectState, isContentMatchingTopic, buildTopicProjectKit } from '../utils/projectState.js';
-import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
 import { openFolderNotebookModal } from '../utils/folderNotebookModal.js';
 import { getAllSlideAudioRecords, saveSlideAudioRecord, clearAllProjectSlideAudios, uploadAudioToServer } from '../utils/audioStorage.js';
 import { getProjectPresentation, getProjectPresentationList, saveProjectPresentation, getPresentationViewUrl } from '../utils/presentationStorage.js';

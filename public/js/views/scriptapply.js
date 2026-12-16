@@ -1,4 +1,4 @@
-import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=91.0';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
 import { projectState } from '../utils/projectState.js?v=102.0';
 import { parseChatGptScriptText } from '../utils/externalSlideParser.js';
 import { saveScriptToDatabase } from '../utils/scriptDbSync.js';

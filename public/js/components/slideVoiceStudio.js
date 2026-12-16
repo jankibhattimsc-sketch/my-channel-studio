@@ -22,7 +22,7 @@
  */
 
 import { projectState, isContentMatchingTopic, buildTopicProjectKit } from '../utils/projectState.js';
-import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
 import { api } from '../api.js';
 import {
   getProjectPresentation,
@@ -59,7 +59,7 @@ import {
 } from '../utils/audioRecorderEnhancer.js';
 import { stitchAudioBuffers } from '../utils/audioStitcher.js';
 import { MultitrackAudioEngine } from '../utils/multitrackAudioEngine.js';
-import { renderVideoEditor } from '../views/videoeditor.js?v=102.0';
+import { renderVideoEditor } from '../views/videoeditor.js?v=103.0';
 import { formatIndianDateTimeDisplay } from '../utils/dateTimeIntelligence.js';
 
 function blobToDataUrl(blob) {
