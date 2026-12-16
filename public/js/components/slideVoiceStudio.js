@@ -383,7 +383,7 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
   let scriptSections = [];
   let isFullScriptModalOpen = false;
   let isChatGptPasteModalOpen = false;
-  let teleprompterViewMode = 'slidewise'; // 'slidewise' | 'full'
+  let teleprompterViewMode = 'full'; // 'slidewise' | 'full'
   let mobileActiveView = 'all'; // 'all' | 'slide' | 'script' | 'audio'
 
   // Slide Audio State: { [slideKey]: { id, slideId, slideNumber, blob, dataUrl, url, duration, status, recordedScriptHash, recordedScriptText, auditStatus, verificationDetails, enhancedDataUrl } }

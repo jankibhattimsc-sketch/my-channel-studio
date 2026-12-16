@@ -16,7 +16,7 @@ export async function renderScriptApply(container, navigateTo) {
 
       <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span id="sa-word-count" style="font-size:0.85rem; font-weight:700; color:#34d399;">0 શબ્દો</span>
+          <span id="sa-word-count" style="font-size:0.85rem; font-weight:700; color:#34d399;">♾️ Unlimited શબ્દો (0 શબ્દો)</span>
           <div style="display:flex; gap:8px;">
             <button id="sa-paste-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #38bdf8; color:#38bdf8;">📋 Paste કરો</button>
             <button id="sa-clear-btn" type="button" class="btn btn-outline" style="padding:8px 12px; font-weight:700;">🗑️ સાફ કરો</button>

@@ -459,7 +459,7 @@ export async function renderVideoEditor(container, navigateTo) {
   // Active view: always default to 'preview' so slides, clips and audio recorder are immediately accessible!
   let activeViewMode = 'preview';
   let activeVideoScriptTab = 'full'; // 'full' | 'clip'
-  let liveTeleprompterMode = 'clip'; // 'clip' | 'full'
+  let liveTeleprompterMode = 'full'; // 'clip' | 'full'
   let formattedVideoCreationTime = 'હમણાં જ તૈયાર થયો (Just Now)';
 
   function getProjectFullScriptText() {
