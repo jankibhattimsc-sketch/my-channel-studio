@@ -3783,18 +3783,14 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
       }
     });
 
-    // Paste script from clipboard
+    // Paste script from clipboard or mobile/tablet modal
     targetContainer.querySelector('#svr-btn-paste-script')?.addEventListener('click', async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        const ta = targetContainer.querySelector('#svr-slide-script-text');
-        if (ta && text) {
-          ta.value = text;
-          saveSlideScriptText(text);
-          showNoticeToast('📋 સ્ક્રિપ્ટ સફળતાપૂર્વક પેસ્ટ થઈ ગઈ!', 'success');
-        }
-      } catch (err) {
-        alert('ક્લિપબોર્ડ પરવાનગી મળી નથી: ' + err.message);
+      const text = await readClipboardOrOpenPasteModal('સ્લાઇડ સ્ક્રિપ્ટ પેસ્ટ કરો');
+      const ta = targetContainer.querySelector('#svr-slide-script-text');
+      if (ta && text) {
+        ta.value = text;
+        saveSlideScriptText(text);
+        showNoticeToast('📋 સ્ક્રિપ્ટ સફળતાપૂર્વક પેસ્ટ થઈ ગઈ!', 'success');
       }
     });
 

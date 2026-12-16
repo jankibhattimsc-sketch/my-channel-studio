@@ -6261,13 +6261,7 @@ export async function renderVideoEditor(container, navigateTo) {
       renderView();
     });
     container.querySelector('#btn-sec3-tp-paste')?.addEventListener('click', async () => {
-      let pastedText = '';
-      try {
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          pastedText = await navigator.clipboard.readText();
-        }
-      } catch (_) {}
-      if (!pastedText) pastedText = prompt('સ્ક્રિપ્ટ અહીં પેસ્ટ કરો (Ctrl+V):');
+      const pastedText = await readClipboardOrOpenPasteModal('સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
       if (pastedText && pastedText.trim()) {
         const trimmed = pastedText.trim();
         if (liveTeleprompterMode === 'full' || trimmed.includes('[સ્લાઇડ') || trimmed.includes('[Slide') || trimmed.length > 300) {
@@ -7596,13 +7590,7 @@ export async function renderVideoEditor(container, navigateTo) {
       renderView();
     });
     container.querySelector('#btn-live-tp-paste')?.addEventListener('click', async () => {
-      let pastedText = '';
-      try {
-        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-          pastedText = await navigator.clipboard.readText();
-        }
-      } catch (_) {}
-      if (!pastedText) pastedText = prompt('સ્ક્રિપ્ટ અહીં પેસ્ટ કરો (Ctrl+V):');
+      const pastedText = await readClipboardOrOpenPasteModal('સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
       if (pastedText && pastedText.trim()) {
         const trimmed = pastedText.trim();
         if (liveTeleprompterMode === 'full' || trimmed.includes('[સ્લાઇડ') || trimmed.includes('[Slide') || trimmed.length > 300) {
