@@ -100,6 +100,34 @@ app.post('/api/sync/projects', (req, res) => {
   }
 });
 
+// Quick Cloud Script Sync (PC <-> Tablet 1-click full script transfer, zero clipboard truncation)
+const QUICK_SCRIPT_FILE = path.join(__dirname, '..', 'data', 'quick_script.json');
+let quickScriptMemory = { text: '', updatedAt: null };
+app.get('/api/quick-script', (req, res) => {
+  try {
+    if (fs.existsSync(QUICK_SCRIPT_FILE)) {
+      const data = JSON.parse(fs.readFileSync(QUICK_SCRIPT_FILE, 'utf8'));
+      if (data && typeof data.text === 'string') {
+        quickScriptMemory = data;
+      }
+    }
+  } catch (_) {}
+  res.json({ success: true, text: quickScriptMemory.text || '', updatedAt: quickScriptMemory.updatedAt || null });
+});
+app.post('/api/quick-script', (req, res) => {
+  try {
+    const text = typeof req.body?.text === 'string' ? req.body.text : '';
+    const payload = { text, updatedAt: new Date().toISOString() };
+    quickScriptMemory = payload;
+    const dir = path.dirname(QUICK_SCRIPT_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(QUICK_SCRIPT_FILE, JSON.stringify(payload), 'utf8');
+    res.json({ success: true, length: text.length, updatedAt: payload.updatedAt });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');

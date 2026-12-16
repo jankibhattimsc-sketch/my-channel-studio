@@ -20,6 +20,7 @@ export async function renderScriptApply(container, navigateTo) {
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button id="sa-paste-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #38bdf8; color:#38bdf8;">📋 Paste કરો</button>
             <button id="sa-append-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #10b981; color:#34d399;">➕ વધુ ઉમેરો</button>
+            <button id="sa-cloud-pull-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #f59e0b; color:#fbbf24;">☁️ Cloud માંથી લાવો</button>
             <label for="sa-file-input" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #a855f7; color:#c084fc; cursor:pointer; margin:0; display:inline-flex; align-items:center;">📄 .TXT ફાઇલ</label>
             <input id="sa-file-input" type="file" accept=".txt,.md,.csv,text/plain" style="display:none;" />
             <button id="sa-clear-btn" type="button" class="btn btn-outline" style="padding:8px 12px; font-weight:700;">🗑️ સાફ કરો</button>
@@ -42,15 +43,22 @@ export async function renderScriptApply(container, navigateTo) {
   const countEl = container.querySelector('#sa-word-count');
   const statusEl = container.querySelector('#sa-status');
 
+  function autoSizeTextarea() {
+    ta.style.height = 'auto';
+    ta.style.height = `${Math.max(360, ta.scrollHeight + 18)}px`;
+  }
+
   function updateCount() {
     const txt = (ta.value || '').trim();
     const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
     const paras = txt ? txt.split(/\n\s*\n+/).filter(Boolean).length : 0;
     const min = (words / 130).toFixed(1);
     countEl.textContent = `${words} શબ્દો • ${paras} પેરેગ્રાફ (~${min} મિનિટ)`;
+    autoSizeTextarea();
   }
   updateCount();
   ta.addEventListener('input', updateCount);
+  ta.addEventListener('paste', () => setTimeout(updateCount, 30));
 
   async function saveScriptEverywhere() {
     const raw = (ta.value || '').trim();
@@ -93,17 +101,43 @@ export async function renderScriptApply(container, navigateTo) {
       }, { notify: false, showToast: false });
     } catch (_) {}
 
+    try {
+      await fetch('/api/quick-script', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: raw })
+      });
+    } catch (_) {}
+
     statusEl.innerHTML = `<span style="color:#34d399;">✅ આખી સ્ક્રિપ્ટ Audio અને Video બંનેમાં સેવ થઈ ગઈ છે!</span>`;
     showNoticeToast('✅ સ્ક્રિપ્ટ Audio અને Video બંનેમાં ઉમેરાઈ ગઈ!', 'success');
     return true;
   }
 
   container.querySelector('#sa-paste-btn').addEventListener('click', async () => {
-    const txt = await readClipboardOrOpenPasteModal('આખી સ્ક્રિપ્ટ અહીં પેસ્ટ કરો', { initialValue: ta.value || '' });
+    const txt = await readClipboardOrOpenPasteModal('આખી સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
     if (txt) {
       ta.value = txt;
       updateCount();
       await saveScriptEverywhere();
+    }
+  });
+
+  container.querySelector('#sa-cloud-pull-btn').addEventListener('click', async () => {
+    statusEl.innerHTML = `<span style="color:#fbbf24;">☁️ Cloud માંથી પૂરી સ્ક્રિપ્ટ લાવી રહ્યા છીએ...</span>`;
+    try {
+      const res = await fetch('/api/quick-script');
+      const data = await res.json();
+      if (data?.text && data.text.trim()) {
+        ta.value = data.text.trim();
+        updateCount();
+        await saveScriptEverywhere();
+        showNoticeToast('☁️ Cloud માંથી પૂરી સ્ક્રિપ્ટ આવી ગઈ!', 'success');
+      } else {
+        statusEl.innerHTML = `<span style="color:#f87171;">☁️ Cloud માં હજુ કોઈ સ્ક્રિપ્ટ સેવ નથી. પહેલા PC અથવા અહીં Paste કરીને સેવ કરો.</span>`;
+      }
+    } catch (_) {
+      statusEl.innerHTML = `<span style="color:#f87171;">⚠️ Cloud કનેક્શન નિષ્ફળ ગયું.</span>`;
     }
   });
 
