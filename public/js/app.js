@@ -31,6 +31,8 @@ import { renderTalkingAvatar } from './views/talkingavatar.js?v=103.2';
 import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
 import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { renderAdsReport } from './views/adsreport.js?v=1.0';
+import { renderPromptMaker } from './views/promptmaker.js?v=1.0';
+import { renderScriptApply } from './views/scriptapply.js?v=1.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {
@@ -336,6 +338,8 @@ class App {
       worksheet: '🧩 ૧૫. Kids Worksheet AI Studio (A4 PDF + Store Publish)',
       autopipeline: '⚡ ઓટો વિડિયો પાઇપલાઇન (Topic → WhatsApp Speech → Video)',
       adsreport: '📊 Google Ads & AdMob Complete Profit Report',
+      promptmaker: '✨ ૫A. Prompt Maker (Mobile + Web)',
+      scriptapply: '📥 ૫B. Script → Audio & Video (Mobile + Web)',
       home: '📊 ૧. 48h YouTube AI Studio',
       dashboard: '📊 ૧. 48h YouTube AI Studio',
       pastetopics: '📝 ૨. Paste Topics (મારા વિષયો પેસ્ટ કરો)',
@@ -463,6 +467,12 @@ class App {
           break;
         case 'adsreport':
           await renderAdsReport(this.container, navCallback);
+          break;
+        case 'promptmaker':
+          await renderPromptMaker(this.container, navCallback);
+          break;
+        case 'scriptapply':
+          await renderScriptApply(this.container, navCallback);
           break;
         case 'analytics':
           await renderAnalytics(this.container, navCallback);
