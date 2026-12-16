@@ -144,7 +144,7 @@ class OpenAIService {
           model,
           messages: apiMessages,
           temperature: 0.7,
-          max_tokens: 2500
+          max_tokens: 4096
         });
 
         const replyContent = response.choices[0].message.content;
@@ -2260,7 +2260,7 @@ Always inspect any attached photos carefully and answer in clear, natural, easy-
           userText: answerText,
           imagesBase64: validImages,
           temperature: 0.7,
-          maxTokens: 2500
+          maxTokens: 8192
         });
         if (gem && gem.text) {
           return {
@@ -2295,7 +2295,7 @@ Always inspect any attached photos carefully and answer in clear, natural, easy-
             { role: 'user', content: userContent }
           ],
           temperature: 0.7,
-          max_tokens: 2500
+          max_tokens: 4096
         });
 
         return {
