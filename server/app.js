@@ -128,6 +128,48 @@ app.post('/api/quick-script', (req, res) => {
   }
 });
 
+// Fetch full script text from a public URL or Google Docs link (bypasses tablet clipboard limits)
+app.post('/api/fetch-script-url', async (req, res) => {
+  try {
+    let targetUrl = String(req.body?.url || '').trim();
+    if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
+      return res.status(400).json({ success: false, error: 'માન્ય http/https લિંક નાખો.' });
+    }
+    const gdocMatch = targetUrl.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/i);
+    if (gdocMatch) {
+      targetUrl = `https://docs.google.com/document/d/${gdocMatch[1]}/export?format=txt`;
+    }
+    const response = await fetch(targetUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GyanYatraStudio/1.0)' }
+    });
+    if (!response.ok) {
+      return res.status(502).json({ success: false, error: `લિંક ખુલી શકી નહીં (HTTP ${response.status}).` });
+    }
+    const contentType = response.headers.get('content-type') || '';
+    let text = await response.text();
+    if (contentType.includes('text/html') || /<html/i.test(text.slice(0, 500))) {
+      text = text
+        .replace(/<script[\s\S]*?<\/script>/gi, '\n')
+        .replace(/<style[\s\S]*?<\/style>/gi, '\n')
+        .replace(/<\/(p|div|li|h[1-6]|br|tr)>/gi, '\n')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+    if (!text || text.length < 10) {
+      return res.status(422).json({ success: false, error: 'આ લિંકમાંથી સ્ક્રિપ્ટનું લખાણ મળ્યું નથી (લિંક Public હોવી જરૂરી છે).' });
+    }
+    res.json({ success: true, text: text.trim() });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');

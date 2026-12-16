@@ -7,6 +7,15 @@
   "orientation": "portrait",
   "background_color": "#0a0d14",
   "theme_color": "#dc2626",
+  "share_target": {
+    "action": "/#scriptapply",
+    "method": "GET",
+    "params": {
+      "title": "shared_title",
+      "text": "shared_text",
+      "url": "shared_url"
+    }
+  },
   "icons": [
     {
       "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23dc2626'/><polygon points='200,150 360,256 200,362' fill='%23ffffff'/><circle cx='380' cy='140' r='40' fill='%2310b981'/></svg>",

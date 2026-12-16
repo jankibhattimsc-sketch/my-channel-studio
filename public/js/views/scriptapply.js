@@ -14,6 +14,23 @@ export async function renderScriptApply(container, navigateTo) {
         <div style="font-size: 0.88rem; color: #d1fae5;">અહીં ફક્ત તમારી આખી સ્ક્રિપ્ટ પેસ્ટ કરો — તરત જ તે <b>Audio Studio</b> અને <b>Video Editor</b> બંનેમાં આપમેળે સેટ થઈ જશે!</div>
       </div>
 
+      <div class="card" style="padding: 18px; border: 1.5px solid #8b5cf6; background: linear-gradient(135deg, #1e1b4b, #0f172a); display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-weight: 800; font-size: 0.98rem; color: #e9d5ff;">✨ રસ્તો ૧ (સૌથી સરળ — Copy-Paste વગર): અહીં જ પૂરી સ્ક્રિપ્ટ બનાવો</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input id="sa-ai-topic" type="text" placeholder="વિષય અથવા પ્રોમ્પ્ટ લખો (દા.ત. આંગણવાડી ભરતી ૨૦૨૬ સંપૂર્ણ માહિતી)..." style="flex:1; min-width:220px; padding:10px 12px; border-radius:10px; border:1px solid #6366f1; background:#020617; color:#f8fafc; font-size:0.95rem;" value="${String(project.topic || '').replace(/"/g, '&quot;')}" />
+          <select id="sa-ai-length" style="padding:10px 12px; border-radius:10px; border:1px solid #6366f1; background:#020617; color:#f8fafc; font-weight:700;">
+            <option value="1200">લાંબી સ્ક્રિપ્ટ (~1200+ શબ્દો)</option>
+            <option value="800">મધ્યમ સ્ક્રિપ્ટ (~800 શબ્દો)</option>
+            <option value="500">ટૂંકી સ્ક્રિપ્ટ (~500 શબ્દો)</option>
+          </select>
+          <button id="sa-ai-generate-btn" type="button" class="btn btn-primary" style="padding:10px 16px; font-weight:800; background:linear-gradient(135deg, #7c3aed, #2563eb); border:none;">✨ પૂરી સ્ક્રિપ્ટ બનાવો</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid rgba(148,163,184,0.2); padding-top:10px;">
+          <input id="sa-url-input" type="url" placeholder="અથવા Google Docs / Public Link અહીં નાખો..." style="flex:1; min-width:220px; padding:9px 12px; border-radius:10px; border:1px solid #334155; background:#020617; color:#f8fafc; font-size:0.88rem;" />
+          <button id="sa-url-fetch-btn" type="button" class="btn btn-outline" style="padding:9px 14px; font-weight:800; border:1.5px solid #38bdf8; color:#38bdf8;">🔗 લિંકમાંથી લાવો</button>
+        </div>
+      </div>
+
       <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <span id="sa-word-count" style="font-size:0.85rem; font-weight:700; color:#34d399;">♾️ Unlimited શબ્દો (0 શબ્દો)</span>
@@ -167,6 +184,84 @@ export async function renderScriptApply(container, navigateTo) {
     updateCount();
     statusEl.textContent = '';
   });
+
+  container.querySelector('#sa-ai-generate-btn').addEventListener('click', async () => {
+    const topicVal = (container.querySelector('#sa-ai-topic')?.value || '').trim();
+    const targetWords = container.querySelector('#sa-ai-length')?.value || '1200';
+    if (!topicVal) {
+      statusEl.innerHTML = `<span style="color:#f87171;">પહેલા વિષય લખો.</span>`;
+      return;
+    }
+    const btn = container.querySelector('#sa-ai-generate-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ સ્ક્રિપ્ટ બની રહી છે...';
+    statusEl.innerHTML = `<span style="color:#c084fc;">✨ AI દ્વારા પૂરી ગુજરાતી સ્ક્રિપ્ટ તૈયાર થઈ રહી છે...</span>`;
+    try {
+      const prompt = `નીચેના વિષય પર YouTube વિડીયો માટે સંપૂર્ણ, વિગતવાર અને બોલવામાં સરળ શુદ્ધ ગુજરાતી સ્ક્રિપ્ટ લખો (આશરે ${targetWords} શબ્દો, કોઈ પણ મુદ્દો ટૂંકાવ્યા વગર સંપૂર્ણ પેરેગ્રાફ સાથે, [સ્લાઇડ #1], [સ્લાઇડ #2]... વિભાગોમાં વહેંચાયેલી):\n\nવિષય: ${topicVal}`;
+      const res = await fetch('/api/chat/smart-answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, userInput: topicVal, answerLanguage: 'gu' })
+      });
+      const data = await res.json();
+      if (data?.success && data?.answer) {
+        ta.value = data.answer.trim();
+        updateCount();
+        await saveScriptEverywhere();
+        showNoticeToast('✨ પૂરી સ્ક્રિપ્ટ તૈયાર થઈ ગઈ અને સેવ થઈ ગઈ!', 'success');
+      } else {
+        statusEl.innerHTML = `<span style="color:#f87171;">⚠️ ${data?.error || 'AI સ્ક્રિપ્ટ બની શકી નહીં.'}</span>`;
+      }
+    } catch (_) {
+      statusEl.innerHTML = `<span style="color:#f87171;">⚠️ સર્વર સાથે કનેક્શન નિષ્ફળ ગયું.</span>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ પૂરી સ્ક્રિપ્ટ બનાવો';
+    }
+  });
+
+  container.querySelector('#sa-url-fetch-btn').addEventListener('click', async () => {
+    const urlVal = (container.querySelector('#sa-url-input')?.value || '').trim();
+    if (!urlVal) {
+      statusEl.innerHTML = `<span style="color:#f87171;">પહેલા લિંક નાખો.</span>`;
+      return;
+    }
+    statusEl.innerHTML = `<span style="color:#38bdf8;">🔗 લિંકમાંથી પૂરી સ્ક્રિપ્ટ લાવી રહ્યા છીએ...</span>`;
+    try {
+      const res = await fetch('/api/fetch-script-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: urlVal })
+      });
+      const data = await res.json();
+      if (data?.success && data?.text) {
+        ta.value = data.text.trim();
+        updateCount();
+        await saveScriptEverywhere();
+        showNoticeToast('🔗 લિંકમાંથી પૂરી સ્ક્રિપ્ટ આવી ગઈ!', 'success');
+      } else {
+        statusEl.innerHTML = `<span style="color:#f87171;">⚠️ ${data?.error || 'લિંકમાંથી લખાણ મળ્યું નહીં.'}</span>`;
+      }
+    } catch (_) {
+      statusEl.innerHTML = `<span style="color:#f87171;">⚠️ લિંક લાવવામાં નિષ્ફળતા.</span>`;
+    }
+  });
+
+  // Handle Android / Tablet PWA Share Target (?shared_text=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const sharedText = params.get('shared_text') || params.get('shared_title') || '';
+    const sharedUrl = params.get('shared_url') || '';
+    if (sharedText.trim() && sharedText.trim().length > 20) {
+      ta.value = sharedText.trim();
+      updateCount();
+      saveScriptEverywhere();
+      window.history.replaceState({}, '', window.location.pathname + '#scriptapply');
+    } else if (sharedUrl.trim()) {
+      const urlInput = container.querySelector('#sa-url-input');
+      if (urlInput) urlInput.value = sharedUrl.trim();
+    }
+  } catch (_) {}
 
   container.querySelector('#sa-save-only').addEventListener('click', saveScriptEverywhere);
   container.querySelector('#sa-go-audio').addEventListener('click', async () => {
