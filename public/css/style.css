@@ -918,10 +918,10 @@ p, span, li, a {
   }
 
   #svr-slide-script-text {
-    height: 180px !important;
-    min-height: 160px !important;
+    height: 320px !important;
+    min-height: 280px !important;
     font-size: 16px !important;
-    line-height: 1.5 !important;
+    line-height: 1.55 !important;
     padding: 10px !important;
     box-sizing: border-box !important;
     width: 100% !important;

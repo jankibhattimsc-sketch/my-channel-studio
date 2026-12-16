@@ -1,4 +1,4 @@
-import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=93.0';
 import { projectState } from '../utils/projectState.js?v=102.0';
 import { parseChatGptScriptText } from '../utils/externalSlideParser.js';
 import { saveScriptToDatabase } from '../utils/scriptDbSync.js';
@@ -17,8 +17,11 @@ export async function renderScriptApply(container, navigateTo) {
       <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <span id="sa-word-count" style="font-size:0.85rem; font-weight:700; color:#34d399;">♾️ Unlimited શબ્દો (0 શબ્દો)</span>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button id="sa-paste-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #38bdf8; color:#38bdf8;">📋 Paste કરો</button>
+            <button id="sa-append-btn" type="button" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #10b981; color:#34d399;">➕ વધુ ઉમેરો</button>
+            <label for="sa-file-input" class="btn btn-outline" style="padding:8px 14px; font-weight:800; border:1.5px solid #a855f7; color:#c084fc; cursor:pointer; margin:0; display:inline-flex; align-items:center;">📄 .TXT ફાઇલ</label>
+            <input id="sa-file-input" type="file" accept=".txt,.md,.csv,text/plain" style="display:none;" />
             <button id="sa-clear-btn" type="button" class="btn btn-outline" style="padding:8px 12px; font-weight:700;">🗑️ સાફ કરો</button>
           </div>
         </div>
@@ -42,8 +45,9 @@ export async function renderScriptApply(container, navigateTo) {
   function updateCount() {
     const txt = (ta.value || '').trim();
     const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+    const paras = txt ? txt.split(/\n\s*\n+/).filter(Boolean).length : 0;
     const min = (words / 130).toFixed(1);
-    countEl.textContent = `${words} શબ્દો (~${min} મિનિટ)`;
+    countEl.textContent = `${words} શબ્દો • ${paras} પેરેગ્રાફ (~${min} મિનિટ)`;
   }
   updateCount();
   ta.addEventListener('input', updateCount);
@@ -95,12 +99,33 @@ export async function renderScriptApply(container, navigateTo) {
   }
 
   container.querySelector('#sa-paste-btn').addEventListener('click', async () => {
-    const txt = await readClipboardOrOpenPasteModal('આખી સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
+    const txt = await readClipboardOrOpenPasteModal('આખી સ્ક્રિપ્ટ અહીં પેસ્ટ કરો', { initialValue: ta.value || '' });
     if (txt) {
       ta.value = txt;
       updateCount();
       await saveScriptEverywhere();
     }
+  });
+
+  container.querySelector('#sa-append-btn').addEventListener('click', async () => {
+    const txt = await readClipboardOrOpenPasteModal('વધુ પેરેગ્રાફ અહીં પેસ્ટ કરો (પાછળ ઉમેરાશે)');
+    if (txt) {
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${txt}` : txt;
+      updateCount();
+      await saveScriptEverywhere();
+    }
+  });
+
+  container.querySelector('#sa-file-input').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const txt = await file.text();
+    if (txt && txt.trim()) {
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${txt.trim()}` : txt.trim();
+      updateCount();
+      await saveScriptEverywhere();
+    }
+    e.target.value = '';
   });
 
   container.querySelector('#sa-clear-btn').addEventListener('click', () => {

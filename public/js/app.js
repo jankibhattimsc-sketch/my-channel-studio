@@ -32,7 +32,7 @@ import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
 import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { renderAdsReport } from './views/adsreport.js?v=1.0';
 import { renderPromptMaker } from './views/promptmaker.js?v=1.0';
-import { renderScriptApply } from './views/scriptapply.js?v=2.0';
+import { renderScriptApply } from './views/scriptapply.js?v=3.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {
