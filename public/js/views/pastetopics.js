@@ -11,7 +11,7 @@
  */
 
 import { api } from '../api.js';
-import { copyToClipboard, showNoticeToast } from '../utils/clipboard.js';
+import { copyToClipboard, showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
 import { projectState } from '../utils/projectState.js';
 import { 
   getCurrentIST, 
@@ -271,25 +271,12 @@ export async function renderPasteTopics(container, navigateTo) {
 
     container.querySelector('#btn-pastetopics-add')?.addEventListener('click', handleAddPastedTopics);
 
-    // Clipboard paste handler
+    // Clipboard paste handler (full multi-line tablet/mobile modal)
     container.querySelector('#btn-pastetopics-clipboard')?.addEventListener('click', async () => {
-      try {
-        let text = '';
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          text = await navigator.clipboard.readText().catch(() => '');
-        }
-        if (!text) {
-          text = prompt('ChatGPT માંથી કોપી કરેલા વિષયો અહીં પેસ્ટ કરો (Ctrl+V):') || '';
-        }
-        if (text && text.trim() && pasteTopicTa) {
-          pasteTopicTa.value = text.trim();
-          showNoticeToast('📋 લખાણ પેસ્ટ થઈ ગયું! હવે "➕ વિષય ઉમેરો" દબાવો.', 'info');
-        }
-      } catch (_) {
-        const text = prompt('ChatGPT માંથી કોપી કરેલા વિષયો અહીં પેસ્ટ કરો (Ctrl+V):');
-        if (text && text.trim() && pasteTopicTa) {
-          pasteTopicTa.value = text.trim();
-        }
+      const text = await readClipboardOrOpenPasteModal('ChatGPT માંથી કોપી કરેલા વિષયો અહીં પેસ્ટ કરો');
+      if (text && text.trim() && pasteTopicTa) {
+        pasteTopicTa.value = text.trim();
+        showNoticeToast('📋 લખાણ પેસ્ટ થઈ ગયું! હવે "➕ વિષય ઉમેરો" દબાવો.', 'info');
       }
     });
   }

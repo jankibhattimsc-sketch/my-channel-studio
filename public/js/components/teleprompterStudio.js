@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { copyToClipboard } from '../utils/clipboard.js';
+import { copyToClipboard, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=92.0';
 import { projectState } from '../utils/projectState.js';
 import { LiveAudioRecorder, enhanceAudioBuffer } from '../utils/audioRecorderEnhancer.js';
 
@@ -131,7 +131,7 @@ export function mountTeleprompterStudio(targetContainer, options = {}) {
             <div id="tp-reading-guide" style="position: sticky; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #38bdf8, transparent); opacity: 0.6; pointer-events: none; margin-bottom: 14px;"></div>
 
             <!-- Editable Text Block -->
-            <div id="tp-reader-content" contenteditable="true" spellcheck="false" style="font-size: ${currentFontSize}px; line-height: 1.85; font-weight: 500; outline: none; min-height: 380px; white-space: pre-wrap; word-break: break-word;">${currentScriptText}</div>
+            <div id="tp-reader-content" contenteditable="true" spellcheck="false" style="font-size: ${currentFontSize}px; line-height: 1.85; font-weight: 500; outline: none; min-height: 380px; white-space: pre-wrap; word-break: break-word;">${String(currentScriptText || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
           </div>
 
           <!-- Teleprompter Footer Stats -->
@@ -409,35 +409,19 @@ export function mountTeleprompterStudio(targetContainer, options = {}) {
     });
   });
 
-  // Paste from clipboard
+  // Paste from clipboard or full-script mobile/tablet modal
   btnPasteClipboard?.addEventListener('click', async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text && text.trim()) {
-        readerContent.innerText = text.trim();
-        currentScriptText = text.trim();
-        updateWordCount();
-        screenBox.scrollTop = 0;
-        projectState.updateTool('script', {
-          fullText: currentScriptText,
-          teleprompterText: currentScriptText,
-          isCompleted: true
-        });
-      }
-    } catch (e) {
-      // Fallback
-      const userText = prompt('અહીં તમારી સ્ક્રિપ્ટ અથવા લખાણ પેસ્ટ કરો:');
-      if (userText && userText.trim()) {
-        readerContent.innerText = userText.trim();
-        currentScriptText = userText.trim();
-        updateWordCount();
-        screenBox.scrollTop = 0;
-        projectState.updateTool('script', {
-          fullText: currentScriptText,
-          teleprompterText: currentScriptText,
-          isCompleted: true
-        });
-      }
+    const text = await readClipboardOrOpenPasteModal('સંપૂર્ણ સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
+    if (text && text.trim()) {
+      readerContent.innerText = text.trim();
+      currentScriptText = text.trim();
+      updateWordCount();
+      screenBox.scrollTop = 0;
+      projectState.updateTool('script', {
+        fullText: currentScriptText,
+        teleprompterText: currentScriptText,
+        isCompleted: true
+      });
     }
   });
 

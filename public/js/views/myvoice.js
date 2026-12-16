@@ -4,7 +4,7 @@ import { openFolderNotebookModal } from '../utils/folderNotebookModal.js';
 import { projectState } from '../utils/projectState.js';
 import { cleanGujaratiPhoneticsClient } from '../utils/voiceActorHelper.js';
 import { LiveAudioRecorder, enhanceAudioBuffer } from '../utils/audioRecorderEnhancer.js';
-import { mountTeleprompterStudio } from '../components/teleprompterStudio.js';
+import { mountTeleprompterStudio } from '../components/teleprompterStudio.js?v=102.0';
 import { mountSlideVoiceStudio } from '../components/slideVoiceStudio.js?v=101.0';
 
 export const AUDIO_TONE_PROMPT = "Read the following Gujarati government job news in a warm, natural, conversational voice, like an experienced news presenter, not a fake TV-anchor voice. Start with an enthusiastic, clear voice to grab attention. For recruitment news: be optimistic, energetic and encouraging, with slight emphasis on number of vacancies, eligibility and last date. For salary hike/DA/allowance news: be happy, excited and reassuring, and say amounts, percentages and effective dates clearly and slightly slower. When mentioning last dates, warnings or important notices: become a little serious and urgent. End with a warm, friendly closing. Keep a medium pace with natural pauses at commas and full stops. Pronounce English words like DA, GPSC, OJAS clearly. Read only the script text below exactly as written, do not add or remove any words, and do not read these instructions aloud.";
