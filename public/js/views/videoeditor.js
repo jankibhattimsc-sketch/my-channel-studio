@@ -3117,10 +3117,10 @@ export async function renderVideoEditor(container, navigateTo) {
                   <textarea
                     id="live-teleprompter-script-ta"
                     class="font-gu"
-                    rows="7"
+                    rows="10"
                     placeholder="${liveTeleprompterMode === 'full' ? 'અહીં તમારા આખા વિડીયોની સંપૂર્ણ સ્ક્રિપ્ટ વાંચો અથવા પેસ્ટ કરો...' : 'અહીં આ સ્લાઇડ માટે બોલવાની સ્ક્રિપ્ટ વાંચો અથવા લખો...'}"
-                    style="width: 100%; min-height: 160px; font-size: 1.05rem; line-height: 1.7; resize: vertical; border-radius: 6px; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 12px; font-weight: 500; box-sizing: border-box;"
-                  >${liveTeleprompterMode === 'full' ? getProjectFullScriptText() : (curClip.scriptText || '')}</textarea>
+                    style="width: 100%; min-height: 280px; font-size: 1.05rem; line-height: 1.7; resize: vertical; border-radius: 6px; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 12px; font-weight: 500; box-sizing: border-box;"
+                  >${(liveTeleprompterMode === 'full' ? getProjectFullScriptText() : (curClip.scriptText || '')).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
 
                   <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #64748b; flex-wrap: wrap; gap: 6px;">
                     <span>💡 સ્લાઇડ સામે જોઈને સ્ક્રિપ્ટ વાંચો. રેકોર્ડિંગ પૂરું થતાં જ પંખા/રૂમનો ઘોંઘાટ આપમેળે સાફ થઈ જશે.</span>
@@ -3412,10 +3412,10 @@ export async function renderVideoEditor(container, navigateTo) {
                     <textarea
                       id="teleprompter-script-ta"
                       class="font-gu"
-                      rows="7"
+                      rows="10"
                       placeholder="${liveTeleprompterMode === 'full' ? 'અહીં તમારા આખા વિડીયોની સંપૂર્ણ સ્ક્રિપ્ટ વાંચો અથવા પેસ્ટ કરો...' : 'આ સ્લાઇડ માટે સ્ક્રિપ્ટ અહીં વાંચવા મળશે...'}"
-                      style="width: 100%; min-height: 160px; font-size: 1.05rem; line-height: 1.7; resize: vertical; border-radius: 8px; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 12px; font-weight: 500; box-sizing: border-box;"
-                    >${liveTeleprompterMode === 'full' ? getProjectFullScriptText() : (curClip.scriptText || '')}</textarea>
+                      style="width: 100%; min-height: 280px; font-size: 1.05rem; line-height: 1.7; resize: vertical; border-radius: 8px; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 12px; font-weight: 500; box-sizing: border-box;"
+                    >${(liveTeleprompterMode === 'full' ? getProjectFullScriptText() : (curClip.scriptText || '')).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
                   </div>
                   <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #64748b; flex-wrap: wrap; gap: 6px;">
                     <span>💡 સ્લાઇડ સામે જોઇને વાંચો. સાચો ઉચ્ચાર રાખવો.</span>

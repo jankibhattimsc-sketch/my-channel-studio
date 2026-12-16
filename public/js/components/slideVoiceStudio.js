@@ -59,7 +59,7 @@ import {
 } from '../utils/audioRecorderEnhancer.js';
 import { stitchAudioBuffers } from '../utils/audioStitcher.js';
 import { MultitrackAudioEngine } from '../utils/multitrackAudioEngine.js';
-import { renderVideoEditor } from '../views/videoeditor.js?v=99.9';
+import { renderVideoEditor } from '../views/videoeditor.js?v=102.0';
 import { formatIndianDateTimeDisplay } from '../utils/dateTimeIntelligence.js';
 
 function blobToDataUrl(blob) {
@@ -1626,7 +1626,8 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
                   placeholder="${teleprompterViewMode === 'full' ? 'અહીં સંપૂર્ણ વિડીયોની આખી સ્ક્રિપ્ટ પેસ્ટ કરો અથવા લખો...&#10;&#10;બટન દબાવતાં જ આપમેળે દરેક સ્લાઇડ માટે લખાણ વહેંચાઈ જશે.' : 'અહીં આ સ્લાઇડ માટેનું ગુજરાતી લખાણ લખો અથવા ChatGPT માંથી પેસ્ટ કરો...&#10;&#10;રેકોર્ડિંગ બટન દબાવ્યા પછી પણ આ લખાણ સ્લાઇડની બરાબર બાજુમાં હાજર રહેશે જેથી તમે વાંચીને સ્પષ્ટ બોલી શકો.'}"
                   style="
                     width: 100%;
-                    height: 250px;
+                    min-height: 360px;
+                    height: 380px;
                     background: #09090b;
                     color: #ffffff;
                     border: 1.5px solid ${isRecording ? '#ef4444' : (teleprompterViewMode === 'full' ? '#10b981' : '#27272a')};
@@ -1634,12 +1635,12 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
                     padding: 12px 14px;
                     font-size: ${teleprompterFontSize || 18}px;
                     line-height: 1.6;
-                    resize: none;
+                    resize: vertical;
                     outline: none;
                     box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
                     font-family: 'Anek Gujarati', sans-serif;
                     transition: border-color 0.2s;
-                  ">${teleprompterText}</textarea>
+                  ">${String(teleprompterText || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
               </div>
 
               <!-- Teleprompter Stats Footer -->

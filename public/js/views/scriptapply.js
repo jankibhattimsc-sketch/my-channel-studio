@@ -1,4 +1,4 @@
-import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=90.0';
+import { showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=91.0';
 import { projectState } from '../utils/projectState.js?v=102.0';
 import { parseChatGptScriptText } from '../utils/externalSlideParser.js';
 import { saveScriptToDatabase } from '../utils/scriptDbSync.js';
@@ -23,7 +23,7 @@ export async function renderScriptApply(container, navigateTo) {
           </div>
         </div>
 
-        <textarea id="sa-script-ta" rows="12" placeholder="અહીં ChatGPT માંથી બનાવેલી આખી સ્ક્રિપ્ટ પેસ્ટ કરો..." style="width:100%; padding:14px; border-radius:12px; border:1.5px solid #10b981; background:#020617; color:#f8fafc; font-size:0.98rem; line-height:1.65; box-sizing:border-box;">${existingScript}</textarea>
+        <textarea id="sa-script-ta" rows="14" placeholder="અહીં ChatGPT માંથી બનાવેલી આખી સ્ક્રિપ્ટ પેસ્ટ કરો..." style="width:100%; min-height:340px; padding:14px; border-radius:12px; border:1.5px solid #10b981; background:#020617; color:#f8fafc; font-size:0.98rem; line-height:1.65; box-sizing:border-box;">${String(existingScript || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
           <button id="sa-save-only" type="button" class="btn btn-primary" style="padding:13px; font-weight:800; background:#059669;">💾 સેવ કરો (Audio &amp; Video બંનેમાં)</button>
