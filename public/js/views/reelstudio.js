@@ -485,37 +485,41 @@ export async function renderReelStudio(container, navigateTo) {
 
   function renderStage() {
     const stageWrap = container.querySelector('#rs-stage-wrap');
+    const cropTargetBox = container.querySelector('#rs-crop-target');
     const scriptBox = container.querySelector('#rs-voice-script-box');
     const sceneList = container.querySelector('#rs-scene-chips');
     const playBtn = container.querySelector('#rs-btn-play');
-    if (!stageWrap) return;
+    if (!stageWrap || !cropTargetBox) return;
 
     const theme = THEMES[themeKey] || THEMES['royal-navy'];
     const anim = ANIMATIONS[animKey] || ANIMATIONS.zoomSlide;
     const cur = scenes[activeIdx] || scenes[0];
     const isPortrait = aspectRatio === '9:16';
 
+    cropTargetBox.style.maxWidth = isPortrait ? '360px' : '820px';
+    cropTargetBox.style.aspectRatio = isPortrait ? '9 / 16' : '16 / 9';
+    cropTargetBox.style.borderRadius = isPortrait ? '24px' : '16px';
+
     if (isHtmlMode && customHtmlCode.trim()) {
       if (playBtn) {
         playBtn.textContent = '🔄 HTML ફરી ચલાવો';
         playBtn.style.background = '#0ea5e9';
       }
-      stageWrap.innerHTML = `
+      cropTargetBox.innerHTML = `
         <div style="
           width: 100%;
-          max-width: ${isPortrait ? '360px' : '820px'};
-          aspect-ratio: ${isPortrait ? '9 / 16' : '16 / 9'};
-          margin: 0 auto;
+          height: 100%;
           border: 3px solid ${isPortrait ? '#ec4899' : '#38bdf8'};
           border-radius: ${isPortrait ? '24px' : '16px'};
           overflow: hidden;
           background: #000000;
+          box-sizing: border-box;
           box-shadow: 0 20px 50px rgba(0,0,0,0.45);
         ">
           <iframe id="rs-html-iframe" sandbox="allow-scripts allow-same-origin" style="width: 100%; height: 100%; border: none; display: block; background: #ffffff;"></iframe>
         </div>
       `;
-      const iframe = stageWrap.querySelector('#rs-html-iframe');
+      const iframe = cropTargetBox.querySelector('#rs-html-iframe');
       if (iframe) {
         iframe.srcdoc = buildRunnableHtmlFromCode(customHtmlCode);
       }
@@ -530,12 +534,10 @@ export async function renderReelStudio(container, navigateTo) {
       playBtn.style.background = isPlaying ? '#ef4444' : '#10b981';
     }
 
-    stageWrap.innerHTML = `
+    cropTargetBox.innerHTML = `
       <div style="
         width: 100%;
-        max-width: ${isPortrait ? '360px' : '820px'};
-        aspect-ratio: ${isPortrait ? '9 / 16' : '16 / 9'};
-        margin: 0 auto;
+        height: 100%;
         background: ${theme.bg};
         border: 3px solid ${theme.border};
         border-radius: ${isPortrait ? '24px' : '16px'};
@@ -684,7 +686,9 @@ export async function renderReelStudio(container, navigateTo) {
         <!-- Side-by-Side Studio: Left = Sticky Reel/Video Stage | Right = Full Claude Script + Screen & Mic Recorder -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start;">
           <!-- Left: Reel / Video Stage (Sticky so 100% stays visible during recording) -->
-          <div id="rs-stage-wrap" style="padding: 4px 0; position: sticky; top: 12px;"></div>
+          <div id="rs-stage-wrap" style="padding: 4px 0; position: sticky; top: 12px;">
+            <div id="rs-crop-target" style="width: 100%; max-width: 360px; aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; border-radius: 24px;"></div>
+          </div>
 
           <!-- Right: Full Claude Script Beside Mic + Screen & Voice Recording + Saved Downloads -->
           <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -1058,14 +1062,18 @@ SCREEN FORMAT: ${ratioDesc}
         preferCurrentTab: true
       });
 
-      const reelEl = container.querySelector('#rs-stage-wrap > div');
+      const reelEl = container.querySelector('#rs-crop-target');
       if (reelEl) {
         reelEl.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
 
-      // Use native Chrome Region Capture when available for razor-sharp element-only crop
+      // Use native Chrome Region Capture on permanent #rs-crop-target (never destroyed by renderStage)
       let usedNativeCrop = false;
       const vTrack = displayStream.getVideoTracks()[0];
+      const surface = vTrack?.getSettings?.().displaySurface;
+      if (surface && surface !== 'browser') {
+        showNoticeToast('⚠️ ફક્ત આ "Chrome Tab" (This Tab) જ પસંદ કરો — Entire Screen નહીં!', 'warning');
+      }
       if (reelEl && typeof window.CropTarget !== 'undefined' && typeof window.CropTarget.fromElement === 'function' && vTrack && typeof vTrack.cropTo === 'function') {
         try {
           const cropTarget = await window.CropTarget.fromElement(reelEl);
@@ -1096,7 +1104,7 @@ SCREEN FORMAT: ${ratioDesc}
         cropCtx.imageSmoothingQuality = 'high';
 
         const drawCroppedFrame = () => {
-          const target = container.querySelector('#rs-stage-wrap > div');
+          const target = container.querySelector('#rs-crop-target');
           if (target && capVideo.readyState >= 2 && capVideo.videoWidth > 0 && capVideo.videoHeight > 0 && window.innerWidth > 0 && window.innerHeight > 0) {
             const rect = target.getBoundingClientRect();
             const scaleX = capVideo.videoWidth / window.innerWidth;
