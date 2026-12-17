@@ -1536,39 +1536,36 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
                     onerror="this.onerror=null; this.style.display='none'; const fb = document.getElementById('svr-card-fallback-${curNum}'); if(fb) fb.style.display='flex';"
                     style="width: 100%; height: 100%; object-fit: contain; display: block; background: #ffffff;"
                   />
-                  <!-- 100% Pure White High-Definition 16:9 Slide Presentation Card (Instant Display, Zero Iframe Freeze) -->
-                  <div id="svr-card-fallback-${curNum}" style="width: 100%; height: 100%; display: none; flex-direction: column; justify-content: space-between; padding: 14px 18px; text-align: left; color: #0f172a; background: #ffffff; box-sizing: border-box; font-family: 'Noto Sans Gujarati', sans-serif;">
-                ` : `
-                  <!-- 100% Pure White High-Definition 16:9 Slide Presentation Card (Instant Display, Zero Iframe Freeze) -->
-                  <div id="svr-card-fallback-${curNum}" style="width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 18px; text-align: left; color: #0f172a; background: #ffffff; box-sizing: border-box; font-family: 'Noto Sans Gujarati', sans-serif;">
-                    <div>
-                      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: #2563eb; background: #eff6ff; padding: 2px 8px; border-radius: 4px; border: 1px solid #bfdbfe;">
-                          સ્લાઇડ #${curNum} ${cur.pageNumber && cur.pageNumber !== curNum ? `(પેજ #${cur.pageNumber})` : ''}
-                        </span>
-                        <span style="background: #ecfdf5; color: #059669; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 9999px;">
-                          ✓ 1080p સ્લાઇડ
-                        </span>
-                      </div>
-                      <div style="font-size: 1.05rem; font-weight: 900; color: #0f172a; line-height: 1.3; margin-bottom: 4px;">
-                        ${cur.title || `સ્લાઇડ #${curNum}`}
-                      </div>
-                      ${cur.subtitle ? `<div style="font-size: 0.76rem; color: #475569; font-weight: 600; margin-bottom: 6px; border-left: 2px solid #2563eb; padding-left: 6px;">${cur.subtitle}</div>` : ''}
-                      <div style="display: flex; flex-direction: column; gap: 4px;">
-                        ${(Array.isArray(cur.bulletPoints) && cur.bulletPoints.length > 0 ? cur.bulletPoints : [cur.title || 'સ્લાઇડ વિગત']).slice(0, 3).map(pt => `
-                          <div style="font-size: 0.76rem; color: #1e293b; font-weight: 600; display: flex; align-items: flex-start; gap: 6px; line-height: 1.3;">
-                            <span style="color: #2563eb; font-size: 0.9rem; line-height: 1;">●</span>
-                            <span>${String(pt).replace(/^[•\-\*0-9\.\)]+\s*/, '')}</span>
-                          </div>
-                        `).join('')}
-                      </div>
+                ` : ''}
+                <!-- 100% Pure White High-Definition 16:9 Slide Presentation Card (Instant Display, Zero Iframe Freeze) -->
+                <div id="svr-card-fallback-${curNum}" style="width: 100%; height: 100%; display: ${(pdfSlideImages[cur.pageNumber || curNum] || cur.imageUrl || `/presentations/extracted_slides/slide_${curNum}.png`) ? 'none' : 'flex'}; flex-direction: column; justify-content: space-between; padding: 14px 18px; text-align: left; color: #0f172a; background: #ffffff; box-sizing: border-box; font-family: 'Noto Sans Gujarati', sans-serif;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                      <span style="font-size: 0.72rem; font-weight: 800; color: #2563eb; background: #eff6ff; padding: 2px 8px; border-radius: 4px; border: 1px solid #bfdbfe;">
+                        સ્લાઇડ #${curNum} ${cur.pageNumber && cur.pageNumber !== curNum ? `(પેજ #${cur.pageNumber})` : ''}
+                      </span>
+                      <span style="background: #ecfdf5; color: #059669; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 9999px;">
+                        ✓ 1080p સ્લાઇડ
+                      </span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 4px;">
-                      <span>${activeProj.topic || activeProj.name || 'જ્ઞાન યાત્રા'}</span>
-                      <span>${curNum} / ${slides.length}</span>
+                    <div style="font-size: 1.05rem; font-weight: 900; color: #0f172a; line-height: 1.3; margin-bottom: 4px;">
+                      ${cur.title || `સ્લાઇડ #${curNum}`}
+                    </div>
+                    ${cur.subtitle ? `<div style="font-size: 0.76rem; color: #475569; font-weight: 600; margin-bottom: 6px; border-left: 2px solid #2563eb; padding-left: 6px;">${cur.subtitle}</div>` : ''}
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                      ${(Array.isArray(cur.bulletPoints) && cur.bulletPoints.length > 0 ? cur.bulletPoints : [cur.scriptText ? cur.scriptText.slice(0, 140) : (cur.title || 'સ્લાઇડ વિગત')]).slice(0, 3).map(pt => `
+                        <div style="font-size: 0.76rem; color: #1e293b; font-weight: 600; display: flex; align-items: flex-start; gap: 6px; line-height: 1.3;">
+                          <span style="color: #2563eb; font-size: 0.9rem; line-height: 1;">●</span>
+                          <span>${String(pt).replace(/^[•\-\*0-9\.\)]+\s*/, '')}</span>
+                        </div>
+                      `).join('')}
                     </div>
                   </div>
-                `}
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                    <span>${activeProj.topic || activeProj.name || 'જ્ઞાન યાત્રા'}</span>
+                    <span>${curNum} / ${slides.length}</span>
+                  </div>
+                </div>
               </div>
 
               <!-- Under-slide mini status -->

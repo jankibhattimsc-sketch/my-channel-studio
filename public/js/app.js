@@ -15,7 +15,7 @@ import { renderChatGPT } from './views/chatgpt.js?v=90.0';
 import { renderSlidePrompts } from './views/slideprompts.js?v=101.7';
 import { renderResearch } from './views/research.js?v=90.0';
 import { renderSettings } from './views/settings.js?v=101.0';
-import { renderMyVoice } from './views/myvoice.js?v=102.0';
+import { renderMyVoice } from './views/myvoice.js?v=103.0';
 import { renderSlideEditor } from './views/slideeditor.js?v=99.0';
 import { renderWorkspace } from './views/workspace.js?v=99.9';
 import { renderSEODescription } from './views/seodescription.js?v=99.0';
@@ -32,7 +32,7 @@ import { renderKidsWorksheet } from './views/kidsworksheet.js?v=104.2';
 import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { renderAdsReport } from './views/adsreport.js?v=1.0';
 import { renderPromptMaker } from './views/promptmaker.js?v=1.0';
-import { renderScriptApply } from './views/scriptapply.js?v=5.0';
+import { renderScriptApply } from './views/scriptapply.js?v=6.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {

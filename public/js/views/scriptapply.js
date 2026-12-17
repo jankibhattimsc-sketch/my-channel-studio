@@ -107,6 +107,19 @@ export async function renderScriptApply(container, navigateTo) {
         if (match) sl.scriptText = match.scriptText || match.content || sl.scriptText;
       });
       projectState.saveProjects();
+    } else if (parsedSections.length > 0) {
+      const createdSlides = parsedSections.map((sec, idx) => ({
+        slideNumber: idx + 1,
+        pageNumber: idx + 1,
+        slideId: `slide_${active?.id || 'proj'}_${idx + 1}`,
+        title: sec.title || sec.sectionName || `સ્લાઇડ #${idx + 1}`,
+        subtitle: active?.topic || active?.name || 'જ્ઞાન યાત્રા સ્ટુડિયો',
+        bulletPoints: [],
+        scriptText: sec.scriptText || sec.content || '',
+        bgColor: '#FFFFFF',
+        textColor: '#0F172A'
+      }));
+      projectState.updateTool('slide', { slides: createdSlides });
     }
 
     try {
