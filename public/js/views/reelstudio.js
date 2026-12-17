@@ -176,6 +176,91 @@ function getDefaultScenes(topic = 'TET 2 ઇતિહાસ: ખાસ પ્ર
   ];
 }
 
+function buildRunnableHtmlFromCode(rawCode) {
+  const code = String(rawCode || '').trim();
+  const looksLikeJsx = /export\s+default\s+|from\s+['"]react['"]|from\s+['"]lucide-react['"]|\buseState\s*\(|\bclassName\s*=|\{\/\*/.test(code);
+  if (!looksLikeJsx && (/<html[\s>]/i.test(code) || /<!doctype\s+html/i.test(code))) {
+    return code;
+  }
+  if (!looksLikeJsx) {
+    return `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet"><style>html,body{margin:0;padding:0;width:100%;height:100%;font-family:'Anek Gujarati','Noto Sans Gujarati',sans-serif;}</style></head><body>${code}</body></html>`;
+  }
+
+  // Collect any lucide-react icon names imported by Claude
+  const lucideNames = new Set();
+  const lucideRegex = /import\s*\{([^}]+)\}\s*from\s*['"]lucide-react['"]\s*;?/g;
+  let m;
+  while ((m = lucideRegex.exec(code)) !== null) {
+    m[1].split(',').forEach(part => {
+      const clean = part.trim().split(/\s+as\s+/).pop().trim();
+      if (clean) lucideNames.add(clean);
+    });
+  }
+
+  let transformed = code
+    .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"]\s*;?\s*$/gm, '')
+    .replace(/^\s*import\s+['"][^'"]+['"]\s*;?\s*$/gm, '');
+
+  let compName = 'ClaudeReelApp';
+  const namedFnMatch = transformed.match(/export\s+default\s+function\s+([A-Za-z0-9_]+)/);
+  if (namedFnMatch) {
+    compName = namedFnMatch[1];
+    transformed = transformed.replace(/export\s+default\s+function\s+/, 'function ');
+  } else if (/export\s+default\s+function\s*\(/.test(transformed)) {
+    transformed = transformed.replace(/export\s+default\s+function\s*\(/, 'function ClaudeReelApp(');
+  } else {
+    const exportIdentMatch = transformed.match(/export\s+default\s+([A-Za-z0-9_]+)\s*;?/);
+    if (exportIdentMatch) {
+      compName = exportIdentMatch[1];
+      transformed = transformed.replace(/export\s+default\s+[A-Za-z0-9_]+\s*;?/, '');
+    }
+  }
+
+  const iconDefs = Array.from(lucideNames).map(name => `
+    const ${name} = ({ size = 20, className = '', style = {} }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} style={style}>
+        ${name.toLowerCase().includes('play') ? '<polygon points="6 3 20 12 6 21 6 3"/>' :
+          name.toLowerCase().includes('pause') ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' :
+          name.toLowerCase().includes('left') || name.toLowerCase().includes('prev') ? '<polyline points="15 18 9 12 15 6"/>' :
+          name.toLowerCase().includes('right') || name.toLowerCase().includes('next') ? '<polyline points="9 18 15 12 9 6"/>' :
+          name.toLowerCase().includes('max') ? '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>' :
+          name.toLowerCase().includes('rotate') || name.toLowerCase().includes('restart') ? '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>' :
+          '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'}
+      </svg>
+    );
+  `).join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body, #root { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Anek Gujarati', 'Noto Sans Gujarati', sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+    ${iconDefs}
+    ${transformed}
+    const rootEl = document.getElementById('root');
+    if (ReactDOM.createRoot) {
+      ReactDOM.createRoot(rootEl).render(<${compName} />);
+    } else {
+      ReactDOM.render(<${compName} />, rootEl);
+    }
+  </script>
+</body>
+</html>`;
+}
+
 function safeJsonArrayFromAi(rawText) {
   const cleaned = String(rawText || '').trim();
   const match = cleaned.match(/\[[\s\S]*\]/);
@@ -431,7 +516,7 @@ export async function renderReelStudio(container, navigateTo) {
       `;
       const iframe = stageWrap.querySelector('#rs-html-iframe');
       if (iframe) {
-        iframe.srcdoc = customHtmlCode;
+        iframe.srcdoc = buildRunnableHtmlFromCode(customHtmlCode);
       }
       if (sceneList) {
         sceneList.innerHTML = `<span style="font-size:0.82rem; font-weight:800; color:#38bdf8;">💻 HTML Coding Reel મોડ ચાલુ છે (${aspectRatio})</span>`;
@@ -575,7 +660,7 @@ export async function renderReelStudio(container, navigateTo) {
             <button id="rs-btn-back-ai-slides" type="button" class="btn btn-outline" style="padding: 7px 12px; font-weight: 800;">↩️ AI Slides</button>
           </div>
         </div>
-        <textarea id="rs-html-code-ta" rows="4" placeholder="અહીં Claude અથવા ChatGPT નો પૂરો HTML કોડ (<!DOCTYPE html>...</html>) પેસ્ટ કરો — તરત ઉપર 9:16 અથવા 16:9 Reel બની જશે..." style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #e2e8f0; font-family: monospace; font-size: 0.85rem; box-sizing: border-box;"></textarea>
+        <textarea id="rs-html-code-ta" rows="4" placeholder="અહીં Claude નો React (.jsx) અથવા પૂરો HTML કોડ (<!DOCTYPE html>...</html>) પેસ્ટ કરો — તરત ઉપર 9:16 અથવા 16:9 Animated Reel ચાલુ થઈ જશે..." style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #e2e8f0; font-family: monospace; font-size: 0.85rem; box-sizing: border-box;"></textarea>
       </div>
 
       <!-- Scene Switcher & Player Controls -->
