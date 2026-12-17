@@ -82,6 +82,14 @@ function ensureAnimationsCss() {
       0% { opacity: 0; transform: translateX(-16px); }
       100% { opacity: 1; transform: translateX(0); }
     }
+    @keyframes rsFloatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(12px, -16px) scale(1.08); }
+    }
+    @keyframes rsLineGrow {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
   `;
   document.head.appendChild(style);
 }
@@ -381,8 +389,12 @@ export async function renderReelStudio(container, navigateTo) {
         box-shadow: 0 20px 50px rgba(0,0,0,0.45);
         font-family: 'Anek Gujarati', 'Noto Sans Gujarati', sans-serif;
       ">
+        <!-- Ambient Animated Motion Orbs (Claude Artifact Depth) -->
+        <div style="position: absolute; top: -60px; right: -50px; width: 200px; height: 200px; border-radius: 50%; background: ${theme.accent}; opacity: 0.14; filter: blur(28px); animation: rsFloatOrb 6s ease-in-out infinite; pointer-events: none;"></div>
+        <div style="position: absolute; bottom: -50px; left: -40px; width: 170px; height: 170px; border-radius: 50%; background: ${theme.badgeBg}; opacity: 0.16; filter: blur(26px); animation: rsFloatOrb 7.5s ease-in-out infinite reverse; pointer-events: none;"></div>
+
         <!-- Top Progress Bars -->
-        <div style="display: flex; gap: 5px; width: 100%;">
+        <div style="display: flex; gap: 5px; width: 100%; position: relative; z-index: 2;">
           ${scenes.map((_, idx) => `
             <div style="flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.22); overflow: hidden;">
               <div style="height: 100%; width: ${idx <= activeIdx ? '100%' : '0%'}; background: ${theme.accent}; transition: width 0.3s ease;"></div>
@@ -391,21 +403,28 @@ export async function renderReelStudio(container, navigateTo) {
         </div>
 
         <!-- Animated Main Scene Content -->
-        <div key="${activeIdx}" style="animation: ${anim.kf} 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; display: flex; flex-direction: column; gap: ${isPortrait ? '16px' : '14px'}; my: auto;">
-          <div>
-            <span style="display: inline-block; background: ${theme.badgeBg}; color: ${theme.badgeText}; font-weight: 900; font-size: ${isPortrait ? '0.82rem' : '0.88rem'}; padding: 5px 14px; border-radius: 999px; letter-spacing: 0.3px;">
+        <div key="${activeIdx}" style="animation: ${anim.kf} 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; display: flex; flex-direction: column; gap: ${isPortrait ? '15px' : '13px'}; position: relative; z-index: 2;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span style="display: inline-block; background: ${theme.badgeBg}; color: ${theme.badgeText}; font-weight: 900; font-size: ${isPortrait ? '0.82rem' : '0.88rem'}; padding: 5px 14px; border-radius: 999px; letter-spacing: 0.3px; box-shadow: 0 4px 14px rgba(0,0,0,0.25);">
               ${escapeHtml(cur.badge)} • ${activeIdx + 1}/${scenes.length}
             </span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${theme.accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.9;">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
           </div>
 
-          <div style="font-size: ${isPortrait ? '1.45rem' : '1.75rem'}; font-weight: 900; line-height: 1.32; color: ${theme.titleColor};">
-            ${escapeHtml(cur.title)}
+          <div>
+            <div style="font-size: ${isPortrait ? '1.5rem' : '1.82rem'}; font-weight: 900; line-height: 1.3; color: ${theme.titleColor};">
+              ${escapeHtml(cur.title)}
+            </div>
+            <div style="height: 3px; width: 72px; margin-top: 8px; border-radius: 99px; background: ${theme.accent}; transform-origin: left; animation: rsLineGrow 0.65s ease 0.15s both;"></div>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: ${isPortrait ? '10px' : '8px'};">
+          <div style="display: flex; flex-direction: column; gap: ${isPortrait ? '10px' : '9px'};">
             ${(cur.points || []).map((pt, pIdx) => `
-              <div style="background: ${theme.cardBg}; border-left: 4px solid ${theme.accent}; border-radius: 10px; padding: ${isPortrait ? '11px 13px' : '10px 16px'}; font-size: ${isPortrait ? '0.96rem' : '1.05rem'}; font-weight: 700; color: ${theme.textColor}; line-height: 1.45; animation: rsPointIn 0.45s ease ${0.12 * (pIdx + 1)}s both;">
-                ${escapeHtml(pt)}
+              <div style="display: flex; align-items: flex-start; gap: 10px; background: ${theme.cardBg}; border: 1px solid rgba(255,255,255,0.12); border-left: 4px solid ${theme.accent}; border-radius: 12px; padding: ${isPortrait ? '11px 13px' : '10px 16px'}; font-size: ${isPortrait ? '0.96rem' : '1.05rem'}; font-weight: 700; color: ${theme.textColor}; line-height: 1.45; animation: rsPointIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) ${0.14 * (pIdx + 1)}s both;">
+                <span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: ${theme.accent}; color: #0f172a; font-size: 0.75rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;">${pIdx + 1}</span>
+                <span>${escapeHtml(pt)}</span>
               </div>
             `).join('')}
           </div>
