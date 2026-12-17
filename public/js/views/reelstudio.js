@@ -46,8 +46,50 @@ const THEMES = {
     badgeText: '#ffffff',
     titleColor: '#0f172a',
     textColor: '#334155'
+  },
+  'kids-playful': {
+    label: 'Kids & Story Bright Coral & Sky',
+    bg: 'linear-gradient(155deg, #0284c7 0%, #0369a1 55%, #1e3a8a 100%)',
+    cardBg: 'rgba(255, 255, 255, 0.14)',
+    border: '#fde047',
+    accent: '#fde047',
+    badgeBg: '#f43f5e',
+    badgeText: '#ffffff',
+    titleColor: '#ffffff',
+    textColor: '#f8fafc'
+  },
+  'heritage-maroon': {
+    label: 'History & Culture Maroon & Sand',
+    bg: 'linear-gradient(155deg, #450a0a 0%, #7f1d1d 55%, #1c1917 100%)',
+    cardBg: 'rgba(254, 243, 199, 0.09)',
+    border: '#fbbf24',
+    accent: '#fcd34d',
+    badgeBg: '#d97706',
+    badgeText: '#0f172a',
+    titleColor: '#fffbeb',
+    textColor: '#fef3c7'
   }
 };
+
+function pickThemeAndAnimForTopic(topic = '') {
+  const t = String(topic || '').toLowerCase();
+  if (/આંગણવાડી|anganwadi|mahila|woman|health|bal|પોષણ|આરોગ્ય/.test(t)) {
+    return { theme: 'anganwadi-emerald', anim: 'fadePop' };
+  }
+  if (/history|ઇતિહાસ|સંસ્કૃતિ|મૌર્ય|ગાંધી|સરદાર|મુઘલ|હડપ્પા|સિંધુ|war|રાજા/.test(t)) {
+    return { theme: 'heritage-maroon', anim: 'cardFlip' };
+  }
+  if (/tet|tat|gpsc|exam|mcq|પ્રશ્ન|ભરતી|પરીક્ષા|syllabus/.test(t)) {
+    return { theme: 'royal-navy', anim: 'zoomSlide' };
+  }
+  if (/kids|બાળ|story|વાર્તા|nursery|abcd|flashcard|રમત/.test(t)) {
+    return { theme: 'kids-playful', anim: 'fadePop' };
+  }
+  if (/યોજના|yojana|sahay|સહાય|news|સમાચાર|update|રજીસ્ટ્રેશન/.test(t)) {
+    return { theme: 'clean-editorial', anim: 'slideUp' };
+  }
+  return { theme: 'modern-neon', anim: 'zoomSlide' };
+}
 
 const ANIMATIONS = {
   zoomSlide: { label: 'Zoom & Slide (Claude Motion)', kf: 'rsZoomSlide' },
@@ -597,6 +639,14 @@ export async function renderReelStudio(container, navigateTo) {
       return;
     }
     currentTopic = topic;
+    const picked = pickThemeAndAnimForTopic(topic);
+    themeKey = picked.theme;
+    animKey = picked.anim;
+    const themeSel = container.querySelector('#rs-theme-select');
+    const animSel = container.querySelector('#rs-anim-select');
+    if (themeSel) themeSel.value = themeKey;
+    if (animSel) animSel.value = animKey;
+
     const btn = container.querySelector('#rs-btn-ai-create');
     btn.disabled = true;
     btn.textContent = '⏳ AI સ્લાઇડ્સ બની રહી છે...';
@@ -649,22 +699,17 @@ Return ONLY the JSON array without markdown fences or extra text.`;
 Topic: "${topicVal}"
 Format: ${ratioDesc}
 
-AUTONOMOUS COLOR & ART DIRECTION (CHOOSE BEST THEME FOR THIS TOPIC):
-- First, analyze the Topic mood and audience, and YOU choose the most authentic, high-contrast color palette (like a 25-year senior art director):
-  • History / Heritage / Competitive Exam (TET/TAT/GPSC): Royal Heritage Navy + Warm Ivory + Burnished Gold
-  • Anganwadi / Women / Child Welfare / Health: Warm Emerald Teal + Soft Cream + Saffron Accent
-  • Kids / Stories / Learning: Cheerful Sky Blue + Sunny Amber + Coral on Crisp White
-  • Govt Schemes / Jobs / Finance: Trustworthy Deep Slate/Cobalt + Mint/Amber Highlights
-  • Culture / Festivals / Motivation: Rich Maroon/Indigo + Warm Sand + Gold
-- Never use generic muddy purple-neon AI-slop; ensure crystal-clear WCAG contrast on every card.
+UNIQUE TOPIC-DRIVEN ART DIRECTION (NO GENERIC TEMPLATES):
+- Analyze THIS exact topic ("${topicVal}") and invent a fresh, bespoke color palette, mood, typography contrast, and custom inline SVG visual metaphor specifically crafted for THIS topic (every topic must look visually distinct — never reuse generic purple-neon AI-slop).
+- Ensure crystal-clear WCAG contrast across every badge, headline, and card.
 
 STRICT LAYOUT & ANIMATION RULES (TOP, MIDDLE & BOTTOM ALL BALANCED):
 1. TOP ZONE: Segmented progress bar + crisp Gujarati category pill badge + scene counter (1/6).
-2. MIDDLE ZONE: Huge bold Gujarati headline ('Anek Gujarati'/'Noto Sans Gujarati') + animated underline + topic-relevant Lucide/SVG visual + max 3 clean staggered highlight cards (6-10 words each, zero overflow).
+2. MIDDLE ZONE: Huge bold Gujarati headline ('Anek Gujarati'/'Noto Sans Gujarati') + animated underline + topic-specific Lucide/SVG illustration + max 3 clean staggered highlight cards (6-10 words each, zero overflow).
 3. BOTTOM ZONE: Smooth Gujarati takeaway ticker / CTA banner ("Save • Share • Subscribe") + Play/Pause/Prev/Next/Fullscreen bar (auto-hidden in Fullscreen).
-4. Use 6 timed scenes with smooth cubic-bezier entrance animations and floating ambient depth orbs.
+4. Use 6 timed scenes with smooth cubic-bezier entrance animations and subtle ambient depth.
 5. Directly below the Artifact in chat, write the natural spoken Gujarati Voiceover Script scene-by-scene ([0:00-0:06]...) so I can record my voice.`;
-    copyToClipboard(claudePrompt, '📋 Topic-Smart Claude Master Prompt કોપી થઈ ગયો! હવે Claude માં પેસ્ટ કરો.');
+    copyToClipboard(claudePrompt, '📋 દરેક Topic મુજબ અલગ Claude Prompt કોપી થઈ ગયો!');
   });
 
   // Live Mic Recorder directly below the Reel stage
