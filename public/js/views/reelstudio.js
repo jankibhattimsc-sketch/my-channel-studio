@@ -1,4 +1,4 @@
-import { copyToClipboard, showNoticeToast } from '../utils/clipboard.js?v=93.0';
+import { copyToClipboard, showNoticeToast, readClipboardOrOpenPasteModal } from '../utils/clipboard.js?v=93.0';
 import { projectState } from '../utils/projectState.js?v=102.0';
 import { saveScriptToDatabase } from '../utils/scriptDbSync.js';
 
@@ -680,26 +680,55 @@ export async function renderReelStudio(container, navigateTo) {
         </div>
 
         <div id="rs-scene-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-        <div id="rs-stage-wrap" style="padding: 8px 0;"></div>
 
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 0.85rem; font-weight: 800; color: #93c5fd;">🎙️ આ સીન માટે બોલવાની સ્ક્રિપ્ટ (તમે સુધારી પણ શકો છો):</label>
-          <textarea id="rs-voice-script-box" rows="3" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 0.95rem; line-height: 1.55; box-sizing: border-box;"></textarea>
-        </div>
+        <!-- Side-by-Side Studio: Left = Reel/Video Stage | Right = Full Claude Script + Screen & Mic Recorder -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start;">
+          <!-- Left: Reel / Video Stage -->
+          <div id="rs-stage-wrap" style="padding: 4px 0;"></div>
 
-        <!-- Direct Below-Reel Voice Recorder (Works even without PDF slides!) -->
-        <div style="background: rgba(15, 23, 42, 0.9); border: 1.5px solid #8b5cf6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
-            <div style="font-weight: 900; font-size: 0.95rem; color: #e9d5ff;">🎙️ Reel નીચે જ સીધો અવાજ બોલીને રેકોર્ડ કરો (સ્લાઇડ વગર પણ ચાલશે):</div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button id="rs-btn-mic-start" type="button" class="btn btn-primary" style="padding: 8px 16px; font-weight: 900; background: #ef4444; border: none;">🔴 બોલવાનું શરૂ કરો (Start Mic)</button>
-              <button id="rs-btn-mic-stop" type="button" class="btn btn-outline" disabled style="padding: 8px 16px; font-weight: 900; border-color: #94a3b8; color: #cbd5e1;">⏹️ Stop કરો</button>
+          <!-- Right: Full Claude Script Beside Mic + Screen & Voice Recording + Saved Downloads -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="background: rgba(15, 23, 42, 0.95); border: 1.5px solid #10b981; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span style="font-size: 0.9rem; font-weight: 900; color: #34d399;">📜 પૂરી Claude Script (બોલવા માટે બાજુમાં રાખો)</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button id="rs-btn-paste-full-script" type="button" class="btn btn-outline btn-xs" style="padding: 5px 10px; font-weight: 800; border-color: #38bdf8; color: #38bdf8;">📋 Paste Script</button>
+                  <button id="rs-btn-save-full-script" type="button" class="btn btn-primary btn-xs" style="padding: 5px 10px; font-weight: 800; background: #059669; border: none;">💾 સેવ</button>
+                </div>
+              </div>
+              <textarea id="rs-full-claude-script-ta" rows="11" placeholder="અહીં Claude એ આપેલી આખી બોલવાની ગુજરાતી સ્ક્રિપ્ટ પેસ્ટ કરો — બાજુમાં Reel ચાલતી રહેશે અને તમે અહીંથી વાંચીને માઇકમાં બોલી શકશો..." style="width: 100%; min-height: 280px; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 1.04rem; line-height: 1.75; box-sizing: border-box; resize: vertical;"></textarea>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: #93c5fd;">🎬 હાલના સીનની લાઇન:</label>
+                <textarea id="rs-voice-script-box" rows="2" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #090d16; color: #cbd5e1; font-size: 0.88rem; line-height: 1.5; box-sizing: border-box;"></textarea>
+              </div>
             </div>
-          </div>
-          <div id="rs-mic-status" style="font-size: 0.82rem; font-weight: 700; color: #a5b4fc;">💡 "Start Mic" દબાવતાં જ ઉપર Reel નું એનિમેશન ચાલુ થશે અને તમે નીચે સ્ક્રિપ્ટ વાંચીને અવાજ રેકોર્ડ કરી શકશો.</div>
-          <div id="rs-recorded-audio-wrap" style="display: none; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <audio id="rs-recorded-audio" controls style="flex: 1; min-width: 220px; height: 40px;"></audio>
-            <a id="rs-btn-dl-audio" href="#" download="reel_voiceover.webm" class="btn btn-primary" style="padding: 8px 14px; font-weight: 800; background: #059669; border: none; text-decoration: none;">⬇️ અવાજ Download</a>
+
+            <!-- Screen + Mic Video Recorder (Records Screen + Voice, Saves & Downloads!) -->
+            <div style="background: rgba(15, 23, 42, 0.95); border: 1.5px solid #ec4899; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="font-weight: 900; font-size: 0.92rem; color: #f472b6;">🎥 Screen + અવાજ સાથે પૂરો વિડીયો રેકોર્ડ કરો (Save &amp; Download):</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="rs-btn-record-screen-mic" type="button" class="btn btn-primary" style="padding: 9px 14px; font-weight: 900; background: linear-gradient(135deg, #ec4899, #dc2626); border: none;">⏺️ Screen + Mic Record શરૂ કરો</button>
+                <button id="rs-btn-stop-screen-mic" type="button" class="btn btn-outline" disabled style="padding: 9px 14px; font-weight: 900; border-color: #94a3b8; color: #cbd5e1;">⏹️ Stop &amp; Save</button>
+              </div>
+              <div id="rs-screen-rec-status" style="font-size: 0.8rem; font-weight: 700; color: #fbcfe8;">💡 આ બટન દબાવીને આ Tab/Screen પસંદ કરો એટલે ઉપરની Reel + તમારો અવાજ બંને એકસાથે રેકોર્ડ થઈને નીચે સેવ થશે.</div>
+              <div id="rs-saved-recordings-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+
+            <!-- Mic-Only Voice Recorder -->
+            <div style="background: rgba(15, 23, 42, 0.9); border: 1.5px solid #8b5cf6; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+                <div style="font-weight: 900; font-size: 0.88rem; color: #e9d5ff;">🎙️ ફક્ત અવાજ રેકોર્ડ (Mic Only):</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button id="rs-btn-mic-start" type="button" class="btn btn-primary btn-xs" style="padding: 7px 12px; font-weight: 900; background: #ef4444; border: none;">🔴 Start Mic</button>
+                  <button id="rs-btn-mic-stop" type="button" class="btn btn-outline btn-xs" disabled style="padding: 7px 12px; font-weight: 900; border-color: #94a3b8; color: #cbd5e1;">⏹️ Stop</button>
+                </div>
+              </div>
+              <div id="rs-mic-status" style="font-size: 0.78rem; font-weight: 700; color: #a5b4fc;">💡 ફક્ત અવાજ રેકોર્ડ કરવા માટે Start Mic દબાવો.</div>
+              <div id="rs-recorded-audio-wrap" style="display: none; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <audio id="rs-recorded-audio" controls style="flex: 1; min-width: 200px; height: 38px;"></audio>
+                <a id="rs-btn-dl-audio" href="#" download="reel_voiceover.webm" class="btn btn-primary btn-xs" style="padding: 7px 12px; font-weight: 800; background: #059669; border: none; text-decoration: none;">⬇️ અવાજ Download</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -955,6 +984,123 @@ SCREEN FORMAT: ${ratioDesc}
 
   container.querySelector('#rs-btn-back-ai-slides').addEventListener('click', () => {
     isHtmlMode = false;
+    renderStage();
+  });
+
+  // Side-by-side Full Claude Script Paste & Save
+  const fullClaudeScriptTa = container.querySelector('#rs-full-claude-script-ta');
+  if (fullClaudeScriptTa && activeProj.script?.fullText) {
+    fullClaudeScriptTa.value = activeProj.script.fullText;
+  }
+
+  container.querySelector('#rs-btn-paste-full-script')?.addEventListener('click', async () => {
+    const txt = await readClipboardOrOpenPasteModal('Claude ની પૂરી સ્ક્રિપ્ટ અહીં પેસ્ટ કરો');
+    if (txt && fullClaudeScriptTa) {
+      fullClaudeScriptTa.value = txt;
+      showNoticeToast('📋 પૂરી સ્ક્રિપ્ટ પેસ્ટ થઈ ગઈ!', 'success');
+    }
+  });
+
+  container.querySelector('#rs-btn-save-full-script')?.addEventListener('click', async () => {
+    const raw = (fullClaudeScriptTa?.value || '').trim();
+    if (!raw) {
+      showNoticeToast('⚠️ પહેલા સ્ક્રિપ્ટ પેસ્ટ કરો.', 'warning');
+      return;
+    }
+    projectState.setScript({
+      fullText: raw,
+      rawText: raw,
+      teleprompterText: raw,
+      originalChatGptScript: raw,
+      source: `ReelStudio_${aspectRatio}`,
+      isCompleted: true,
+      importedAt: new Date().toISOString()
+    });
+    if (activeProj.id) {
+      await saveScriptToDatabase(activeProj.id, { rawText: raw, fullText: raw, source: `ReelStudio_${aspectRatio}` }, { notify: false, showToast: false }).catch(() => {});
+    }
+    showNoticeToast('💾 પૂરી સ્ક્રિપ્ટ સેવ થઈ ગઈ!', 'success');
+  });
+
+  // Screen + Mic Video Recorder (Records Screen + Voice, Saves & Downloads)
+  let screenRecorder = null;
+  let screenStreams = [];
+  let screenChunks = [];
+  let savedCount = 0;
+  const btnScreenStart = container.querySelector('#rs-btn-record-screen-mic');
+  const btnScreenStop = container.querySelector('#rs-btn-stop-screen-mic');
+  const screenStatus = container.querySelector('#rs-screen-rec-status');
+  const savedList = container.querySelector('#rs-saved-recordings-list');
+
+  btnScreenStart?.addEventListener('click', async () => {
+    if (!navigator.mediaDevices?.getDisplayMedia) {
+      showNoticeToast('⚠️ આ બ્રાઉઝરમાં Screen Recording સપોર્ટ નથી — Mic Only વાપરો અથવા Snipping Tool વાપરો.', 'warning');
+      return;
+    }
+    try {
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
+      let voiceStream = null;
+      try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (_) {}
+
+      const tracks = [...displayStream.getVideoTracks()];
+      if (voiceStream) tracks.push(...voiceStream.getAudioTracks());
+      else if (displayStream.getAudioTracks().length) tracks.push(...displayStream.getAudioTracks());
+
+      const combined = new MediaStream(tracks);
+      screenStreams = [displayStream, ...(voiceStream ? [voiceStream] : [])];
+      screenChunks = [];
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      screenRecorder = new MediaRecorder(combined, { mimeType: mime });
+
+      screenRecorder.ondataavailable = (e) => { if (e.data.size > 0) screenChunks.push(e.data); };
+      screenRecorder.onstop = () => {
+        const blob = new Blob(screenChunks, { type: mime });
+        const url = URL.createObjectURL(blob);
+        savedCount += 1;
+        const filename = `reel_screen_voice_${aspectRatio.replace(':', 'x')}_${savedCount}.webm`;
+        const item = document.createElement('div');
+        item.style.cssText = 'background:#020617; border:1px solid #10b981; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;';
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:0.82rem; color:#34d399;">✅ Saved Recording #${savedCount} (${aspectRatio})</strong>
+            <a href="${url}" download="${filename}" class="btn btn-primary btn-xs" style="padding:6px 12px; font-weight:800; background:#059669; border:none; text-decoration:none;">⬇️ Download Video</a>
+          </div>
+          <video src="${url}" controls style="width:100%; max-height:220px; border-radius:8px; background:#000;"></video>
+        `;
+        savedList?.prepend(item);
+        screenStatus.innerHTML = `<span style="color:#34d399;">✅ વિડીયો સેવ થઈ ગયો! નીચે જોઈને Download કરો.</span>`;
+        screenStreams.forEach(s => s.getTracks().forEach(t => t.stop()));
+        screenStreams = [];
+        btnScreenStart.disabled = false;
+        btnScreenStop.disabled = true;
+      };
+
+      displayStream.getVideoTracks()[0].onended = () => {
+        if (screenRecorder && screenRecorder.state !== 'inactive') screenRecorder.stop();
+      };
+
+      screenRecorder.start(250);
+      btnScreenStart.disabled = true;
+      btnScreenStop.disabled = false;
+      screenStatus.innerHTML = `<span style="color:#f87171;">🔴 Screen + Mic રેકોર્ડિંગ ચાલુ છે! બાજુમાં Reel અને સ્ક્રિપ્ટ જોઈને બોલો...</span>`;
+      if (!isHtmlMode && !isPlaying) {
+        activeIdx = 0;
+        isPlaying = true;
+        renderStage();
+        scheduleNextScene();
+      }
+    } catch (err) {
+      screenStatus.innerHTML = `<span style="color:#f87171;">⚠️ Screen Record શરૂ થયું નહીં (${err.message}).</span>`;
+    }
+  });
+
+  btnScreenStop?.addEventListener('click', () => {
+    if (screenRecorder && screenRecorder.state !== 'inactive') {
+      screenRecorder.stop();
+    }
+    stopPlayback();
     renderStage();
   });
 
