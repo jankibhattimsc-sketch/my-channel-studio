@@ -1,0 +1,613 @@
+import { showNoticeToast } from '../utils/clipboard.js?v=93.0';
+import { projectState } from '../utils/projectState.js?v=102.0';
+import { saveScriptToDatabase } from '../utils/scriptDbSync.js';
+
+const THEMES = {
+  'royal-navy': {
+    label: 'TET 2 Royal Navy & Gold',
+    bg: 'linear-gradient(155deg, #0b132b 0%, #1c2541 55%, #0f172a 100%)',
+    cardBg: 'rgba(255, 255, 255, 0.08)',
+    border: '#f59e0b',
+    accent: '#fbbf24',
+    badgeBg: '#f59e0b',
+    badgeText: '#0f172a',
+    titleColor: '#ffffff',
+    textColor: '#e2e8f0'
+  },
+  'anganwadi-emerald': {
+    label: 'આંગણવાડી Warm Emerald & Saffron',
+    bg: 'linear-gradient(155deg, #064e3b 0%, #0f766e 55%, #022c22 100%)',
+    cardBg: 'rgba(255, 255, 255, 0.1)',
+    border: '#fb923c',
+    accent: '#fde047',
+    badgeBg: '#f97316',
+    badgeText: '#ffffff',
+    titleColor: '#ffffff',
+    textColor: '#ecfdf5'
+  },
+  'modern-neon': {
+    label: 'Modern Creator Dark & Cyan',
+    bg: 'linear-gradient(155deg, #090d16 0%, #1e1b4b 55%, #0f172a 100%)',
+    cardBg: 'rgba(56, 189, 248, 0.09)',
+    border: '#38bdf8',
+    accent: '#38bdf8',
+    badgeBg: '#2563eb',
+    badgeText: '#ffffff',
+    titleColor: '#f8fafc',
+    textColor: '#cbd5e1'
+  },
+  'clean-editorial': {
+    label: 'Clean White Editorial (25-Yr Pro)',
+    bg: 'linear-gradient(155deg, #f8fafc 0%, #e0f2fe 100%)',
+    cardBg: '#ffffff',
+    border: '#2563eb',
+    accent: '#1d4ed8',
+    badgeBg: '#1d4ed8',
+    badgeText: '#ffffff',
+    titleColor: '#0f172a',
+    textColor: '#334155'
+  }
+};
+
+const ANIMATIONS = {
+  zoomSlide: { label: 'Zoom & Slide (Claude Motion)', kf: 'rsZoomSlide' },
+  fadePop: { label: 'Fade & Pop Reveal', kf: 'rsFadePop' },
+  slideUp: { label: 'Smooth Slide Up', kf: 'rsSlideUp' },
+  cardFlip: { label: '3D Card Flip', kf: 'rsCardFlip' }
+};
+
+function ensureAnimationsCss() {
+  if (document.getElementById('rs-anim-styles')) return;
+  const style = document.createElement('style');
+  style.id = 'rs-anim-styles';
+  style.textContent = `
+    @keyframes rsZoomSlide {
+      0% { opacity: 0; transform: scale(0.92) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes rsFadePop {
+      0% { opacity: 0; transform: scale(0.84); }
+      70% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes rsSlideUp {
+      0% { opacity: 0; transform: translateY(42px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rsCardFlip {
+      0% { opacity: 0; transform: perspective(900px) rotateY(-14deg) scale(0.94); }
+      100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+    }
+    @keyframes rsPointIn {
+      0% { opacity: 0; transform: translateX(-16px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function getDefaultScenes(topic = 'TET 2 ઇતિહાસ: ખાસ પ્રશ્નો') {
+  return [
+    {
+      badge: '🔥 HOOK',
+      title: topic,
+      points: ['પરીક્ષામાં વારંવાર પૂછાતો સૌથી મહત્વનો મુદ્દો', 'ફક્ત 60 સેકન્ડમાં સંપૂર્ણ યાદ રહી જશે'],
+      voiceScript: `નમસ્કાર મિત્રો! આજે આપણે ${topic} વિશે સૌથી મહત્વની અને સીધી પરીક્ષામાં ઉપયોગી માહિતી માત્ર ૬૦ સેકન્ડમાં સમજીશું.`,
+      durationSec: 6
+    },
+    {
+      badge: '📌 મુદ્દો #1',
+      title: 'મુખ્ય પરિચય અને પાયાની વાત',
+      points: ['મૂળ તથ્ય સરળ ભાષામાં યાદ રાખો', 'સીધો પ્રશ્ન અહીંથી જ પૂછાય છે'],
+      voiceScript: 'સૌથી પહેલો મહત્વનો મુદ્દો એ છે કે તેની પાયાની વિગત અને વર્ષ ખાસ યાદ રાખવા, કારણ કે અહીંથી જ સીધા પ્રશ્નો પૂછાતા હોય છે.',
+      durationSec: 8
+    },
+    {
+      badge: '⭐ મુદ્દો #2',
+      title: 'મહત્વના આંકડા અને વિશેષતા',
+      points: ['મુખ્ય નામ, સ્થળ અને તારીખ નોંધી લો', 'જૂના પેપરમાં આ પોઇન્ટ વારંવાર આવ્યો છે'],
+      voiceScript: 'બીજો ખાસ મુદ્દો તેની મુખ્ય વિશેષતા અને તારીખો છે, જે જૂના પ્રશ્નપત્રોમાં પણ ઘણીવાર પૂછાઈ ચૂક્યો છે.',
+      durationSec: 8
+    },
+    {
+      badge: '💡 શોર્ટ ટ્રિક',
+      title: 'ઝડપથી યાદ રાખવાની રીત',
+      points: ['કીવર્ડ જોડીને યાદ રાખો એટલે ક્યારેય ન ભૂલાય', 'રિવિઝન માટે આ સ્લાઇડ Save કરી લો'],
+      voiceScript: 'આ બધી વિગતો ઝડપથી યાદ રાખવા માટે મુખ્ય શબ્દોને એકસાથે જોડીને વાંચો, જેથી પરીક્ષામાં બિલકુલ ગૂંચવણ ન થાય.',
+      durationSec: 7
+    },
+    {
+      badge: '✅ SUBSCRIBE',
+      title: 'વિડીયો ગમ્યો હોય તો Share કરો!',
+      points: ['આવી જ રોજની માહિતી માટે Follow / Subscribe કરો', 'કોમેન્ટમાં તમારો આગળનો વિષય લખો'],
+      voiceScript: 'જો તમને આ માહિતી ઉપયોગી લાગી હોય તો વિડીયોને લાઇક અને શેર જરૂર કરજો, અને આવી જ અપડેટ્સ માટે ચેનલને સબ્સ્ક્રાઇબ કરો!',
+      durationSec: 6
+    }
+  ];
+}
+
+function safeJsonArrayFromAi(rawText) {
+  const cleaned = String(rawText || '').trim();
+  const match = cleaned.match(/\[[\s\S]*\]/);
+  if (!match) return null;
+  try {
+    const arr = JSON.parse(match[0]);
+    if (!Array.isArray(arr) || !arr.length) return null;
+    return arr.map((item, idx) => ({
+      badge: String(item.badge || `સીન #${idx + 1}`).trim(),
+      title: String(item.title || `સ્લાઇડ #${idx + 1}`).trim(),
+      points: Array.isArray(item.points) ? item.points.map(p => String(p).trim()).filter(Boolean).slice(0, 4) : [],
+      voiceScript: String(item.voiceScript || item.script || '').trim(),
+      durationSec: Math.max(3, Math.min(25, Number(item.durationSec) || 7))
+    }));
+  } catch (_) {
+    return null;
+  }
+}
+
+export async function renderReelStudio(container, navigateTo) {
+  ensureAnimationsCss();
+
+  const activeProj = projectState.getActiveProject() || {};
+  let aspectRatio = '9:16'; // '9:16' | '16:9'
+  let themeKey = 'royal-navy';
+  let animKey = 'zoomSlide';
+  let currentTopic = activeProj.topic || 'TET 2 ઇતિહાસ: સિંધુ ખીણની સંસ્કૃતિ';
+  let scenes = getDefaultScenes(currentTopic);
+  let activeIdx = 0;
+  let isPlaying = false;
+  let playTimer = null;
+
+  function stopPlayback() {
+    isPlaying = false;
+    if (playTimer) {
+      clearTimeout(playTimer);
+      playTimer = null;
+    }
+  }
+
+  function scheduleNextScene() {
+    if (playTimer) clearTimeout(playTimer);
+    if (!isPlaying) return;
+    const cur = scenes[activeIdx] || scenes[0];
+    const ms = Math.max(2500, (cur?.durationSec || 6) * 1000);
+    playTimer = setTimeout(() => {
+      if (!isPlaying) return;
+      if (activeIdx < scenes.length - 1) {
+        activeIdx += 1;
+        renderStage();
+        scheduleNextScene();
+      } else {
+        isPlaying = false;
+        renderStage();
+      }
+    }, ms);
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  async function syncToStudio(targetView) {
+    const fullScript = scenes.map((sc, i) => `[સ્લાઇડ #${i + 1}: ${sc.title}]\n${sc.voiceScript || sc.points.join('. ')}`).join('\n\n');
+    const createdSlides = scenes.map((sc, i) => ({
+      slideNumber: i + 1,
+      pageNumber: i + 1,
+      slideId: `reel_slide_${Date.now()}_${i + 1}`,
+      title: sc.title,
+      subtitle: sc.badge,
+      bulletPoints: sc.points,
+      scriptText: sc.voiceScript || sc.points.join('. '),
+      bgColor: '#0f172a',
+      textColor: '#ffffff'
+    }));
+    projectState.updateTool('slide', { slides: createdSlides });
+    projectState.setScript({
+      fullText: fullScript,
+      rawText: fullScript,
+      teleprompterText: fullScript,
+      originalChatGptScript: fullScript,
+      sections: createdSlides,
+      source: `ReelStudio_${aspectRatio}`,
+      isCompleted: true,
+      importedAt: new Date().toISOString()
+    });
+    if (activeProj.id) {
+      await saveScriptToDatabase(activeProj.id, {
+        rawText: fullScript,
+        fullText: fullScript,
+        sections: createdSlides,
+        source: `ReelStudio_${aspectRatio}`
+      }, { notify: false, showToast: false }).catch(() => {});
+    }
+    try {
+      await fetch('/api/quick-script', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: fullScript })
+      });
+    } catch (_) {}
+    showNoticeToast(`✅ ${aspectRatio} ની બધી ${scenes.length} સ્લાઇડ્સ અને વોઇસ સ્ક્રિપ્ટ સેવ થઈ ગઈ!`, 'success');
+    if (typeof navigateTo === 'function' && targetView) {
+      stopPlayback();
+      navigateTo(targetView);
+    }
+  }
+
+  async function exportAnimatedWebm() {
+    const btn = container.querySelector('#rs-btn-export-video');
+    if (!btn) return;
+    if (typeof MediaRecorder === 'undefined') {
+      showNoticeToast('⚠️ આ બ્રાઉઝરમાં MediaRecorder ઉપલબ્ધ નથી.', 'warning');
+      return;
+    }
+    stopPlayback();
+    btn.disabled = true;
+    btn.textContent = '⏳ વિડીયો રેન્ડર થઈ રહ્યો છે...';
+
+    const w = aspectRatio === '9:16' ? 720 : 1280;
+    const h = aspectRatio === '9:16' ? 1280 : 720;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const theme = THEMES[themeKey] || THEMES['royal-navy'];
+
+    const stream = canvas.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+    const chunks = [];
+    recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+    const donePromise = new Promise((resolve) => {
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+    });
+    recorder.start(200);
+
+    function wrapText(text, x, y, maxWidth, lineHeight) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+      return curY + lineHeight;
+    }
+
+    for (let sIdx = 0; sIdx < scenes.length; sIdx++) {
+      const sc = scenes[sIdx];
+      const frames = Math.round((sc.durationSec || 5) * 15);
+      for (let f = 0; f < frames; f++) {
+        const t = Math.min(1, f / 12);
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        if (themeKey === 'clean-editorial') {
+          grad.addColorStop(0, '#f8fafc');
+          grad.addColorStop(1, '#dbeafe');
+        } else if (themeKey === 'anganwadi-emerald') {
+          grad.addColorStop(0, '#064e3b');
+          grad.addColorStop(1, '#022c22');
+        } else {
+          grad.addColorStop(0, '#0b132b');
+          grad.addColorStop(1, '#1e1b4b');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.globalAlpha = t;
+        const yOffset = (1 - t) * 32;
+        const pad = aspectRatio === '9:16' ? 54 : 90;
+
+        ctx.fillStyle = theme.badgeBg;
+        ctx.fillRect(pad, pad + yOffset, 240, 44);
+        ctx.fillStyle = theme.badgeText;
+        ctx.font = 'bold 24px sans-serif';
+        ctx.fillText(sc.badge || `સીન #${sIdx + 1}`, pad + 18, pad + 30 + yOffset);
+
+        ctx.fillStyle = theme.titleColor;
+        ctx.font = `bold ${aspectRatio === '9:16' ? 46 : 52}px sans-serif`;
+        let nextY = wrapText(sc.title, pad, pad + 120 + yOffset, w - pad * 2, aspectRatio === '9:16' ? 60 : 66);
+
+        nextY += 28;
+        ctx.fillStyle = theme.textColor;
+        ctx.font = `${aspectRatio === '9:16' ? 32 : 34}px sans-serif`;
+        (sc.points || []).forEach((pt) => {
+          nextY = wrapText(`• ${pt}`, pad, nextY, w - pad * 2, aspectRatio === '9:16' ? 46 : 48) + 14;
+        });
+
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(pad, h - 42, ((w - pad * 2) * (sIdx + (f / frames))) / scenes.length, 10);
+        ctx.restore();
+
+        await new Promise(r => setTimeout(r, 66));
+      }
+    }
+
+    recorder.stop();
+    const blob = await donePromise;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gyan_yatra_${aspectRatio.replace(':', 'x')}_${Date.now()}.webm`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+    btn.disabled = false;
+    btn.textContent = '⬇️ Animated Video Download';
+    showNoticeToast('🎉 Animated Video ડાઉનલોડ થઈ ગયો!', 'success');
+  }
+
+  function renderStage() {
+    const stageWrap = container.querySelector('#rs-stage-wrap');
+    const scriptBox = container.querySelector('#rs-voice-script-box');
+    const sceneList = container.querySelector('#rs-scene-chips');
+    const playBtn = container.querySelector('#rs-btn-play');
+    if (!stageWrap) return;
+
+    const theme = THEMES[themeKey] || THEMES['royal-navy'];
+    const anim = ANIMATIONS[animKey] || ANIMATIONS.zoomSlide;
+    const cur = scenes[activeIdx] || scenes[0];
+    const isPortrait = aspectRatio === '9:16';
+
+    if (playBtn) {
+      playBtn.textContent = isPlaying ? '⏸️ રોકો (Pause)' : '▶️ એનિમેશન ચલાવો (Play)';
+      playBtn.style.background = isPlaying ? '#ef4444' : '#10b981';
+    }
+
+    stageWrap.innerHTML = `
+      <div style="
+        width: 100%;
+        max-width: ${isPortrait ? '360px' : '820px'};
+        aspect-ratio: ${isPortrait ? '9 / 16' : '16 / 9'};
+        margin: 0 auto;
+        background: ${theme.bg};
+        border: 3px solid ${theme.border};
+        border-radius: ${isPortrait ? '24px' : '16px'};
+        padding: ${isPortrait ? '24px 20px' : '28px 36px'};
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+        font-family: 'Anek Gujarati', 'Noto Sans Gujarati', sans-serif;
+      ">
+        <!-- Top Progress Bars -->
+        <div style="display: flex; gap: 5px; width: 100%;">
+          ${scenes.map((_, idx) => `
+            <div style="flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.22); overflow: hidden;">
+              <div style="height: 100%; width: ${idx <= activeIdx ? '100%' : '0%'}; background: ${theme.accent}; transition: width 0.3s ease;"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Animated Main Scene Content -->
+        <div key="${activeIdx}" style="animation: ${anim.kf} 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; display: flex; flex-direction: column; gap: ${isPortrait ? '16px' : '14px'}; my: auto;">
+          <div>
+            <span style="display: inline-block; background: ${theme.badgeBg}; color: ${theme.badgeText}; font-weight: 900; font-size: ${isPortrait ? '0.82rem' : '0.88rem'}; padding: 5px 14px; border-radius: 999px; letter-spacing: 0.3px;">
+              ${escapeHtml(cur.badge)} • ${activeIdx + 1}/${scenes.length}
+            </span>
+          </div>
+
+          <div style="font-size: ${isPortrait ? '1.45rem' : '1.75rem'}; font-weight: 900; line-height: 1.32; color: ${theme.titleColor};">
+            ${escapeHtml(cur.title)}
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: ${isPortrait ? '10px' : '8px'};">
+            ${(cur.points || []).map((pt, pIdx) => `
+              <div style="background: ${theme.cardBg}; border-left: 4px solid ${theme.accent}; border-radius: 10px; padding: ${isPortrait ? '11px 13px' : '10px 16px'}; font-size: ${isPortrait ? '0.96rem' : '1.05rem'}; font-weight: 700; color: ${theme.textColor}; line-height: 1.45; animation: rsPointIn 0.45s ease ${0.12 * (pIdx + 1)}s both;">
+                ${escapeHtml(pt)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: ${theme.accent}; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 10px;">
+          <span>${aspectRatio === '9:16' ? '📱 9:16 Reel' : '🖥️ 16:9 YouTube'}</span>
+          <span>⏱️ ${cur.durationSec || 6}s • ${escapeHtml(currentTopic.slice(0, 22))}</span>
+        </div>
+      </div>
+    `;
+
+    if (scriptBox) {
+      scriptBox.value = cur.voiceScript || '';
+    }
+    if (sceneList) {
+      sceneList.innerHTML = scenes.map((sc, idx) => `
+        <button type="button" class="rs-chip" data-idx="${idx}" style="padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; cursor: pointer; border: 1.5px solid ${idx === activeIdx ? '#38bdf8' : '#334155'}; background: ${idx === activeIdx ? '#1e3a8a' : '#0f172a'}; color: #f8fafc;">
+          #${idx + 1} ${escapeHtml(sc.badge)}
+        </button>
+      `).join('');
+      sceneList.querySelectorAll('.rs-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopPlayback();
+          activeIdx = Number(btn.dataset.idx || 0);
+          renderStage();
+        });
+      });
+    }
+  }
+
+  container.innerHTML = `
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+      <div style="background: linear-gradient(135deg, #312e81, #0f172a); color: #fff; border-radius: 16px; padding: 18px 20px; border: 1.5px solid #6366f1;">
+        <div style="font-size: 1.25rem; font-weight: 900; margin-bottom: 4px;">🎬 9:16 Reel &amp; 16:9 Video Animated Studio (Unlimited)</div>
+        <div style="font-size: 0.86rem; color: #c7d2fe;">કોઈ પણ વિષય નાખો (TET 2 History, આંગણવાડી બહેનો, યોજના કે સ્ટોરી) — Claude જેવી પ્રીમિયમ Animated સ્લાઇડ્સ અને વોઇસ સ્ક્રિપ્ટ તરત બની જશે.</div>
+      </div>
+
+      <!-- Mode Switcher: Separate 9:16 and 16:9 -->
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="rs-mode-916" type="button" class="btn" style="padding: 10px 18px; font-weight: 900; border-radius: 10px; border: 2px solid #ec4899; background: #ec4899; color: #fff; cursor: pointer;">📱 9:16 Reel / Shorts</button>
+            <button id="rs-mode-169" type="button" class="btn" style="padding: 10px 18px; font-weight: 900; border-radius: 10px; border: 2px solid #38bdf8; background: transparent; color: #38bdf8; cursor: pointer;">🖥️ 16:9 YouTube Video</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="rs-theme-select" style="padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-weight: 700;">
+              ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}
+            </select>
+            <select id="rs-anim-select" style="padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-weight: 700;">
+              ${Object.entries(ANIMATIONS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <input id="rs-topic-input" type="text" value="${escapeHtml(currentTopic)}" placeholder="કોઈ પણ વિષય લખો (દા.ત. TET 2 History અથવા આંગણવાડી બહેનો ભરતી)..." style="flex: 1; min-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #6366f1; background: #020617; color: #f8fafc; font-size: 0.96rem;" />
+          <button id="rs-btn-ai-create" type="button" class="btn btn-primary" style="padding: 11px 18px; font-weight: 900; background: linear-gradient(135deg, #7c3aed, #2563eb); border: none;">✨ AI થી Animated Slides બનાવો</button>
+        </div>
+        <div id="rs-status" style="font-size: 0.84rem; font-weight: 700; color: #34d399;"></div>
+      </div>
+
+      <!-- Scene Switcher & Player Controls -->
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="rs-btn-prev" type="button" class="btn btn-outline" style="padding: 8px 12px; font-weight: 800;">◀ પાછળ</button>
+            <button id="rs-btn-play" type="button" class="btn btn-primary" style="padding: 8px 16px; font-weight: 900; background: #10b981; border: none;">▶️ એનિમેશન ચલાવો (Play)</button>
+            <button id="rs-btn-next" type="button" class="btn btn-outline" style="padding: 8px 12px; font-weight: 800;">આગળ ▶</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="rs-btn-export-video" type="button" class="btn btn-primary" style="padding: 8px 14px; font-weight: 800; background: #dc2626; border: none;">⬇️ Animated Video Download</button>
+            <button id="rs-btn-go-voice" type="button" class="btn btn-primary" style="padding: 8px 14px; font-weight: 800; background: #7c3aed; border: none;">🎙️ Voice Studio માં જાઓ</button>
+            <button id="rs-btn-go-editor" type="button" class="btn btn-primary" style="padding: 8px 14px; font-weight: 800; background: #2563eb; border: none;">🎥 Video Editor માં જાઓ</button>
+          </div>
+        </div>
+
+        <div id="rs-scene-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        <div id="rs-stage-wrap" style="padding: 8px 0;"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label style="font-size: 0.85rem; font-weight: 800; color: #93c5fd;">🎙️ આ સીન માટે બોલવાની સ્ક્રિપ્ટ (તમે સુધારી પણ શકો છો):</label>
+          <textarea id="rs-voice-script-box" rows="3" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 0.95rem; line-height: 1.55; box-sizing: border-box;"></textarea>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const btn916 = container.querySelector('#rs-mode-916');
+  const btn169 = container.querySelector('#rs-mode-169');
+  const statusEl = container.querySelector('#rs-status');
+
+  function updateRatioButtons() {
+    if (aspectRatio === '9:16') {
+      btn916.style.background = '#ec4899';
+      btn916.style.color = '#fff';
+      btn169.style.background = 'transparent';
+      btn169.style.color = '#38bdf8';
+    } else {
+      btn169.style.background = '#0284c7';
+      btn169.style.color = '#fff';
+      btn916.style.background = 'transparent';
+      btn916.style.color = '#ec4899';
+    }
+    renderStage();
+  }
+
+  btn916.addEventListener('click', () => { aspectRatio = '9:16'; updateRatioButtons(); });
+  btn169.addEventListener('click', () => { aspectRatio = '16:9'; updateRatioButtons(); });
+
+  container.querySelector('#rs-theme-select').addEventListener('change', (e) => {
+    themeKey = e.target.value;
+    renderStage();
+  });
+  container.querySelector('#rs-anim-select').addEventListener('change', (e) => {
+    animKey = e.target.value;
+    renderStage();
+  });
+
+  container.querySelector('#rs-btn-prev').addEventListener('click', () => {
+    stopPlayback();
+    activeIdx = Math.max(0, activeIdx - 1);
+    renderStage();
+  });
+  container.querySelector('#rs-btn-next').addEventListener('click', () => {
+    stopPlayback();
+    activeIdx = Math.min(scenes.length - 1, activeIdx + 1);
+    renderStage();
+  });
+  container.querySelector('#rs-btn-play').addEventListener('click', () => {
+    if (isPlaying) {
+      stopPlayback();
+      renderStage();
+    } else {
+      if (activeIdx >= scenes.length - 1) activeIdx = 0;
+      isPlaying = true;
+      renderStage();
+      scheduleNextScene();
+    }
+  });
+
+  container.querySelector('#rs-voice-script-box').addEventListener('input', (e) => {
+    if (scenes[activeIdx]) {
+      scenes[activeIdx].voiceScript = e.target.value;
+    }
+  });
+
+  container.querySelector('#rs-btn-ai-create').addEventListener('click', async () => {
+    const topic = (container.querySelector('#rs-topic-input')?.value || '').trim();
+    if (!topic) {
+      statusEl.innerHTML = `<span style="color:#f87171;">પહેલા કોઈ વિષય લખો.</span>`;
+      return;
+    }
+    currentTopic = topic;
+    const btn = container.querySelector('#rs-btn-ai-create');
+    btn.disabled = true;
+    btn.textContent = '⏳ AI સ્લાઇડ્સ બની રહી છે...';
+    statusEl.innerHTML = `<span style="color:#c084fc;">✨ ${aspectRatio} માટે Claude-લેવલ Animated Slides અને વોઇસ સ્ક્રિપ્ટ બની રહી છે...</span>`;
+
+    try {
+      const prompt = `Return ONLY a valid JSON array of ${aspectRatio === '9:16' ? '6' : '7'} scenes in natural Gujarati for a ${aspectRatio} video on topic: "${topic}".
+Each item must have exact keys:
+- "badge": short Gujarati/emoji tag (e.g. "🔥 HOOK", "📌 મુદ્દો 1")
+- "title": crisp bold Gujarati headline (max 8 words)
+- "points": array of 2 or 3 crisp readable Gujarati bullet points (max 12 words each)
+- "voiceScript": natural conversational Gujarati voiceover paragraph (2-3 sentences)
+- "durationSec": number between 5 and 9
+Return ONLY the JSON array without markdown fences or extra text.`;
+
+      const res = await fetch('/api/chat/smart-answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, userInput: topic, answerLanguage: 'gu' })
+      });
+      const data = await res.json();
+      const parsed = safeJsonArrayFromAi(data?.answer);
+      if (parsed && parsed.length) {
+        scenes = parsed;
+        activeIdx = 0;
+        isPlaying = true;
+        renderStage();
+        scheduleNextScene();
+        statusEl.innerHTML = `<span style="color:#34d399;">✅ ${scenes.length} Animated સ્લાઇડ્સ તૈયાર છે!</span>`;
+        showNoticeToast(`✨ ${aspectRatio} માટે ${scenes.length} Animated Slides તૈયાર!`, 'success');
+      } else {
+        scenes = getDefaultScenes(topic);
+        activeIdx = 0;
+        renderStage();
+        statusEl.innerHTML = `<span style="color:#fbbf24;">⚠️ AI JSON ન મળ્યો એટલે સ્માર્ટ ટેમ્પ્લેટ લોડ કર્યું છે — તમે નીચેથી બદલી શકો છો.</span>`;
+      }
+    } catch (_) {
+      statusEl.innerHTML = `<span style="color:#f87171;">⚠️ સર્વર કનેક્શન નિષ્ફળ ગયું.</span>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ AI થી Animated Slides બનાવો';
+    }
+  });
+
+  container.querySelector('#rs-btn-export-video').addEventListener('click', exportAnimatedWebm);
+  container.querySelector('#rs-btn-go-voice').addEventListener('click', () => syncToStudio('myvoice'));
+  container.querySelector('#rs-btn-go-editor').addEventListener('click', () => syncToStudio('videoeditor'));
+
+  renderStage();
+}

@@ -33,6 +33,7 @@ import { renderAutoPipeline } from './views/autopipeline.js?v=1.0';
 import { renderAdsReport } from './views/adsreport.js?v=1.0';
 import { renderPromptMaker } from './views/promptmaker.js?v=1.0';
 import { renderScriptApply } from './views/scriptapply.js?v=6.0';
+import { renderReelStudio } from './views/reelstudio.js?v=1.0';
 import { initMobileLinkAndOfflineSystem } from './utils/mobileLinkModal.js?v=99.0';
 
 class App {
@@ -175,7 +176,7 @@ class App {
         'script', 'scriptwriter', 'scripteditor', 'voice', 'myvoice', 'videoeditor', 'editing',
         'videoeditdemo', 'workspace', 'thumbnails', 'thumbnail', 'seodescription', 'seo',
         'savedhub', 'saved', 'savedaudios', 'audios', 'smartask', 'promptgpt', 'askgpt', 'facebook', 'fb',
-        'talkingavatar', 'avatar', 'kidsworksheet', 'worksheet',
+        'talkingavatar', 'avatar', 'kidsworksheet', 'worksheet', 'reelstudio',
         'publish', 'publishing', 'chatgpt', 'analytics', 'research', 'settings'
       ];
       if (hash && validViews.includes(hash) && hash !== this.currentView) {
@@ -340,6 +341,7 @@ class App {
       adsreport: '📊 Google Ads & AdMob Complete Profit Report',
       promptmaker: '✨ ૫A. Prompt Maker (Mobile + Web)',
       scriptapply: '📥 ૫B. Script → Audio & Video (Mobile + Web)',
+      reelstudio: '🎬 ૫C. 9:16 Reel & 16:9 Animated Studio',
       home: '📊 ૧. 48h YouTube AI Studio',
       dashboard: '📊 ૧. 48h YouTube AI Studio',
       pastetopics: '📝 ૨. Paste Topics (મારા વિષયો પેસ્ટ કરો)',
@@ -473,6 +475,9 @@ class App {
           break;
         case 'scriptapply':
           await renderScriptApply(this.container, navCallback);
+          break;
+        case 'reelstudio':
+          await renderReelStudio(this.container, navCallback);
           break;
         case 'analytics':
           await renderAnalytics(this.container, navCallback);
