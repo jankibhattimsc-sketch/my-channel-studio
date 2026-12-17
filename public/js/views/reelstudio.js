@@ -1022,10 +1022,11 @@ SCREEN FORMAT: ${ratioDesc}
     showNoticeToast('💾 પૂરી સ્ક્રિપ્ટ સેવ થઈ ગઈ!', 'success');
   });
 
-  // Screen + Mic Video Recorder (Records Screen + Voice, Saves & Downloads)
+  // Screen + Mic Video Recorder (Crops ONLY the Reel Frame in Full HD 1080p + HQ Voice!)
   let screenRecorder = null;
   let screenStreams = [];
   let screenChunks = [];
+  let cropRafId = null;
   let savedCount = 0;
   const btnScreenStart = container.querySelector('#rs-btn-record-screen-mic');
   const btnScreenStop = container.querySelector('#rs-btn-stop-screen-mic');
@@ -1038,39 +1039,102 @@ SCREEN FORMAT: ${ratioDesc}
       return;
     }
     try {
-      const displayStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: { displaySurface: 'browser', frameRate: 60 },
+        audio: false,
+        preferCurrentTab: true
+      });
       let voiceStream = null;
       try {
-        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            sampleRate: 48000,
+            channelCount: 1
+          }
+        });
       } catch (_) {}
 
-      const tracks = [...displayStream.getVideoTracks()];
+      const reelEl = container.querySelector('#rs-stage-wrap > div');
+      if (reelEl) {
+        reelEl.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+
+      const capVideo = document.createElement('video');
+      capVideo.muted = true;
+      capVideo.playsInline = true;
+      capVideo.srcObject = displayStream;
+      await capVideo.play();
+
+      const outW = aspectRatio === '9:16' ? 1080 : 1920;
+      const outH = aspectRatio === '9:16' ? 1920 : 1080;
+      const cropCanvas = document.createElement('canvas');
+      cropCanvas.width = outW;
+      cropCanvas.height = outH;
+      const cropCtx = cropCanvas.getContext('2d');
+      cropCtx.imageSmoothingEnabled = true;
+      cropCtx.imageSmoothingQuality = 'high';
+
+      let isCropping = true;
+      const drawCroppedFrame = () => {
+        if (!isCropping) return;
+        const target = container.querySelector('#rs-stage-wrap > div');
+        if (target && capVideo.videoWidth > 0 && capVideo.videoHeight > 0 && window.innerWidth > 0 && window.innerHeight > 0) {
+          const rect = target.getBoundingClientRect();
+          const scaleX = capVideo.videoWidth / window.innerWidth;
+          const scaleY = capVideo.videoHeight / window.innerHeight;
+          const borderPx = 3;
+          const sx = Math.max(0, Math.round((rect.left + borderPx) * scaleX));
+          const sy = Math.max(0, Math.round((rect.top + borderPx) * scaleY));
+          const sw = Math.max(2, Math.min(capVideo.videoWidth - sx, Math.round((rect.width - borderPx * 2) * scaleX)));
+          const sh = Math.max(2, Math.min(capVideo.videoHeight - sy, Math.round((rect.height - borderPx * 2) * scaleY)));
+          cropCtx.clearRect(0, 0, outW, outH);
+          cropCtx.drawImage(capVideo, sx, sy, sw, sh, 0, 0, outW, outH);
+        }
+        cropRafId = requestAnimationFrame(drawCroppedFrame);
+      };
+      drawCroppedFrame();
+
+      const canvasStream = cropCanvas.captureStream(30);
+      const tracks = [...canvasStream.getVideoTracks()];
       if (voiceStream) tracks.push(...voiceStream.getAudioTracks());
-      else if (displayStream.getAudioTracks().length) tracks.push(...displayStream.getAudioTracks());
 
       const combined = new MediaStream(tracks);
-      screenStreams = [displayStream, ...(voiceStream ? [voiceStream] : [])];
+      screenStreams = [displayStream, canvasStream, ...(voiceStream ? [voiceStream] : [])];
       screenChunks = [];
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-      screenRecorder = new MediaRecorder(combined, { mimeType: mime });
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? 'video/webm;codecs=vp9,opus'
+        : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm');
+      screenRecorder = new MediaRecorder(combined, {
+        mimeType: mime,
+        videoBitsPerSecond: 8000000,
+        audioBitsPerSecond: 192000
+      });
 
       screenRecorder.ondataavailable = (e) => { if (e.data.size > 0) screenChunks.push(e.data); };
       screenRecorder.onstop = () => {
+        isCropping = false;
+        if (cropRafId) {
+          cancelAnimationFrame(cropRafId);
+          cropRafId = null;
+        }
         const blob = new Blob(screenChunks, { type: mime });
         const url = URL.createObjectURL(blob);
         savedCount += 1;
-        const filename = `reel_screen_voice_${aspectRatio.replace(':', 'x')}_${savedCount}.webm`;
+        const filename = `reel_HD_${aspectRatio.replace(':', 'x')}_${savedCount}.webm`;
         const item = document.createElement('div');
         item.style.cssText = 'background:#020617; border:1px solid #10b981; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px;';
         item.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="font-size:0.82rem; color:#34d399;">✅ Saved Recording #${savedCount} (${aspectRatio})</strong>
-            <a href="${url}" download="${filename}" class="btn btn-primary btn-xs" style="padding:6px 12px; font-weight:800; background:#059669; border:none; text-decoration:none;">⬇️ Download Video</a>
+            <strong style="font-size:0.82rem; color:#34d399;">✅ HD Reel + Voice #${savedCount} (${outW}×${outH})</strong>
+            <a href="${url}" download="${filename}" class="btn btn-primary btn-xs" style="padding:6px 12px; font-weight:800; background:#059669; border:none; text-decoration:none;">⬇️ Download HD Video</a>
           </div>
-          <video src="${url}" controls style="width:100%; max-height:220px; border-radius:8px; background:#000;"></video>
+          <video src="${url}" controls style="width:100%; max-height:240px; border-radius:8px; background:#000;"></video>
         `;
         savedList?.prepend(item);
-        screenStatus.innerHTML = `<span style="color:#34d399;">✅ વિડીયો સેવ થઈ ગયો! નીચે જોઈને Download કરો.</span>`;
+        screenStatus.innerHTML = `<span style="color:#34d399;">✅ ફક્ત Reel + અવાજ (${outW}×${outH} HD) સેવ થઈ ગયો!</span>`;
         screenStreams.forEach(s => s.getTracks().forEach(t => t.stop()));
         screenStreams = [];
         btnScreenStart.disabled = false;
@@ -1084,7 +1148,7 @@ SCREEN FORMAT: ${ratioDesc}
       screenRecorder.start(250);
       btnScreenStart.disabled = true;
       btnScreenStop.disabled = false;
-      screenStatus.innerHTML = `<span style="color:#f87171;">🔴 Screen + Mic રેકોર્ડિંગ ચાલુ છે! બાજુમાં Reel અને સ્ક્રિપ્ટ જોઈને બોલો...</span>`;
+      screenStatus.innerHTML = `<span style="color:#f87171;">🔴 HD રેકોર્ડિંગ ચાલુ છે (${outW}×${outH})! ફક્ત Reel + તમારો અવાજ જ રેકોર્ડ થઈ રહ્યો છે...</span>`;
       if (!isHtmlMode && !isPlaying) {
         activeIdx = 0;
         isPlaying = true;
