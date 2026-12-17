@@ -1,4 +1,4 @@
-import { showNoticeToast } from '../utils/clipboard.js?v=93.0';
+import { copyToClipboard, showNoticeToast } from '../utils/clipboard.js?v=93.0';
 import { projectState } from '../utils/projectState.js?v=102.0';
 import { saveScriptToDatabase } from '../utils/scriptDbSync.js';
 
@@ -484,6 +484,7 @@ export async function renderReelStudio(container, navigateTo) {
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <input id="rs-topic-input" type="text" value="${escapeHtml(currentTopic)}" placeholder="કોઈ પણ વિષય લખો (દા.ત. TET 2 History અથવા આંગણવાડી બહેનો ભરતી)..." style="flex: 1; min-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #6366f1; background: #020617; color: #f8fafc; font-size: 0.96rem;" />
           <button id="rs-btn-ai-create" type="button" class="btn btn-primary" style="padding: 11px 18px; font-weight: 900; background: linear-gradient(135deg, #7c3aed, #2563eb); border: none;">✨ AI થી Animated Slides બનાવો</button>
+          <button id="rs-btn-copy-claude-prompt" type="button" class="btn btn-outline" style="padding: 11px 16px; font-weight: 900; border: 1.5px solid #f59e0b; color: #fbbf24;">📋 Claude Master Prompt Copy કરો</button>
         </div>
         <div id="rs-status" style="font-size: 0.84rem; font-weight: 700; color: #34d399;"></div>
       </div>
@@ -509,6 +510,22 @@ export async function renderReelStudio(container, navigateTo) {
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <label style="font-size: 0.85rem; font-weight: 800; color: #93c5fd;">🎙️ આ સીન માટે બોલવાની સ્ક્રિપ્ટ (તમે સુધારી પણ શકો છો):</label>
           <textarea id="rs-voice-script-box" rows="3" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 0.95rem; line-height: 1.55; box-sizing: border-box;"></textarea>
+        </div>
+
+        <!-- Direct Below-Reel Voice Recorder (Works even without PDF slides!) -->
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1.5px solid #8b5cf6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;">
+            <div style="font-weight: 900; font-size: 0.95rem; color: #e9d5ff;">🎙️ Reel નીચે જ સીધો અવાજ બોલીને રેકોર્ડ કરો (સ્લાઇડ વગર પણ ચાલશે):</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button id="rs-btn-mic-start" type="button" class="btn btn-primary" style="padding: 8px 16px; font-weight: 900; background: #ef4444; border: none;">🔴 બોલવાનું શરૂ કરો (Start Mic)</button>
+              <button id="rs-btn-mic-stop" type="button" class="btn btn-outline" disabled style="padding: 8px 16px; font-weight: 900; border-color: #94a3b8; color: #cbd5e1;">⏹️ Stop કરો</button>
+            </div>
+          </div>
+          <div id="rs-mic-status" style="font-size: 0.82rem; font-weight: 700; color: #a5b4fc;">💡 "Start Mic" દબાવતાં જ ઉપર Reel નું એનિમેશન ચાલુ થશે અને તમે નીચે સ્ક્રિપ્ટ વાંચીને અવાજ રેકોર્ડ કરી શકશો.</div>
+          <div id="rs-recorded-audio-wrap" style="display: none; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <audio id="rs-recorded-audio" controls style="flex: 1; min-width: 220px; height: 40px;"></audio>
+            <a id="rs-btn-dl-audio" href="#" download="reel_voiceover.webm" class="btn btn-primary" style="padding: 8px 14px; font-weight: 800; background: #059669; border: none; text-decoration: none;">⬇️ અવાજ Download</a>
+          </div>
         </div>
       </div>
     </div>
@@ -622,6 +639,80 @@ Return ONLY the JSON array without markdown fences or extra text.`;
       btn.disabled = false;
       btn.textContent = '✨ AI થી Animated Slides બનાવો';
     }
+  });
+
+  container.querySelector('#rs-btn-copy-claude-prompt').addEventListener('click', () => {
+    const topicVal = (container.querySelector('#rs-topic-input')?.value || currentTopic || '').trim();
+    const themeLabel = (THEMES[themeKey] || THEMES['royal-navy']).label;
+    const ratioDesc = aspectRatio === '9:16' ? '9:16 Vertical Reel (1080x1920)' : '16:9 Landscape YouTube Video (1920x1080)';
+    const claudePrompt = `Build a single-file React (.jsx) interactive Artifact using Tailwind CSS, lucide-react icons, and custom inline SVG graphics that plays like a broadcast-grade animated Gujarati explainer video.
+
+Topic: "${topicVal}"
+Format: ${ratioDesc}
+Visual Theme: ${themeLabel}
+
+STRICT LAYOUT & ANIMATION RULES (TOP, MIDDLE & BOTTOM ALL BALANCED):
+1. TOP ZONE: Segmented progress bar + crisp Gujarati category pill badge + scene counter (1/6).
+2. MIDDLE ZONE: Huge bold Gujarati headline ('Anek Gujarati'/'Noto Sans Gujarati') + animated underline + topic-relevant Lucide/SVG visual + max 3 clean staggered highlight cards (6-10 words each, high WCAG contrast, zero overflow).
+3. BOTTOM ZONE: Smooth Gujarati takeaway ticker / CTA banner ("Save • Share • Subscribe") + Play/Pause/Prev/Next/Fullscreen bar (auto-hidden in Fullscreen).
+4. Use 6 timed scenes with smooth cubic-bezier entrance animations, floating ambient depth orbs, and NO muddy purple AI-slop.
+5. Directly below the Artifact in chat, write the natural spoken Gujarati Voiceover Script scene-by-scene ([0:00-0:06]...) so I can record my voice.`;
+    copyToClipboard(claudePrompt, '📋 Claude Master Prompt કોપી થઈ ગયો! હવે Claude માં પેસ્ટ કરો.');
+  });
+
+  // Live Mic Recorder directly below the Reel stage
+  let micRecorder = null;
+  let micStream = null;
+  let micChunks = [];
+  const btnMicStart = container.querySelector('#rs-btn-mic-start');
+  const btnMicStop = container.querySelector('#rs-btn-mic-stop');
+  const micStatus = container.querySelector('#rs-mic-status');
+  const recWrap = container.querySelector('#rs-recorded-audio-wrap');
+  const recAudio = container.querySelector('#rs-recorded-audio');
+  const dlAudioBtn = container.querySelector('#rs-btn-dl-audio');
+
+  btnMicStart.addEventListener('click', async () => {
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micChunks = [];
+      micRecorder = new MediaRecorder(micStream);
+      micRecorder.ondataavailable = (e) => { if (e.data.size > 0) micChunks.push(e.data); };
+      micRecorder.onstop = () => {
+        const blob = new Blob(micChunks, { type: micRecorder.mimeType || 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        recAudio.src = url;
+        dlAudioBtn.href = url;
+        dlAudioBtn.download = `reel_voice_${Date.now()}.webm`;
+        recWrap.style.display = 'flex';
+        micStatus.innerHTML = `<span style="color:#34d399;">✅ અવાજ રેકોર્ડ થઈ ગયો! નીચે સાંભળીને Download કરી શકો છો.</span>`;
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+      };
+      micRecorder.start(200);
+      btnMicStart.disabled = true;
+      btnMicStop.disabled = false;
+      micStatus.innerHTML = `<span style="color:#f87171;">🔴 રેકોર્ડિંગ ચાલુ છે... ઉપરની Reel અને નીચેની સ્ક્રિપ્ટ જોઈને બોલો!</span>`;
+      if (!isPlaying) {
+        activeIdx = 0;
+        isPlaying = true;
+        renderStage();
+        scheduleNextScene();
+      }
+    } catch (err) {
+      micStatus.innerHTML = `<span style="color:#f87171;">⚠️ માઇક્રોફોન પરમિશન મળી નથી (${err.message}).</span>`;
+    }
+  });
+
+  btnMicStop.addEventListener('click', () => {
+    if (micRecorder && micRecorder.state !== 'inactive') {
+      micRecorder.stop();
+    }
+    stopPlayback();
+    renderStage();
+    btnMicStart.disabled = false;
+    btnMicStop.disabled = true;
   });
 
   container.querySelector('#rs-btn-export-video').addEventListener('click', exportAnimatedWebm);
