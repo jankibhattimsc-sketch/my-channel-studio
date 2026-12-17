@@ -643,21 +643,28 @@ Return ONLY the JSON array without markdown fences or extra text.`;
 
   container.querySelector('#rs-btn-copy-claude-prompt').addEventListener('click', () => {
     const topicVal = (container.querySelector('#rs-topic-input')?.value || currentTopic || '').trim();
-    const themeLabel = (THEMES[themeKey] || THEMES['royal-navy']).label;
     const ratioDesc = aspectRatio === '9:16' ? '9:16 Vertical Reel (1080x1920)' : '16:9 Landscape YouTube Video (1920x1080)';
     const claudePrompt = `Build a single-file React (.jsx) interactive Artifact using Tailwind CSS, lucide-react icons, and custom inline SVG graphics that plays like a broadcast-grade animated Gujarati explainer video.
 
 Topic: "${topicVal}"
 Format: ${ratioDesc}
-Visual Theme: ${themeLabel}
+
+AUTONOMOUS COLOR & ART DIRECTION (CHOOSE BEST THEME FOR THIS TOPIC):
+- First, analyze the Topic mood and audience, and YOU choose the most authentic, high-contrast color palette (like a 25-year senior art director):
+  • History / Heritage / Competitive Exam (TET/TAT/GPSC): Royal Heritage Navy + Warm Ivory + Burnished Gold
+  • Anganwadi / Women / Child Welfare / Health: Warm Emerald Teal + Soft Cream + Saffron Accent
+  • Kids / Stories / Learning: Cheerful Sky Blue + Sunny Amber + Coral on Crisp White
+  • Govt Schemes / Jobs / Finance: Trustworthy Deep Slate/Cobalt + Mint/Amber Highlights
+  • Culture / Festivals / Motivation: Rich Maroon/Indigo + Warm Sand + Gold
+- Never use generic muddy purple-neon AI-slop; ensure crystal-clear WCAG contrast on every card.
 
 STRICT LAYOUT & ANIMATION RULES (TOP, MIDDLE & BOTTOM ALL BALANCED):
 1. TOP ZONE: Segmented progress bar + crisp Gujarati category pill badge + scene counter (1/6).
-2. MIDDLE ZONE: Huge bold Gujarati headline ('Anek Gujarati'/'Noto Sans Gujarati') + animated underline + topic-relevant Lucide/SVG visual + max 3 clean staggered highlight cards (6-10 words each, high WCAG contrast, zero overflow).
+2. MIDDLE ZONE: Huge bold Gujarati headline ('Anek Gujarati'/'Noto Sans Gujarati') + animated underline + topic-relevant Lucide/SVG visual + max 3 clean staggered highlight cards (6-10 words each, zero overflow).
 3. BOTTOM ZONE: Smooth Gujarati takeaway ticker / CTA banner ("Save • Share • Subscribe") + Play/Pause/Prev/Next/Fullscreen bar (auto-hidden in Fullscreen).
-4. Use 6 timed scenes with smooth cubic-bezier entrance animations, floating ambient depth orbs, and NO muddy purple AI-slop.
+4. Use 6 timed scenes with smooth cubic-bezier entrance animations and floating ambient depth orbs.
 5. Directly below the Artifact in chat, write the natural spoken Gujarati Voiceover Script scene-by-scene ([0:00-0:06]...) so I can record my voice.`;
-    copyToClipboard(claudePrompt, '📋 Claude Master Prompt કોપી થઈ ગયો! હવે Claude માં પેસ્ટ કરો.');
+    copyToClipboard(claudePrompt, '📋 Topic-Smart Claude Master Prompt કોપી થઈ ગયો! હવે Claude માં પેસ્ટ કરો.');
   });
 
   // Live Mic Recorder directly below the Reel stage
