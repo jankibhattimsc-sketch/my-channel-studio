@@ -178,10 +178,11 @@ function getDefaultScenes(topic = 'TET 2 ઇતિહાસ: ખાસ પ્ર
 
 function buildRunnableHtmlFromCode(rawCode) {
   const code = String(rawCode || '').trim();
-  const looksLikeJsx = /export\s+default\s+|from\s+['"]react['"]|from\s+['"]lucide-react['"]|\buseState\s*\(|\bclassName\s*=|\{\/\*/.test(code);
-  if (!looksLikeJsx && (/<html[\s>]/i.test(code) || /<!doctype\s+html/i.test(code))) {
+  // If the pasted code is already a complete HTML document, run it directly as-is
+  if (/<html[\s>]/i.test(code) || /<!doctype\s+html/i.test(code)) {
     return code;
   }
+  const looksLikeJsx = /export\s+default\s+|from\s+['"]react['"]|from\s+['"]lucide-react['"]|\buseState\s*\(|\bclassName\s*=|\{\/\*/.test(code);
   if (!looksLikeJsx) {
     return `<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet"><style>html,body{margin:0;padding:0;width:100%;height:100%;font-family:'Anek Gujarati','Noto Sans Gujarati',sans-serif;}</style></head><body>${code}</body></html>`;
   }
