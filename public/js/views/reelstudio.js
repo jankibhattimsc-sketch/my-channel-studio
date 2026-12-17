@@ -207,6 +207,8 @@ export async function renderReelStudio(container, navigateTo) {
   let activeIdx = 0;
   let isPlaying = false;
   let playTimer = null;
+  let customHtmlCode = '';
+  let isHtmlMode = false;
 
   function stopPlayback() {
     isPlaying = false;
@@ -407,6 +409,36 @@ export async function renderReelStudio(container, navigateTo) {
     const cur = scenes[activeIdx] || scenes[0];
     const isPortrait = aspectRatio === '9:16';
 
+    if (isHtmlMode && customHtmlCode.trim()) {
+      if (playBtn) {
+        playBtn.textContent = '🔄 HTML ફરી ચલાવો';
+        playBtn.style.background = '#0ea5e9';
+      }
+      stageWrap.innerHTML = `
+        <div style="
+          width: 100%;
+          max-width: ${isPortrait ? '360px' : '820px'};
+          aspect-ratio: ${isPortrait ? '9 / 16' : '16 / 9'};
+          margin: 0 auto;
+          border: 3px solid ${isPortrait ? '#ec4899' : '#38bdf8'};
+          border-radius: ${isPortrait ? '24px' : '16px'};
+          overflow: hidden;
+          background: #000000;
+          box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+        ">
+          <iframe id="rs-html-iframe" sandbox="allow-scripts allow-same-origin" style="width: 100%; height: 100%; border: none; display: block; background: #ffffff;"></iframe>
+        </div>
+      `;
+      const iframe = stageWrap.querySelector('#rs-html-iframe');
+      if (iframe) {
+        iframe.srcdoc = customHtmlCode;
+      }
+      if (sceneList) {
+        sceneList.innerHTML = `<span style="font-size:0.82rem; font-weight:800; color:#38bdf8;">💻 HTML Coding Reel મોડ ચાલુ છે (${aspectRatio})</span>`;
+      }
+      return;
+    }
+
     if (playBtn) {
       playBtn.textContent = isPlaying ? '⏸️ રોકો (Pause)' : '▶️ એનિમેશન ચલાવો (Play)';
       playBtn.style.background = isPlaying ? '#ef4444' : '#10b981';
@@ -532,6 +564,21 @@ export async function renderReelStudio(container, navigateTo) {
       </div>
 
       <!-- Scene Switcher & Player Controls -->
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1.5px solid #0ea5e9; background: rgba(14, 165, 233, 0.06);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <div style="font-weight: 900; font-size: 0.98rem; color: #38bdf8;">💻 HTML કોડ નાખીને સીધી Reel ચલાવો (HTML Coding → Live Reel)</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <label for="rs-html-file-input" class="btn btn-outline" style="padding: 7px 12px; font-weight: 800; border: 1.5px solid #a855f7; color: #c084fc; cursor: pointer; margin: 0;">📄 .HTML ફાઇલ</label>
+            <input id="rs-html-file-input" type="file" accept=".html,.htm,text/html" style="display: none;" />
+            <button id="rs-btn-run-html" type="button" class="btn btn-primary" style="padding: 7px 16px; font-weight: 900; background: #0284c7; border: none;">▶️ HTML થી Reel ચલાવો</button>
+            <button id="rs-btn-html-fullscreen" type="button" class="btn btn-outline" style="padding: 7px 12px; font-weight: 800; border-color: #38bdf8; color: #38bdf8;">⛶ Fullscreen</button>
+            <button id="rs-btn-back-ai-slides" type="button" class="btn btn-outline" style="padding: 7px 12px; font-weight: 800;">↩️ AI Slides</button>
+          </div>
+        </div>
+        <textarea id="rs-html-code-ta" rows="4" placeholder="અહીં Claude અથવા ChatGPT નો પૂરો HTML કોડ (<!DOCTYPE html>...</html>) પેસ્ટ કરો — તરત ઉપર 9:16 અથવા 16:9 Reel બની જશે..." style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #e2e8f0; font-family: monospace; font-size: 0.85rem; box-sizing: border-box;"></textarea>
+      </div>
+
+      <!-- Scene Switcher & Player Controls -->
       <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
         <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -615,6 +662,10 @@ export async function renderReelStudio(container, navigateTo) {
     renderStage();
   });
   container.querySelector('#rs-btn-play').addEventListener('click', () => {
+    if (isHtmlMode) {
+      renderStage();
+      return;
+    }
     if (isPlaying) {
       stopPlayback();
       renderStage();
@@ -765,6 +816,47 @@ STRICT LAYOUT & ANIMATION RULES (TOP, MIDDLE & BOTTOM ALL BALANCED):
     renderStage();
     btnMicStart.disabled = false;
     btnMicStop.disabled = true;
+  });
+
+  container.querySelector('#rs-btn-run-html').addEventListener('click', () => {
+    const code = (container.querySelector('#rs-html-code-ta')?.value || '').trim();
+    if (!code) {
+      showNoticeToast('⚠️ પહેલા HTML કોડ પેસ્ટ કરો.', 'warning');
+      return;
+    }
+    stopPlayback();
+    customHtmlCode = code;
+    isHtmlMode = true;
+    renderStage();
+    showNoticeToast(`💻 HTML કોડમાંથી ${aspectRatio} Reel ચાલુ થઈ ગઈ!`, 'success');
+  });
+
+  container.querySelector('#rs-html-file-input').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const code = await file.text();
+    const htmlTa = container.querySelector('#rs-html-code-ta');
+    if (htmlTa) htmlTa.value = code;
+    stopPlayback();
+    customHtmlCode = code;
+    isHtmlMode = true;
+    renderStage();
+    showNoticeToast(`📄 ${file.name} માંથી Reel લોડ થઈ ગઈ!`, 'success');
+    e.target.value = '';
+  });
+
+  container.querySelector('#rs-btn-html-fullscreen').addEventListener('click', () => {
+    const iframe = container.querySelector('#rs-html-iframe');
+    if (iframe && iframe.requestFullscreen) {
+      iframe.requestFullscreen().catch(() => {});
+    } else {
+      showNoticeToast('⚠️ પહેલા "▶️ HTML થી Reel ચલાવો" દબાવો.', 'info');
+    }
+  });
+
+  container.querySelector('#rs-btn-back-ai-slides').addEventListener('click', () => {
+    isHtmlMode = false;
+    renderStage();
   });
 
   container.querySelector('#rs-btn-export-video').addEventListener('click', exportAnimatedWebm);
