@@ -1026,7 +1026,7 @@ SCREEN FORMAT: ${ratioDesc}
   let screenRecorder = null;
   let screenStreams = [];
   let screenChunks = [];
-  let cropRafId = null;
+  let cropTimerId = null;
   let savedCount = 0;
   const btnScreenStart = container.querySelector('#rs-btn-record-screen-mic');
   const btnScreenStop = container.querySelector('#rs-btn-stop-screen-mic');
@@ -1039,11 +1039,6 @@ SCREEN FORMAT: ${ratioDesc}
       return;
     }
     try {
-      const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { displaySurface: 'browser', width: { ideal: 3840 }, height: { ideal: 2160 }, frameRate: { ideal: 60 } },
-        audio: false,
-        preferCurrentTab: true
-      });
       let voiceStream = null;
       try {
         voiceStream = await navigator.mediaDevices.getUserMedia({
@@ -1056,6 +1051,12 @@ SCREEN FORMAT: ${ratioDesc}
           }
         });
       } catch (_) {}
+
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: { displaySurface: 'browser', frameRate: { ideal: 30, max: 60 } },
+        audio: false,
+        preferCurrentTab: true
+      });
 
       const reelEl = container.querySelector('#rs-stage-wrap > div');
       if (reelEl) {
@@ -1073,70 +1074,69 @@ SCREEN FORMAT: ${ratioDesc}
         } catch (_) {}
       }
 
-      const capVideo = document.createElement('video');
-      capVideo.muted = true;
-      capVideo.playsInline = true;
-      capVideo.srcObject = displayStream;
-      await capVideo.play();
-
       const outW = aspectRatio === '9:16' ? 1080 : 1920;
       const outH = aspectRatio === '9:16' ? 1920 : 1080;
-      const cropCanvas = document.createElement('canvas');
-      cropCanvas.width = outW;
-      cropCanvas.height = outH;
-      const cropCtx = cropCanvas.getContext('2d');
-      cropCtx.imageSmoothingEnabled = true;
-      cropCtx.imageSmoothingQuality = 'high';
+      let finalVideoTracks = [];
+      let extraStream = null;
 
-      let isCropping = true;
-      const drawCroppedFrame = () => {
-        if (!isCropping) return;
-        if (capVideo.videoWidth > 0 && capVideo.videoHeight > 0) {
-          if (usedNativeCrop) {
-            cropCtx.clearRect(0, 0, outW, outH);
-            cropCtx.drawImage(capVideo, 0, 0, capVideo.videoWidth, capVideo.videoHeight, 0, 0, outW, outH);
-          } else {
-            const target = container.querySelector('#rs-stage-wrap > div');
-            if (target && window.innerWidth > 0 && window.innerHeight > 0) {
-              const rect = target.getBoundingClientRect();
-              const scaleX = capVideo.videoWidth / window.innerWidth;
-              const scaleY = capVideo.videoHeight / window.innerHeight;
-              const borderPx = 4;
-              const sx = Math.max(0, Math.round((rect.left + borderPx) * scaleX));
-              const sy = Math.max(0, Math.round((rect.top + borderPx) * scaleY));
-              const sw = Math.max(2, Math.min(capVideo.videoWidth - sx, Math.round((rect.width - borderPx * 2) * scaleX)));
-              const sh = Math.max(2, Math.min(capVideo.videoHeight - sy, Math.round((rect.height - borderPx * 2) * scaleY)));
-              cropCtx.clearRect(0, 0, outW, outH);
+      if (usedNativeCrop && vTrack) {
+        finalVideoTracks = [vTrack];
+      } else {
+        const capVideo = document.createElement('video');
+        capVideo.muted = true;
+        capVideo.playsInline = true;
+        capVideo.srcObject = displayStream;
+        await capVideo.play();
+
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = outW;
+        cropCanvas.height = outH;
+        const cropCtx = cropCanvas.getContext('2d', { alpha: false });
+        cropCtx.imageSmoothingEnabled = true;
+        cropCtx.imageSmoothingQuality = 'high';
+
+        const drawCroppedFrame = () => {
+          const target = container.querySelector('#rs-stage-wrap > div');
+          if (target && capVideo.readyState >= 2 && capVideo.videoWidth > 0 && capVideo.videoHeight > 0 && window.innerWidth > 0 && window.innerHeight > 0) {
+            const rect = target.getBoundingClientRect();
+            const scaleX = capVideo.videoWidth / window.innerWidth;
+            const scaleY = capVideo.videoHeight / window.innerHeight;
+            const borderPx = 4;
+            const sx = Math.max(0, Math.round((rect.left + borderPx) * scaleX));
+            const sy = Math.max(0, Math.round((rect.top + borderPx) * scaleY));
+            const sw = Math.max(2, Math.min(capVideo.videoWidth - sx, Math.round((rect.width - borderPx * 2) * scaleX)));
+            const sh = Math.max(2, Math.min(capVideo.videoHeight - sy, Math.round((rect.height - borderPx * 2) * scaleY)));
+            if (sw > 10 && sh > 10) {
               cropCtx.drawImage(capVideo, sx, sy, sw, sh, 0, 0, outW, outH);
             }
           }
-        }
-        cropRafId = requestAnimationFrame(drawCroppedFrame);
-      };
-      drawCroppedFrame();
+        };
+        drawCroppedFrame();
+        cropTimerId = setInterval(drawCroppedFrame, 33);
+        extraStream = cropCanvas.captureStream(30);
+        finalVideoTracks = [...extraStream.getVideoTracks()];
+      }
 
-      const canvasStream = cropCanvas.captureStream(60);
-      const tracks = [...canvasStream.getVideoTracks()];
+      const tracks = [...finalVideoTracks];
       if (voiceStream) tracks.push(...voiceStream.getAudioTracks());
 
       const combined = new MediaStream(tracks);
-      screenStreams = [displayStream, canvasStream, ...(voiceStream ? [voiceStream] : [])];
+      screenStreams = [displayStream, ...(extraStream ? [extraStream] : []), ...(voiceStream ? [voiceStream] : [])];
       screenChunks = [];
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-        ? 'video/webm;codecs=vp9,opus'
-        : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm');
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+        ? 'video/webm;codecs=vp8,opus'
+        : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm');
       screenRecorder = new MediaRecorder(combined, {
         mimeType: mime,
-        videoBitsPerSecond: 12000000,
+        videoBitsPerSecond: 6000000,
         audioBitsPerSecond: 192000
       });
 
       screenRecorder.ondataavailable = (e) => { if (e.data.size > 0) screenChunks.push(e.data); };
       screenRecorder.onstop = () => {
-        isCropping = false;
-        if (cropRafId) {
-          cancelAnimationFrame(cropRafId);
-          cropRafId = null;
+        if (cropTimerId) {
+          clearInterval(cropTimerId);
+          cropTimerId = null;
         }
         const blob = new Blob(screenChunks, { type: mime });
         const url = URL.createObjectURL(blob);
@@ -1166,7 +1166,7 @@ SCREEN FORMAT: ${ratioDesc}
       screenRecorder.start(250);
       btnScreenStart.disabled = true;
       btnScreenStop.disabled = false;
-      screenStatus.innerHTML = `<span style="color:#f87171;">🔴 HD રેકોર્ડિંગ ચાલુ છે (${outW}×${outH})! ફક્ત Reel + તમારો અવાજ જ રેકોર્ડ થઈ રહ્યો છે...</span>`;
+      screenStatus.innerHTML = `<span style="color:#f87171;">🔴 HD રેકોર્ડિંગ ચાલુ છે (${aspectRatio}${usedNativeCrop ? ' • GPU Crop' : ''})! બાજુની સ્ક્રિપ્ટ જોઈને બોલો...</span>`;
       if (!isHtmlMode && !isPlaying) {
         activeIdx = 0;
         isPlaying = true;
@@ -1174,6 +1174,10 @@ SCREEN FORMAT: ${ratioDesc}
         scheduleNextScene();
       }
     } catch (err) {
+      if (cropTimerId) {
+        clearInterval(cropTimerId);
+        cropTimerId = null;
+      }
       screenStatus.innerHTML = `<span style="color:#f87171;">⚠️ Screen Record શરૂ થયું નહીં (${err.message}).</span>`;
     }
   });
