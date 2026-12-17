@@ -681,10 +681,10 @@ export async function renderReelStudio(container, navigateTo) {
 
         <div id="rs-scene-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
 
-        <!-- Side-by-Side Studio: Left = Reel/Video Stage | Right = Full Claude Script + Screen & Mic Recorder -->
+        <!-- Side-by-Side Studio: Left = Sticky Reel/Video Stage | Right = Full Claude Script + Screen & Mic Recorder -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start;">
-          <!-- Left: Reel / Video Stage -->
-          <div id="rs-stage-wrap" style="padding: 4px 0;"></div>
+          <!-- Left: Reel / Video Stage (Sticky so 100% stays visible during recording) -->
+          <div id="rs-stage-wrap" style="padding: 4px 0; position: sticky; top: 12px;"></div>
 
           <!-- Right: Full Claude Script Beside Mic + Screen & Voice Recording + Saved Downloads -->
           <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -1040,7 +1040,7 @@ SCREEN FORMAT: ${ratioDesc}
     }
     try {
       const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { displaySurface: 'browser', frameRate: 60 },
+        video: { displaySurface: 'browser', width: { ideal: 3840 }, height: { ideal: 2160 }, frameRate: { ideal: 60 } },
         audio: false,
         preferCurrentTab: true
       });
@@ -1062,6 +1062,17 @@ SCREEN FORMAT: ${ratioDesc}
         reelEl.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
 
+      // Use native Chrome Region Capture when available for razor-sharp element-only crop
+      let usedNativeCrop = false;
+      const vTrack = displayStream.getVideoTracks()[0];
+      if (reelEl && typeof window.CropTarget !== 'undefined' && typeof window.CropTarget.fromElement === 'function' && vTrack && typeof vTrack.cropTo === 'function') {
+        try {
+          const cropTarget = await window.CropTarget.fromElement(reelEl);
+          await vTrack.cropTo(cropTarget);
+          usedNativeCrop = true;
+        } catch (_) {}
+      }
+
       const capVideo = document.createElement('video');
       capVideo.muted = true;
       capVideo.playsInline = true;
@@ -1080,24 +1091,31 @@ SCREEN FORMAT: ${ratioDesc}
       let isCropping = true;
       const drawCroppedFrame = () => {
         if (!isCropping) return;
-        const target = container.querySelector('#rs-stage-wrap > div');
-        if (target && capVideo.videoWidth > 0 && capVideo.videoHeight > 0 && window.innerWidth > 0 && window.innerHeight > 0) {
-          const rect = target.getBoundingClientRect();
-          const scaleX = capVideo.videoWidth / window.innerWidth;
-          const scaleY = capVideo.videoHeight / window.innerHeight;
-          const borderPx = 3;
-          const sx = Math.max(0, Math.round((rect.left + borderPx) * scaleX));
-          const sy = Math.max(0, Math.round((rect.top + borderPx) * scaleY));
-          const sw = Math.max(2, Math.min(capVideo.videoWidth - sx, Math.round((rect.width - borderPx * 2) * scaleX)));
-          const sh = Math.max(2, Math.min(capVideo.videoHeight - sy, Math.round((rect.height - borderPx * 2) * scaleY)));
-          cropCtx.clearRect(0, 0, outW, outH);
-          cropCtx.drawImage(capVideo, sx, sy, sw, sh, 0, 0, outW, outH);
+        if (capVideo.videoWidth > 0 && capVideo.videoHeight > 0) {
+          if (usedNativeCrop) {
+            cropCtx.clearRect(0, 0, outW, outH);
+            cropCtx.drawImage(capVideo, 0, 0, capVideo.videoWidth, capVideo.videoHeight, 0, 0, outW, outH);
+          } else {
+            const target = container.querySelector('#rs-stage-wrap > div');
+            if (target && window.innerWidth > 0 && window.innerHeight > 0) {
+              const rect = target.getBoundingClientRect();
+              const scaleX = capVideo.videoWidth / window.innerWidth;
+              const scaleY = capVideo.videoHeight / window.innerHeight;
+              const borderPx = 4;
+              const sx = Math.max(0, Math.round((rect.left + borderPx) * scaleX));
+              const sy = Math.max(0, Math.round((rect.top + borderPx) * scaleY));
+              const sw = Math.max(2, Math.min(capVideo.videoWidth - sx, Math.round((rect.width - borderPx * 2) * scaleX)));
+              const sh = Math.max(2, Math.min(capVideo.videoHeight - sy, Math.round((rect.height - borderPx * 2) * scaleY)));
+              cropCtx.clearRect(0, 0, outW, outH);
+              cropCtx.drawImage(capVideo, sx, sy, sw, sh, 0, 0, outW, outH);
+            }
+          }
         }
         cropRafId = requestAnimationFrame(drawCroppedFrame);
       };
       drawCroppedFrame();
 
-      const canvasStream = cropCanvas.captureStream(30);
+      const canvasStream = cropCanvas.captureStream(60);
       const tracks = [...canvasStream.getVideoTracks()];
       if (voiceStream) tracks.push(...voiceStream.getAudioTracks());
 
@@ -1109,7 +1127,7 @@ SCREEN FORMAT: ${ratioDesc}
         : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm');
       screenRecorder = new MediaRecorder(combined, {
         mimeType: mime,
-        videoBitsPerSecond: 8000000,
+        videoBitsPerSecond: 12000000,
         audioBitsPerSecond: 192000
       });
 
