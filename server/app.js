@@ -193,6 +193,7 @@ app.get('/api/whatsapp-page-config', (req, res) => {
   try {
     if (fs.existsSync(WHATSAPP_PAGE_FILE)) {
       const saved = JSON.parse(fs.readFileSync(WHATSAPP_PAGE_FILE, 'utf8'));
+      const hasGujarati = (str) => /[\u0A80-\u0AFF]/.test(String(str || ''));
       const mergedSamples = (Array.isArray(saved.samples) && saved.samples.length ? saved.samples : DEFAULT_WHATSAPP_PAGE.samples)
         .map((s, idx) => ({
           ...DEFAULT_WHATSAPP_PAGE.samples[idx],
@@ -204,6 +205,9 @@ app.get('/api/whatsapp-page-config', (req, res) => {
         config: {
           ...DEFAULT_WHATSAPP_PAGE,
           ...saved,
+          headline: (!saved.headline || hasGujarati(saved.headline)) ? DEFAULT_WHATSAPP_PAGE.headline : saved.headline,
+          subheadline: (!saved.subheadline || hasGujarati(saved.subheadline)) ? DEFAULT_WHATSAPP_PAGE.subheadline : saved.subheadline,
+          memberCountText: (!saved.memberCountText || hasGujarati(saved.memberCountText)) ? DEFAULT_WHATSAPP_PAGE.memberCountText : saved.memberCountText,
           topBannerUrl: saved.topBannerUrl || DEFAULT_WHATSAPP_PAGE.topBannerUrl,
           heroImageUrl: saved.heroImageUrl || DEFAULT_WHATSAPP_PAGE.heroImageUrl,
           samples: mergedSamples
