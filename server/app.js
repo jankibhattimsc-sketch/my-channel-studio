@@ -180,11 +180,12 @@ const DEFAULT_WHATSAPP_PAGE = {
   playStoreUrl: '',
   metaPixelId: '',
   memberCountText: '20,000+ વાલીઓ અને ટીચર્સની પસંદ',
+  heroImageUrl: '',
   samples: [
-    { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '/images/kids_samples/sample_az_tracing.svg' },
-    { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '/images/kids_samples/sample_counting_math.svg' },
-    { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '/images/kids_samples/sample_coloring_fun.svg' },
-    { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '/images/kids_samples/sample_flashcards.jpg' }
+    { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+    { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+    { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+    { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
@@ -214,6 +215,7 @@ app.post('/api/whatsapp-page-config', (req, res) => {
       playStoreUrl: String(body.playStoreUrl || DEFAULT_WHATSAPP_PAGE.playStoreUrl).trim(),
       metaPixelId: String(body.metaPixelId || '').trim(),
       memberCountText: String(body.memberCountText || DEFAULT_WHATSAPP_PAGE.memberCountText).trim(),
+      heroImageUrl: String(body.heroImageUrl || '').trim(),
       samples,
       updatedAt: new Date().toISOString()
     };

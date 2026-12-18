@@ -271,7 +271,7 @@
       <p class="sub" id="subheadline">બાળકોને મોબાઇલ છોડાવો — રમતા-રમતા Alphabet, Numbers, Tracing, Coloring અને Flashcards શીખવાડો!</p>
 
       <div style="display:flex; align-items:center; gap:12px; background:#ffffff; border:2px solid #fbbf24; border-radius:16px; padding:10px 12px; margin-bottom:14px; text-align:left; box-shadow:0 6px 16px rgba(0,0,0,0.06);">
-        <img src="/images/kids_samples/gyan_yatra_kidsbooks_ad_9x16.jpg" alt="Gyan Yatra Digital Kidsbooks" style="width:76px; height:112px; object-fit:cover; border-radius:10px; flex-shrink:0; border:2px solid #f59e0b;" />
+        <div id="hero-thumb-box" style="width:76px; height:108px; border-radius:10px; flex-shrink:0; border:2px dashed #f59e0b; background:#fffbeb; display:flex; align-items:center; justify-content:center; font-size:2rem; overflow:hidden;">📚</div>
         <div style="display:flex; flex-direction:column; gap:4px; font-size:0.82rem; font-weight:700; color:#1e293b;">
           <span style="color:#b45309; font-weight:800; font-size:0.88rem;">📚 સંપૂર્ણ Mega Bundle Preview</span>
           <span>✅ 1000+ A4 Print-Ready PDF</span>
@@ -435,10 +435,10 @@
       const list = Array.isArray(currentCfg.samples) && currentCfg.samples.length
         ? currentCfg.samples
         : [
-            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '/images/kids_samples/sample_az_tracing.svg' },
-            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '/images/kids_samples/sample_counting_math.svg' },
-            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '/images/kids_samples/sample_coloring_fun.svg' },
-            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '/images/kids_samples/sample_flashcards.jpg' }
+            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
           ];
       grid.innerHTML = list.map((s, idx) => `
         <div class="sample-tile ${tileClasses[idx % 4]}">
@@ -535,6 +535,16 @@
           document.getElementById('headline').textContent = currentCfg.headline;
           document.getElementById('subheadline').textContent = currentCfg.subheadline;
           document.getElementById('member-text').textContent = currentCfg.memberCountText;
+          const heroThumb = document.getElementById('hero-thumb-box');
+          if (heroThumb) {
+            if (currentCfg.heroImageUrl) {
+              heroThumb.style.borderStyle = 'solid';
+              heroThumb.innerHTML = `<img src="${currentCfg.heroImageUrl}" alt="Kids Bundle" style="width:100%; height:100%; object-fit:cover; display:block;" />`;
+            } else {
+              heroThumb.style.borderStyle = 'dashed';
+              heroThumb.innerHTML = '📚';
+            }
+          }
           document.querySelectorAll('.wa-link').forEach((el) => {
             el.href = currentCfg.whatsappUrl || 'https://wa.me/';
           });
@@ -577,10 +587,10 @@
         Array.isArray(currentCfg.samples) && currentCfg.samples.length
           ? currentCfg.samples
           : [
-              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '/images/kids_samples/sample_az_tracing.svg' },
-              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '/images/kids_samples/sample_counting_math.svg' },
-              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '/images/kids_samples/sample_coloring_fun.svg' },
-              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '/images/kids_samples/sample_flashcards.jpg' }
+              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
             ]
       ));
       renderPhotoSlotsEditor();
