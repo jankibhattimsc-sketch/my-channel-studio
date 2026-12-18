@@ -170,6 +170,48 @@ app.post('/api/fetch-script-url', async (req, res) => {
   }
 });
 
+// Trending WhatsApp Landing Page Config (persists Channel Link, Title, Subtitle, Meta Pixel ID)
+const WHATSAPP_PAGE_FILE = path.join(__dirname, '..', 'data', 'whatsapp_page.json');
+const DEFAULT_WHATSAPP_PAGE = {
+  channelName: 'Little Stars Kids Worksheets • Official',
+  headline: 'Nursery, Jr.KG & Sr.KG માટે 1000+ Kids Worksheets સીધી WhatsApp પર!',
+  subheadline: 'બાળકોને મોબાઇલની લત છોડાવો — Alphabet, Numbers, Tracing, Coloring & Flashcards ની A4 પ્રિન્ટેબલ કલરફુલ PDF ફાઇલ્સ તરત મેળવો.',
+  whatsappUrl: 'https://wa.me/?text=%E0%AA%B9%E0%AA%BE%E0%AA%AF%2C%20%E0%AA%AE%E0%AA%A8%E0%AB%87%20Kids%20Worksheets%20PDF%20Demo%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%AE%E0%AA%A4%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%8B',
+  playStoreUrl: '',
+  metaPixelId: '',
+  memberCountText: '20,000+ વાલીઓ અને ટીચર્સની પસંદ'
+};
+app.get('/api/whatsapp-page-config', (req, res) => {
+  try {
+    if (fs.existsSync(WHATSAPP_PAGE_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(WHATSAPP_PAGE_FILE, 'utf8'));
+      return res.json({ success: true, config: { ...DEFAULT_WHATSAPP_PAGE, ...saved } });
+    }
+  } catch (_) {}
+  res.json({ success: true, config: DEFAULT_WHATSAPP_PAGE });
+});
+app.post('/api/whatsapp-page-config', (req, res) => {
+  try {
+    const body = req.body || {};
+    const config = {
+      channelName: String(body.channelName || DEFAULT_WHATSAPP_PAGE.channelName).trim(),
+      headline: String(body.headline || DEFAULT_WHATSAPP_PAGE.headline).trim(),
+      subheadline: String(body.subheadline || DEFAULT_WHATSAPP_PAGE.subheadline).trim(),
+      whatsappUrl: String(body.whatsappUrl || DEFAULT_WHATSAPP_PAGE.whatsappUrl).trim(),
+      playStoreUrl: String(body.playStoreUrl || DEFAULT_WHATSAPP_PAGE.playStoreUrl).trim(),
+      metaPixelId: String(body.metaPixelId || '').trim(),
+      memberCountText: String(body.memberCountText || DEFAULT_WHATSAPP_PAGE.memberCountText).trim(),
+      updatedAt: new Date().toISOString()
+    };
+    const dir = path.dirname(WHATSAPP_PAGE_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(WHATSAPP_PAGE_FILE, JSON.stringify(config, null, 2), 'utf8');
+    res.json({ success: true, config });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');
