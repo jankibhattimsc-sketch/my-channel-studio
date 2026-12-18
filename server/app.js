@@ -180,20 +180,35 @@ const DEFAULT_WHATSAPP_PAGE = {
   playStoreUrl: '',
   metaPixelId: '',
   memberCountText: 'Trusted by 20,000+ Parents & Preschool Teachers',
-  topBannerUrl: '',
-  heroImageUrl: '',
+  topBannerUrl: '/images/kids_samples/gyan_yatra_top_banner.jpg',
+  heroImageUrl: '/images/kids_samples/hero_kidsbooks_cover.jpg',
   samples: [
-    { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '' },
-    { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '' },
-    { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '' },
-    { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '' }
+    { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '/images/kids_samples/promo_az_tracing.jpg' },
+    { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '/images/kids_samples/promo_counting_math.jpg' },
+    { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '/images/kids_samples/promo_creative_coloring.jpg' },
+    { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '/images/kids_samples/promo_az_flashcards.jpg' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
   try {
     if (fs.existsSync(WHATSAPP_PAGE_FILE)) {
       const saved = JSON.parse(fs.readFileSync(WHATSAPP_PAGE_FILE, 'utf8'));
-      return res.json({ success: true, config: { ...DEFAULT_WHATSAPP_PAGE, ...saved } });
+      const mergedSamples = (Array.isArray(saved.samples) && saved.samples.length ? saved.samples : DEFAULT_WHATSAPP_PAGE.samples)
+        .map((s, idx) => ({
+          ...DEFAULT_WHATSAPP_PAGE.samples[idx],
+          ...s,
+          imageUrl: s?.imageUrl || DEFAULT_WHATSAPP_PAGE.samples[idx]?.imageUrl || ''
+        }));
+      return res.json({
+        success: true,
+        config: {
+          ...DEFAULT_WHATSAPP_PAGE,
+          ...saved,
+          topBannerUrl: saved.topBannerUrl || DEFAULT_WHATSAPP_PAGE.topBannerUrl,
+          heroImageUrl: saved.heroImageUrl || DEFAULT_WHATSAPP_PAGE.heroImageUrl,
+          samples: mergedSamples
+        }
+      });
     }
   } catch (_) {}
   res.json({ success: true, config: DEFAULT_WHATSAPP_PAGE });

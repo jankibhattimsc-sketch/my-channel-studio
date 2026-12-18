@@ -149,17 +149,18 @@
       cursor: pointer;
     }
     .hero-thumb {
-      width: 72px;
-      height: 100px;
-      border-radius: 10px;
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
       flex-shrink: 0;
       border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       color: var(--navy);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
     .bundle-points {
       display: flex;
@@ -276,20 +277,47 @@
       gap: 10px;
     }
     .sample-tile {
-      border-radius: 14px;
-      padding: 11px 10px;
+      border-radius: 16px;
+      padding: 8px 8px 11px;
       text-align: center;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .sample-tile:hover { transform: translateY(-2px); }
+    .sample-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1); }
+    .sample-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .sample-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .zoom-pill {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
     .sample-tile strong { font-size: 0.81rem; color: var(--ink); font-weight: 700; }
     .sample-tile span { font-size: 0.72rem; color: var(--ink-muted); font-weight: 500; }
 
@@ -350,10 +378,11 @@
       display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
     }
     .lightbox-card {
-      background: #ffffff; border-radius: 20px; padding: 16px; width: 100%; max-width: 390px;
+      background: #ffffff; border-radius: 20px; padding: 16px; width: 100%; max-width: 520px;
       display: flex; flex-direction: column; gap: 10px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    .lightbox-card img { width: 100%; max-height: 58vh; object-fit: contain; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .lightbox-card img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; border: 1px solid #e2e8f0; }
   </style>
 </head>
 <body>
@@ -364,17 +393,10 @@
     </div>
 
     <header class="hero">
-      <div id="top-brand-banner-wrap">
-        <div class="brand-banner">
-        <div class="brand-logo" style="width:60px; height:60px; background:#ffffff; padding:3px; border-radius:14px; overflow:hidden; flex-shrink:0; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
-          <img src="/images/gyan_yatra_logo.jpg" alt="Gyan Yatra Logo" style="width:100%; height:100%; object-fit:contain; display:block;" />
-        </div>
-        <div style="flex:1; min-width:0;">
-          <div class="brand-title" id="channel-name">Gyan Yatra Digital Kidsbooks</div>
-          <div class="brand-sub">For Parents &amp; Teachers • Nursery • Jr.KG • Sr.KG</div>
-        </div>
+      <div id="top-brand-banner-wrap" style="margin-bottom:16px; border-radius:18px; overflow:hidden; border:1.5px solid #cbd5e1; box-shadow:0 12px 28px rgba(15,23,42,0.12); cursor:pointer;">
+        <img id="top-brand-banner-img" src="/images/kids_samples/gyan_yatra_top_banner.jpg" alt="Gyan Yatra Digital Kidsbooks" style="width:100%; aspect-ratio:16/9; object-fit:cover; display:block;" />
       </div>
-      </div>
+      <div id="channel-name" style="display:none;">Gyan Yatra Digital Kidsbooks</div>
 
       <div class="trust-pill">
         <span class="dot"></span>
@@ -386,10 +408,10 @@
 
       <div class="bundle-preview" id="hero-preview-card">
         <div id="hero-thumb-box" class="hero-thumb">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <img src="/images/kids_samples/hero_kidsbooks_cover.jpg" alt="1000+ Kids Worksheets Mega Bundle" style="width:100%; height:100%; object-fit:cover; display:block;" />
         </div>
         <div class="bundle-points">
-          <span style="color:#065f46; font-weight:800; font-size:0.86rem;">Complete Mega Bundle Preview</span>
+          <span style="color:#065f46; font-weight:800; font-size:0.88rem;">Complete Mega Bundle Preview <span style="font-size:0.7rem; background:#ecfdf5; border:1px solid #a7f3d0; padding:1px 6px; border-radius:999px; margin-left:3px;">HD</span></span>
           <span>✓ 1,000+ A4 Print-Ready PDF Pages</span>
           <span>✓ Nursery • Jr.KG • Sr.KG Included</span>
           <span>✓ 20 Free Demo Pages + Flashcards</span>
@@ -410,7 +432,7 @@
     </header>
 
     <section class="sec sec-alt" style="padding:18px;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
         <div style="background:#ffffff; border:1px solid #cbd5e1; border-top:3px solid #059669; border-radius:14px; padding:12px;">
           <div style="font-weight:800; font-size:0.84rem; color:#064e3b; margin-bottom:4px;">For Parents</div>
           <p style="font-size:0.76rem; color:#475569; line-height:1.45;">15 mins/day screen-free fun at home to build handwriting, counting &amp; focus.</p>
@@ -418,6 +440,20 @@
         <div style="background:#ffffff; border:1px solid #cbd5e1; border-top:3px solid #1e3a8a; border-radius:14px; padding:12px;">
           <div style="font-weight:800; font-size:0.84rem; color:#1e3a8a; margin-bottom:4px;">For Teachers</div>
           <p style="font-size:0.76rem; color:#475569; line-height:1.45;">Print unlimited classroom worksheets, homework packs &amp; flashcards in seconds.</p>
+        </div>
+      </div>
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:14px; padding:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; color:#059669;">STEP 1</div>
+          <div style="font-size:0.74rem; font-weight:700; color:#0f172a;">Tap WhatsApp</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; color:#2563eb;">STEP 2</div>
+          <div style="font-size:0.74rem; font-weight:700; color:#0f172a;">20 Free Demo</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; color:#d97706;">STEP 3</div>
+          <div style="font-size:0.74rem; font-weight:700; color:#0f172a;">Print Anytime</div>
         </div>
       </div>
     </section>
@@ -589,18 +625,23 @@
     function renderSamples() {
       const grid = document.getElementById('samples-grid');
       if (!grid) return;
+      const defaultSamples = [
+        { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '/images/kids_samples/promo_az_tracing.jpg' },
+        { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '/images/kids_samples/promo_counting_math.jpg' },
+        { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '/images/kids_samples/promo_creative_coloring.jpg' },
+        { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '/images/kids_samples/promo_az_flashcards.jpg' }
+      ];
       const list = Array.isArray(currentCfg.samples) && currentCfg.samples.length
-        ? currentCfg.samples
-        : [
-            { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '' },
-            { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '' },
-            { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '' },
-            { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '' }
-          ];
+        ? currentCfg.samples.map((s, idx) => ({
+            ...defaultSamples[idx],
+            ...s,
+            imageUrl: s?.imageUrl || defaultSamples[idx]?.imageUrl || ''
+          }))
+        : defaultSamples;
       grid.innerHTML = list.map((s, idx) => `
         <div class="sample-tile" data-idx="${idx}">
           ${s.imageUrl
-            ? `<img src="${s.imageUrl}" alt="${s.title || 'Sample'}" style="width:100%; height:98px; object-fit:contain; background:#ffffff; border-radius:8px; border:1px solid #e2e8f0;" />`
+            ? `<div class="sample-img-wrap"><img src="${s.imageUrl}" alt="${s.title || 'Sample'}" loading="lazy" /><span class="zoom-pill">HD Zoom</span></div>`
             : `<div style="padding:18px 0; color:#64748b; font-size:0.78rem; font-weight:600;">Sample Preview #${idx + 1}</div>`}
           <strong>${s.title || `Sample #${idx + 1}`}</strong>
           <span>${s.subtitle || ''}</span>
@@ -625,16 +666,17 @@
           document.getElementById('headline').textContent = currentCfg.headline;
           document.getElementById('subheadline').textContent = currentCfg.subheadline;
           document.getElementById('member-text').textContent = currentCfg.memberCountText;
+          const bannerUrl = currentCfg.topBannerUrl || '/images/kids_samples/gyan_yatra_top_banner.jpg';
           const topBannerWrap = document.getElementById('top-brand-banner-wrap');
-          if (topBannerWrap && currentCfg.topBannerUrl) {
-            topBannerWrap.innerHTML = `<div style="margin-bottom:16px; border-radius:16px; overflow:hidden; border:1.5px solid #cbd5e1; box-shadow:0 10px 24px rgba(15,23,42,0.12);"><img src="${currentCfg.topBannerUrl}" alt="Gyan Yatra Digital Kidsbooks" style="width:100%; max-height:190px; object-fit:cover; display:block;" /></div>`;
-          }
+          const topBannerImg = document.getElementById('top-brand-banner-img');
+          if (topBannerImg) topBannerImg.src = bannerUrl;
+          if (topBannerWrap) topBannerWrap.onclick = () => openZoom(currentCfg.channelName || 'Gyan Yatra Digital Kidsbooks', bannerUrl);
+
+          const heroUrl = currentCfg.heroImageUrl || '/images/kids_samples/hero_kidsbooks_cover.jpg';
           const heroThumb = document.getElementById('hero-thumb-box');
           if (heroThumb) {
-            if (currentCfg.heroImageUrl) {
-              heroThumb.innerHTML = `<img src="${currentCfg.heroImageUrl}" alt="Kids Bundle" style="width:100%; height:100%; object-fit:cover; display:block;" />`;
-              document.getElementById('hero-preview-card').onclick = () => openZoom('Complete Mega Bundle', currentCfg.heroImageUrl);
-            }
+            heroThumb.innerHTML = `<img src="${heroUrl}" alt="Kids Bundle" style="width:100%; height:100%; object-fit:cover; display:block;" />`;
+            document.getElementById('hero-preview-card').onclick = () => openZoom('Complete Mega Bundle (1,000+ Pages)', heroUrl);
           }
           document.querySelectorAll('.wa-link').forEach((el) => {
             el.href = currentCfg.whatsappUrl || 'https://wa.me/';
