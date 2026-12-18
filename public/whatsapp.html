@@ -3,103 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌈 Gyan Yatra Digital Kidsbooks • 9:16 Colorful Store</title>
+  <title>Gyan Yatra Digital Kidsbooks • Nursery, Jr.KG &amp; Sr.KG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@500;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-outer: #0b132b;
+      --surface: #fffdf9;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --emerald-dark: #064e3b;
+      --emerald: #059669;
+      --emerald-bright: #16a34a;
+      --navy: #1e3a8a;
+      --amber: #d97706;
+      --border: #e2e8f0;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Anek Gujarati', 'Noto Sans Gujarati', sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
-      color: #0f172a;
+      font-family: 'Anek Gujarati', 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-outer) 70%);
+      color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px 8px 92px;
+      padding: 14px 10px 92px;
+      -webkit-font-smoothing: antialiased;
     }
-    /* Strict 9:16 Mobile-First Frame */
     .phone-frame {
       width: 100%;
       max-width: 430px;
-      background: #fffdf7;
-      border-radius: 30px;
+      background: var(--surface);
+      border-radius: 28px;
       overflow: hidden;
-      border: 4px solid #fde047;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
     }
     .ribbon {
-      background: linear-gradient(90deg, #ff6b6b, #f59e0b, #10b981, #3b82f6);
-      color: #ffffff;
+      background: var(--emerald-dark);
+      color: #ecfdf5;
       text-align: center;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.28);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
     .hero {
-      background: linear-gradient(170deg, #e0f2fe 0%, #fef9c3 48%, #fce7f3 100%);
-      padding: 22px 18px 24px;
+      background: linear-gradient(180deg, #eff6ff 0%, #fffdf9 100%);
+      padding: 20px 18px 24px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 3px dashed #fbbf24;
+      border-bottom: 1px solid var(--border);
     }
-    .hero-svg-row {
+    /* Razor-sharp Vector Brand Banner (replaces blurry raster AI text) */
+    .brand-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #065f46 100%);
+      border-radius: 18px;
+      padding: 16px 16px;
+      margin-bottom: 16px;
+      color: #ffffff;
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
     }
-    .float-icon { animation: floatSlow 3s ease-in-out infinite; }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-family: 'Plus Jakarta Sans', 'Anek Gujarati', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #bfdbfe;
+      margin-top: 3px;
+    }
     .trust-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: #ffffff;
-      border: 2px solid #22c55e;
-      color: #15803d;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
       padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
     .dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
-    }
-    .brand-tag {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #7c3aed;
-      margin-bottom: 8px;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
     }
     h1 {
-      font-size: 1.48rem;
-      line-height: 1.28;
+      font-size: 1.46rem;
+      line-height: 1.3;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ink);
       margin-bottom: 10px;
+      letter-spacing: -0.2px;
     }
     .sub {
-      font-size: 0.92rem;
-      color: #334155;
-      font-weight: 600;
-      margin-bottom: 14px;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 16px;
+      line-height: 1.55;
     }
-    @keyframes waPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35); }
-      50% { transform: scale(1.025); box-shadow: 0 14px 32px rgba(22, 163, 74, 0.5); }
+    .bundle-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      text-align: left;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .hero-thumb {
+      width: 74px;
+      height: 104px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      overflow: hidden;
+    }
+    .bundle-points {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #1e293b;
     }
     .btn-wa {
       display: flex;
@@ -107,15 +171,17 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a 0%, #047857 100%);
       color: #ffffff;
       text-decoration: none;
       font-size: 1.02rem;
       font-weight: 800;
-      animation: waPulse 2s ease-in-out infinite;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
+      transition: transform 0.15s ease;
     }
+    .btn-wa:active { transform: scale(0.98); }
     .btn-secondary {
       display: flex;
       align-items: center;
@@ -126,154 +192,156 @@
       padding: 12px 16px;
       border-radius: 14px;
       background: #ffffff;
-      border: 2px solid #f59e0b;
-      color: #b45309;
+      border: 1.5px solid #cbd5e1;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.94rem;
-      font-weight: 800;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
-    .sec { padding: 20px 16px; }
+    .sec { padding: 24px 18px; }
+    .sec-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .sec-title {
       text-align: center;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ink);
       margin-bottom: 4px;
     }
     .sec-sub {
       text-align: center;
       font-size: 0.84rem;
-      color: #64748b;
-      font-weight: 600;
-      margin-bottom: 14px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 16px;
     }
-    .kid-cards { display: flex; flex-direction: column; gap: 11px; }
+    .kid-cards { display: flex; flex-direction: column; gap: 10px; }
     .kid-card {
-      border-radius: 18px;
-      padding: 14px 15px;
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      border: 2px solid transparent;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
-    .kid-card.c1 { background: #fef3c7; border-color: #fbbf24; }
-    .kid-card.c2 { background: #dcfce7; border-color: #4ade80; }
-    .kid-card.c3 { background: #dbeafe; border-color: #60a5fa; }
-    .kid-card.c4 { background: #fce7f3; border-color: #f472b6; }
+    .kid-card.c1 { border-left-color: #d97706; background: #fffbeb; }
+    .kid-card.c2 { border-left-color: #059669; background: #ecfdf5; }
+    .kid-card.c3 { border-left-color: #2563eb; background: #eff6ff; }
+    .kid-card.c4 { border-left-color: #db2777; background: #fdf2f8; }
     .kid-emoji {
-      width: 44px; height: 44px; border-radius: 14px;
+      width: 42px; height: 42px; border-radius: 12px;
       background: #ffffff; display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      font-size: 1.35rem; flex-shrink: 0; border: 1px solid rgba(15, 23, 42, 0.06);
     }
-    .kid-card h3 { font-size: 0.98rem; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
-    .kid-card p { font-size: 0.84rem; color: #334155; font-weight: 600; }
+    .kid-card h3 { font-size: 0.96rem; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+    .kid-card p { font-size: 0.84rem; color: #334155; font-weight: 500; line-height: 1.45; }
     .samples-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .sample-tile {
-      border-radius: 16px;
-      padding: 14px 10px;
+      border-radius: 14px;
+      padding: 12px 10px;
       text-align: center;
-      border: 2px dashed #60a5fa;
-      background: #f0f9ff;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
-    .sample-tile.s2 { background: #f0fdf4; border-color: #4ade80; }
-    .sample-tile.s3 { background: #fdf2f8; border-color: #f472b6; }
-    .sample-tile.s4 { background: #fffbeb; border-color: #fbbf24; }
-    .sample-tile strong { font-size: 0.86rem; color: #0f172a; }
-    .sample-tile span { font-size: 0.76rem; color: #475569; font-weight: 600; }
+    .sample-tile strong { font-size: 0.84rem; color: var(--ink); font-weight: 800; }
+    .sample-tile span { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
     .price-card {
       background: #ffffff;
-      border: 2.5px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      position: relative;
       margin-bottom: 14px;
     }
     .price-card.featured {
-      border-color: #16a34a;
-      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 45%);
-      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.16);
+      border: 2px solid var(--emerald);
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 40%);
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.12);
     }
     .pop-badge {
-      align-self: center;
-      background: linear-gradient(90deg, #f97316, #ec4899);
+      align-self: flex-start;
+      background: var(--emerald-dark);
       color: #ffffff;
-      padding: 4px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
-    .price-num { font-size: 1.9rem; font-weight: 800; color: #15803d; }
-    .price-old { text-decoration: line-through; color: #94a3b8; font-size: 0.95rem; margin-left: 6px; }
-    .price-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.86rem; font-weight: 600; color: #1e293b; }
+    .price-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; color: var(--emerald-dark); }
+    .price-old { font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: line-through; color: #94a3b8; font-size: 0.95rem; margin-left: 6px; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; font-weight: 600; color: #1e293b; }
     .review {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 13px 14px;
+      font-size: 0.85rem;
       color: #334155;
       margin-bottom: 9px;
     }
-    .review strong { display: block; margin-top: 5px; color: #047857; font-size: 0.8rem; }
+    .review strong { display: block; margin-top: 6px; color: var(--emerald-dark); font-size: 0.8rem; }
     .faq-item {
-      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 8px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 8px;
     }
-    .faq-item summary { font-weight: 800; font-size: 0.88rem; cursor: pointer; }
-    .faq-item p { margin-top: 6px; font-size: 0.82rem; color: #475569; }
+    .faq-item summary { font-weight: 800; font-size: 0.88rem; cursor: pointer; color: var(--ink); }
+    .faq-item p { margin-top: 6px; font-size: 0.83rem; color: var(--ink-muted); }
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border-top: 2px solid #86efac; padding: 10px 12px;
+      background: rgba(255, 253, 249, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid #a7f3d0; padding: 10px 12px;
       display: flex; justify-content: center;
     }
     .sticky-bar .btn-wa { max-width: 420px; padding: 13px 16px; font-size: 0.96rem; }
-    .edit-bar { text-align: center; padding: 10px 0 18px; }
-    .edit-btn { background: none; border: none; color: #64748b; font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: underline; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-    .modal { background: #ffffff; width: 100%; max-width: 420px; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 9px; }
-    .modal label { font-size: 0.8rem; font-weight: 800; color: #334155; }
-    .modal input, .modal textarea { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
-    .btn-save { padding: 10px 16px; border: none; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 800; cursor: pointer; }
-    .btn-cancel { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="phone-frame">
-    <div class="ribbon">🌈 ખાસ ઓફર: આજે જ 20 પેજ મફત Demo WhatsApp પર મેળવો! 🎁</div>
+    <div class="ribbon">🎁 ખાસ ઓફર: આજે જ WhatsApp પર 20 પેજ મફત Demo મેળવો • Instant PDF</div>
 
     <header class="hero">
-      <div style="margin-bottom:12px; border-radius:16px; overflow:hidden; border:2.5px solid #fbbf24; box-shadow:0 8px 22px rgba(0,0,0,0.12); background:#ffffff;">
-        <img src="/images/kids_samples/hero_brand_banner.jpg" alt="Gyan Yatra Digital Kidsbooks Banner" style="width:100%; max-height:175px; object-fit:cover; display:block;" />
+      <!-- Razor-Sharp Vector Brand Banner (Zero blurry AI text!) -->
+      <div class="brand-banner">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="channel-name">Gyan Yatra Digital Kidsbooks</div>
+          <div class="brand-sub">Nursery • Jr.KG • Sr.KG • A4 Printable eBooks</div>
+        </div>
       </div>
 
       <div class="trust-pill">
         <span class="dot"></span>
         <span id="member-text">20,000+ વાલીઓ અને ટીચર્સની પસંદ</span>
       </div>
-      <div class="brand-tag" id="channel-name">Gyan Yatra Digital Kidsbooks ✅</div>
-      <h1 id="headline">Nursery, Jr.KG &amp; Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!</h1>
-      <p class="sub" id="subheadline">બાળકોને મોબાઇલ છોડાવો — રમતા-રમતા Alphabet, Numbers, Tracing, Coloring અને Flashcards શીખવાડો!</p>
 
-      <div style="display:flex; align-items:center; gap:12px; background:#ffffff; border:2px solid #fbbf24; border-radius:16px; padding:10px 12px; margin-bottom:14px; text-align:left; box-shadow:0 6px 16px rgba(0,0,0,0.06);">
-        <div id="hero-thumb-box" style="width:76px; height:108px; border-radius:10px; flex-shrink:0; border:2px dashed #f59e0b; background:#fffbeb; display:flex; align-items:center; justify-content:center; font-size:2rem; overflow:hidden;">📚</div>
-        <div style="display:flex; flex-direction:column; gap:4px; font-size:0.82rem; font-weight:700; color:#1e293b;">
-          <span style="color:#b45309; font-weight:800; font-size:0.88rem;">📚 સંપૂર્ણ Mega Bundle Preview</span>
-          <span>✅ 1000+ A4 Print-Ready PDF</span>
-          <span>✅ Nursery • Jr.KG • Sr.KG</span>
-          <span>✅ 20 પેજ મફત Demo + Flashcards</span>
+      <h1 id="headline">Nursery, Jr.KG &amp; Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!</h1>
+      <p class="sub" id="subheadline">બાળકોને મોબાઇલની લત છોડાવો — Alphabet, Numbers, Tracing, Coloring &amp; Flashcards ની A4 પ્રિન્ટેબલ કલરફુલ PDF ફાઇલ્સ તરત મેળવો.</p>
+
+      <div class="bundle-preview">
+        <div id="hero-thumb-box" class="hero-thumb">📚</div>
+        <div class="bundle-points">
+          <span style="color:#065f46; font-weight:800; font-size:0.88rem;">📦 સંપૂર્ણ Mega Bundle Preview</span>
+          <span>✓ 1000+ A4 Print-Ready PDF</span>
+          <span>✓ Nursery • Jr.KG • Sr.KG</span>
+          <span>✓ 20 પેજ મફત Demo + Flashcards</span>
         </div>
       </div>
 
@@ -281,13 +349,13 @@
         <span>💬</span><span>WhatsApp પર મફત Demo મેળવો →</span>
       </a>
       <a class="btn-secondary" href="#bundles">
-        <span>🎁</span><span>₹99 / ₹199 બંડલ ઓફર જુઓ ↓</span>
+        <span>📦</span><span>₹99 / ₹199 બંડલ ઓફર જુઓ ↓</span>
       </a>
     </header>
 
     <section class="sec">
-      <h2 class="sec-title">🧸 બાળકોને કેમ બહુ ગમે છે?</h2>
-      <p class="sec-sub">કાર્ટૂન જેવા કલરફુલ ચિત્રો &amp; પ્રિન્ટ-રેડી A4 પેજ</p>
+      <h2 class="sec-title">બંડલમાં શું-શું મળશે?</h2>
+      <p class="sec-sub">2.5 થી 6 વર્ષના બાળકો માટે સ્ટેપ-બાય-સ્ટેપ અભ્યાસક્રમ</p>
       <div class="kid-cards">
         <div class="kid-card c1">
           <div class="kid-emoji">🐣</div>
@@ -320,26 +388,26 @@
       </div>
     </section>
 
-    <section class="sec" style="background:#ffffff; border-top:2px dashed #e2e8f0; border-bottom:2px dashed #e2e8f0;">
-      <h2 class="sec-title">👀 સેમ્પલ વર્કશીટ્સની ઝલક</h2>
+    <section class="sec sec-alt">
+      <h2 class="sec-title">સેમ્પલ વર્કશીટ્સની ઝલક</h2>
       <p class="sec-sub">ઘરે કે દુકાનેથી સરળતાથી A4 પ્રિન્ટ નીકળશે</p>
       <div id="samples-grid" class="samples-grid"></div>
     </section>
 
     <section id="bundles" class="sec">
-      <h2 class="sec-title">🎉 આજની ખાસ ઓફર</h2>
+      <h2 class="sec-title">આજની ખાસ ઓફર</h2>
       <p class="sec-sub">પહેલા 20 પેજ Free Demo જોઈને પછી જ લો!</p>
 
       <div class="price-card featured">
         <div class="pop-badge">🔥 સૌથી વધુ પસંદ • 80% OFF</div>
-        <h3 style="font-size:1.12rem; font-weight:800;">🌟 ALL-IN-ONE MEGA COMBO</h3>
-        <p style="font-size:0.84rem; color:#047857; font-weight:700;">Nursery + Jr.KG + Sr.KG + Flashcards (1000+ પેજ)</p>
+        <h3 style="font-size:1.1rem; font-weight:800;">ALL-IN-ONE MEGA COMBO</h3>
+        <p style="font-size:0.84rem; color:#065f46; font-weight:700;">Nursery + Jr.KG + Sr.KG + Flashcards (1000+ પેજ)</p>
         <div><span class="price-num">₹199</span><span class="price-old">₹1,499</span></div>
         <ul class="price-list">
-          <li>✅ ત્રણેય ક્લાસ (1000+ કલરફુલ A4 PDF)</li>
-          <li>✅ A–Z Colorful Flashcards Book મફત</li>
-          <li>✅ 1 મિનિટમાં સીધી WhatsApp પર ડિલિવરી</li>
-          <li>✅ Lifetime ગમે તેટલી વાર પ્રિન્ટ કાઢો</li>
+          <li>✓ ત્રણેય ક્લાસ (1000+ કલરફુલ A4 PDF)</li>
+          <li>✓ A–Z Colorful Flashcards Book મફત</li>
+          <li>✓ 1 મિનિટમાં સીધી WhatsApp પર ડિલિવરી</li>
+          <li>✓ Lifetime ગમે તેટલી વાર પ્રિન્ટ કાઢો</li>
         </ul>
         <a class="btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener">
           💬 ₹199 માં પૂરો Combo મેળવો →
@@ -347,23 +415,22 @@
       </div>
 
       <div class="price-card">
-        <h3 style="font-size:1.05rem; font-weight:800;">📘 કોઈ પણ ૧ ક્લાસ બંડલ</h3>
-        <p style="font-size:0.82rem; color:#64748b;">Nursery અથવા Jr.KG અથવા Sr.KG (300+ પેજ)</p>
-        <div><span class="price-num" style="color:#0f172a;">₹99</span><span class="price-old">₹499</span></div>
-        <a class="btn-secondary wa-link" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:4px; border-color:#16a34a; color:#15803d;">
+        <h3 style="font-size:1.02rem; font-weight:800;">કોઈ પણ ૧ ક્લાસ બંડલ</h3>
+        <p style="font-size:0.82rem; color:var(--ink-muted);">Nursery અથવા Jr.KG અથવા Sr.KG (300+ પેજ)</p>
+        <div><span class="price-num" style="color:var(--ink);">₹99</span><span class="price-old">₹499</span></div>
+        <a class="btn-secondary wa-link" href="https://wa.me/" target="_blank" rel="noopener" style="border-color:var(--emerald); color:var(--emerald-dark); font-weight:800;">
           💬 ₹99 પ્લાન WhatsApp પર લો
         </a>
       </div>
 
-      <div style="text-align:center;">
-        <a id="app-cta" class="btn-secondary" href="#" target="_blank" rel="noopener" style="display:none;">
-          📚 અમારો Kids PDF Store જુઓ →
-        </a>
-      </div>
+      <a id="app-cta" class="btn-secondary" href="#" target="_blank" rel="noopener" style="display:none;">
+        📚 અમારો Kids PDF Store જુઓ →
+      </a>
     </section>
 
-    <section class="sec" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
-      <h2 class="sec-title">💬 વાલીઓના પ્રતિભાવ &amp; સવાલ</h2>
+    <section class="sec sec-alt" style="border-bottom:none;">
+      <h2 class="sec-title">વાલીઓના પ્રતિભાવ &amp; સવાલ</h2>
+      <p class="sec-sub">20,000+ ખુશ પરિવારોનો વિશ્વાસ</p>
       <div class="review">
         "મારા દીકરાને કલરિંગ અને ટ્રેસિંગ બહુ ગમ્યું, હવે મોબાઇલ બિલકુલ નથી માંગતો!"
         <strong>— હેતલબેન પટેલ, અમદાવાદ ⭐⭐⭐⭐⭐</strong>
@@ -381,10 +448,6 @@
         <summary>૨. શું ઘરે Print કાઢી શકાય?</summary>
         <p>હા, બધી ફાઇલ્સ A4 High-Resolution PDF છે, ઘરે કે ઝેરોક્ષ દુકાનેથી સરળતાથી પ્રિન્ટ નીકળે છે.</p>
       </details>
-
-      <div class="edit-bar">
-        <button id="open-edit" class="edit-btn" type="button">⚙️ લિંક, નંબર અને Meta Pixel બદલો (Admin Edit)</button>
-      </div>
     </section>
   </div>
 
@@ -394,37 +457,9 @@
     </a>
   </div>
 
-  <div id="edit-modal" class="modal-bg">
-    <div class="modal" style="max-height:90vh; overflow-y:auto;">
-      <strong style="font-size:1rem;">⚙️ Gyan Yatra Digital Kidsbooks — સેટિંગ્સ &amp; ફોટા</strong>
-      <label>બ્રાન્ડ / પેજનું નામ</label>
-      <input id="in-name" type="text" />
-      <label>મુખ્ય હેડલાઇન</label>
-      <input id="in-head" type="text" />
-      <label>નીચેની વિગત (Subheadline)</label>
-      <textarea id="in-sub" rows="2"></textarea>
-      <label>તમારો WhatsApp નંબર / લિંક (દા.ત. https://wa.me/919876543210)</label>
-      <input id="in-wa" type="url" placeholder="https://wa.me/91..." />
-      <label>Kids PDF Store લિંક (Optional)</label>
-      <input id="in-app" type="url" />
-      <label>Meta Pixel ID (Optional - ₹100 Ad ટ્રેકિંગ માટે)</label>
-      <input id="in-pixel" type="text" placeholder="દા.ત. 123456789012345" />
-      <div style="border-top:1px solid #e2e8f0; padding-top:8px; margin-top:4px;">
-        <strong style="font-size:0.88rem; color:#047857;">🖼️ અંદર મૂકવાના સેમ્પલ ફોટા (4 સ્લોટ):</strong>
-        <div id="photo-slots-editor" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
-      </div>
-      <div class="modal-actions">
-        <button id="btn-cancel" class="btn-cancel" type="button">રદ કરો</button>
-        <button id="btn-save" class="btn-save" type="button">💾 સેવ કરો</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     let currentCfg = {};
-    let editingSamples = [];
     const fallbackIcons = ['✏️🍎', '🔢⭐', '🎨🦋', '🧩🐾'];
-    const tileClasses = ['', 's2', 's3', 's4'];
 
     function renderSamples() {
       const grid = document.getElementById('samples-grid');
@@ -438,88 +473,14 @@
             { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
           ];
       grid.innerHTML = list.map((s, idx) => `
-        <div class="sample-tile ${tileClasses[idx % 4]}">
+        <div class="sample-tile">
           ${s.imageUrl
-            ? `<img src="${s.imageUrl}" alt="${s.title || 'Sample'}" style="width:100%; height:96px; object-fit:contain; background:#ffffff; padding:3px; border-radius:10px; border:1px solid #e2e8f0;" />`
-            : `<div style="font-size:2rem;">${fallbackIcons[idx % 4]}</div>`}
+            ? `<img src="${s.imageUrl}" alt="${s.title || 'Sample'}" style="width:100%; height:98px; object-fit:contain; background:#ffffff; border-radius:8px; border:1px solid #e2e8f0;" />`
+            : `<div style="font-size:2rem; padding:10px 0;">${fallbackIcons[idx % 4]}</div>`}
           <strong>${s.title || `Sample #${idx + 1}`}</strong>
           <span>${s.subtitle || ''}</span>
         </div>
       `).join('');
-    }
-
-    function compressImageToDataUrl(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 600;
-            const scale = Math.min(1, maxW / img.width);
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.width * scale);
-            c.height = Math.round(img.height * scale);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', 0.82));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderPhotoSlotsEditor() {
-      const box = document.getElementById('photo-slots-editor');
-      if (!box) return;
-      box.innerHTML = editingSamples.map((s, idx) => `
-        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; background:#f8fafc; display:flex; flex-direction:column; gap:6px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <strong style="font-size:0.8rem;">ફોટો #${idx + 1}</strong>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <label style="padding:4px 9px; background:#2563eb; color:#fff; border-radius:6px; font-size:0.74rem; cursor:pointer; margin:0;">
-                📷 ફોટો પસંદ કરો
-                <input type="file" accept="image/*" data-slot="${idx}" class="slot-file-in" style="display:none;" />
-              </label>
-              ${s.imageUrl ? `<button type="button" data-clear="${idx}" class="slot-clear-btn" style="padding:4px 8px; background:#fee2e2; color:#b91c1c; border:none; border-radius:6px; font-size:0.72rem; font-weight:800; cursor:pointer;">🗑️</button>` : ''}
-            </div>
-          </div>
-          ${s.imageUrl ? `<img src="${s.imageUrl}" style="width:100%; max-height:90px; object-fit:cover; border-radius:6px;" />` : ''}
-          <input type="text" data-title="${idx}" class="slot-title-in" value="${(s.title || '').replace(/"/g, '&quot;')}" placeholder="ટાઇટલ (દા.ત. A–Z Tracing)" />
-          <input type="text" data-sub="${idx}" class="slot-sub-in" value="${(s.subtitle || '').replace(/"/g, '&quot;')}" placeholder="નીચેની લાઇન" />
-        </div>
-      `).join('');
-
-      box.querySelectorAll('.slot-file-in').forEach((inp) => {
-        inp.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          const idx = Number(inp.dataset.slot);
-          if (file && editingSamples[idx]) {
-            editingSamples[idx].imageUrl = await compressImageToDataUrl(file);
-            renderPhotoSlotsEditor();
-          }
-        });
-      });
-      box.querySelectorAll('.slot-clear-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.clear);
-          if (editingSamples[idx]) {
-            editingSamples[idx].imageUrl = '';
-            renderPhotoSlotsEditor();
-          }
-        });
-      });
-      box.querySelectorAll('.slot-title-in').forEach((inp) => {
-        inp.addEventListener('input', () => {
-          const idx = Number(inp.dataset.title);
-          if (editingSamples[idx]) editingSamples[idx].title = inp.value;
-        });
-      });
-      box.querySelectorAll('.slot-sub-in').forEach((inp) => {
-        inp.addEventListener('input', () => {
-          const idx = Number(inp.dataset.sub);
-          if (editingSamples[idx]) editingSamples[idx].subtitle = inp.value;
-        });
-      });
     }
 
     async function loadConfig() {
@@ -528,7 +489,7 @@
         const data = await res.json();
         if (data?.success && data.config) {
           currentCfg = data.config;
-          document.getElementById('channel-name').textContent = currentCfg.channelName + ' ✅';
+          document.getElementById('channel-name').textContent = currentCfg.channelName || 'Gyan Yatra Digital Kidsbooks';
           document.getElementById('headline').textContent = currentCfg.headline;
           document.getElementById('subheadline').textContent = currentCfg.subheadline;
           document.getElementById('member-text').textContent = currentCfg.memberCountText;
@@ -570,49 +531,6 @@
       el.addEventListener('click', () => {
         if (window.fbq) window.fbq('track', 'Lead');
       });
-    });
-
-    const modal = document.getElementById('edit-modal');
-    document.getElementById('open-edit').addEventListener('click', () => {
-      document.getElementById('in-name').value = currentCfg.channelName || 'Gyan Yatra Digital Kidsbooks';
-      document.getElementById('in-head').value = currentCfg.headline || '';
-      document.getElementById('in-sub').value = currentCfg.subheadline || '';
-      document.getElementById('in-wa').value = currentCfg.whatsappUrl || '';
-      document.getElementById('in-app').value = currentCfg.playStoreUrl || '';
-      document.getElementById('in-pixel').value = currentCfg.metaPixelId || '';
-      editingSamples = JSON.parse(JSON.stringify(
-        Array.isArray(currentCfg.samples) && currentCfg.samples.length
-          ? currentCfg.samples
-          : [
-              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
-              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
-              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
-              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
-            ]
-      ));
-      renderPhotoSlotsEditor();
-      modal.style.display = 'flex';
-    });
-    document.getElementById('btn-cancel').addEventListener('click', () => { modal.style.display = 'none'; });
-    document.getElementById('btn-save').addEventListener('click', async () => {
-      const payload = {
-        channelName: document.getElementById('in-name').value,
-        headline: document.getElementById('in-head').value,
-        subheadline: document.getElementById('in-sub').value,
-        whatsappUrl: document.getElementById('in-wa').value,
-        playStoreUrl: document.getElementById('in-app').value,
-        metaPixelId: document.getElementById('in-pixel').value,
-        samples: editingSamples
-      };
-      const res = await fetch('/api/whatsapp-page-config', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) {
-        modal.style.display = 'none';
-        await loadConfig();
-      }
     });
 
     loadConfig();
