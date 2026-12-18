@@ -174,18 +174,18 @@ app.post('/api/fetch-script-url', async (req, res) => {
 const WHATSAPP_PAGE_FILE = path.join(__dirname, '..', 'data', 'whatsapp_page.json');
 const DEFAULT_WHATSAPP_PAGE = {
   channelName: 'Gyan Yatra Digital Kidsbooks',
-  headline: 'Nursery, Jr.KG & Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!',
-  subheadline: 'બાળકોને મોબાઇલની લત છોડાવો — Alphabet, Numbers, Tracing, Coloring & Flashcards ની A4 પ્રિન્ટેબલ કલરફુલ PDF ફાઇલ્સ તરત મેળવો.',
-  whatsappUrl: 'https://wa.me/?text=%E0%AA%B9%E0%AA%BE%E0%AA%AF%2C%20%E0%AA%AE%E0%AA%A8%E0%AB%87%20Gyan%20Yatra%20Digital%20Kidsbooks%20Demo%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%AE%E0%AA%A4%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%8B',
+  headline: '1,000+ Printable Kids Worksheets for Nursery, Jr.KG & Sr.KG — Delivered on WhatsApp!',
+  subheadline: 'Replace screen time with joyful hands-on learning. Get crisp A4 printable PDFs for Alphabet Tracing, Counting, Phonics, Coloring & Flashcards in 60 seconds.',
+  whatsappUrl: 'https://wa.me/?text=Hi%2C%20please%20send%20me%20the%2020%20Free%20Demo%20Kids%20Worksheets%20and%20bundle%20details!',
   playStoreUrl: '',
   metaPixelId: '',
-  memberCountText: '20,000+ વાલીઓ અને ટીચર્સની પસંદ',
+  memberCountText: 'Trusted by 20,000+ Parents & Preschool Teachers',
   heroImageUrl: '',
   samples: [
-    { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
-    { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
-    { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
-    { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+    { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '' },
+    { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '' },
+    { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '' },
+    { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {

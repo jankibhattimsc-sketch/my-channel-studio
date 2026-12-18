@@ -1,22 +1,21 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gyan Yatra Digital Kidsbooks • Nursery, Jr.KG &amp; Sr.KG</title>
+  <title>Gyan Yatra Digital Kidsbooks • Printable Preschool Worksheets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #0b132b;
-      --surface: #fffdf9;
-      --surface-alt: #f8fafc;
+      --bg-outer: #090e1a;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
       --ink: #0f172a;
       --ink-muted: #475569;
-      --emerald-dark: #064e3b;
+      --emerald-deep: #064e3b;
       --emerald: #059669;
-      --emerald-bright: #16a34a;
       --navy: #1e3a8a;
       --amber: #d97706;
       --border: #e2e8f0;
@@ -24,15 +23,18 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Anek Gujarati', 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg-outer) 70%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #172554 0%, var(--bg-outer) 72%);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 14px 10px 92px;
       -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-title, .price-num, .btn-wa {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .phone-frame {
       width: 100%;
@@ -40,43 +42,42 @@
       background: var(--surface);
       border-radius: 28px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
     }
     .ribbon {
-      background: var(--emerald-dark);
+      background: var(--emerald-deep);
       color: #ecfdf5;
       text-align: center;
       padding: 10px 14px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
     .hero {
-      background: linear-gradient(180deg, #eff6ff 0%, #fffdf9 100%);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
       padding: 20px 18px 24px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
-    /* Razor-sharp Vector Brand Banner (replaces blurry raster AI text) */
     .brand-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #065f46 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #065f46 100%);
       border-radius: 18px;
-      padding: 16px 16px;
+      padding: 15px 16px;
       margin-bottom: 16px;
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       text-align: left;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .brand-logo {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       background: linear-gradient(135deg, #fbbf24, #f59e0b);
       display: flex;
@@ -86,16 +87,14 @@
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
     }
     .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       color: #ffffff;
       line-height: 1.25;
     }
     .brand-sub {
-      font-family: 'Plus Jakarta Sans', 'Anek Gujarati', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #bfdbfe;
       margin-top: 3px;
@@ -109,7 +108,7 @@
       color: #065f46;
       padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       margin-bottom: 12px;
     }
@@ -118,15 +117,15 @@
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
     }
     h1 {
-      font-size: 1.46rem;
-      line-height: 1.3;
+      font-size: 1.48rem;
+      line-height: 1.24;
       font-weight: 800;
       color: var(--ink);
       margin-bottom: 10px;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.4px;
     }
     .sub {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
       font-weight: 500;
       margin-bottom: 16px;
@@ -139,14 +138,14 @@
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 16px;
       text-align: left;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
     .hero-thumb {
       width: 74px;
-      height: 104px;
+      height: 102px;
       border-radius: 10px;
       flex-shrink: 0;
       border: 1.5px solid #cbd5e1;
@@ -154,15 +153,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       overflow: hidden;
     }
     .bundle-points {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.81rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: #1e293b;
     }
     .btn-wa {
@@ -176,7 +175,7 @@
       background: linear-gradient(135deg, #16a34a 0%, #047857 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
       transition: transform 0.15s ease;
@@ -195,21 +194,22 @@
       border: 1.5px solid #cbd5e1;
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
     .sec { padding: 24px 18px; }
-    .sec-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-alt { background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .sec-title {
       text-align: center;
       font-size: 1.18rem;
       font-weight: 800;
       color: var(--ink);
       margin-bottom: 4px;
+      letter-spacing: -0.2px;
     }
     .sec-sub {
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       font-weight: 500;
       margin-bottom: 16px;
@@ -235,8 +235,8 @@
       background: #ffffff; display: flex; align-items: center; justify-content: center;
       font-size: 1.35rem; flex-shrink: 0; border: 1px solid rgba(15, 23, 42, 0.06);
     }
-    .kid-card h3 { font-size: 0.96rem; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
-    .kid-card p { font-size: 0.84rem; color: #334155; font-weight: 500; line-height: 1.45; }
+    .kid-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+    .kid-card p { font-size: 0.82rem; color: #334155; font-weight: 500; line-height: 1.45; }
     .samples-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -254,8 +254,8 @@
       gap: 5px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
-    .sample-tile strong { font-size: 0.84rem; color: var(--ink); font-weight: 800; }
-    .sample-tile span { font-size: 0.75rem; color: var(--ink-muted); font-weight: 500; }
+    .sample-tile strong { font-size: 0.82rem; color: var(--ink); font-weight: 700; }
+    .sample-tile span { font-size: 0.74rem; color: var(--ink-muted); font-weight: 500; }
     .price-card {
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -268,55 +268,54 @@
     }
     .price-card.featured {
       border: 2px solid var(--emerald);
-      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 40%);
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%);
       box-shadow: 0 14px 32px rgba(5, 150, 105, 0.12);
     }
     .pop-badge {
       align-self: flex-start;
-      background: var(--emerald-dark);
+      background: var(--emerald-deep);
       color: #ffffff;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
-    .price-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; color: var(--emerald-dark); }
-    .price-old { font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: line-through; color: #94a3b8; font-size: 0.95rem; margin-left: 6px; }
-    .price-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; font-weight: 600; color: #1e293b; }
+    .price-num { font-size: 2rem; font-weight: 800; color: var(--emerald-deep); }
+    .price-old { text-decoration: line-through; color: #94a3b8; font-size: 0.95rem; margin-left: 6px; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; font-weight: 600; color: #1e293b; }
     .review {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #334155;
       margin-bottom: 9px;
     }
-    .review strong { display: block; margin-top: 6px; color: var(--emerald-dark); font-size: 0.8rem; }
+    .review strong { display: block; margin-top: 6px; color: var(--emerald-deep); font-size: 0.78rem; }
     .faq-item {
       background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
       padding: 13px 15px; margin-bottom: 8px;
     }
-    .faq-item summary { font-weight: 800; font-size: 0.88rem; cursor: pointer; color: var(--ink); }
-    .faq-item p { margin-top: 6px; font-size: 0.83rem; color: var(--ink-muted); }
+    .faq-item summary { font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--ink); }
+    .faq-item p { margin-top: 6px; font-size: 0.82rem; color: var(--ink-muted); }
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(255, 253, 249, 0.95); backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
       border-top: 1px solid #a7f3d0; padding: 10px 12px;
       display: flex; justify-content: center;
     }
-    .sticky-bar .btn-wa { max-width: 420px; padding: 13px 16px; font-size: 0.96rem; }
+    .sticky-bar .btn-wa { max-width: 420px; padding: 13px 16px; font-size: 0.95rem; }
   </style>
 </head>
 <body>
   <div class="phone-frame">
-    <div class="ribbon">🎁 ખાસ ઓફર: આજે જ WhatsApp પર 20 પેજ મફત Demo મેળવો • Instant PDF</div>
+    <div class="ribbon">🎁 LIMITED OFFER: Get 20 Free Demo Worksheets on WhatsApp • Instant PDF</div>
 
     <header class="hero">
-      <!-- Razor-Sharp Vector Brand Banner (Zero blurry AI text!) -->
       <div class="brand-banner">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
           </svg>
@@ -329,131 +328,131 @@
 
       <div class="trust-pill">
         <span class="dot"></span>
-        <span id="member-text">20,000+ વાલીઓ અને ટીચર્સની પસંદ</span>
+        <span id="member-text">Trusted by 20,000+ Parents &amp; Preschool Teachers</span>
       </div>
 
-      <h1 id="headline">Nursery, Jr.KG &amp; Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!</h1>
-      <p class="sub" id="subheadline">બાળકોને મોબાઇલની લત છોડાવો — Alphabet, Numbers, Tracing, Coloring &amp; Flashcards ની A4 પ્રિન્ટેબલ કલરફુલ PDF ફાઇલ્સ તરત મેળવો.</p>
+      <h1 id="headline">1,000+ Printable Kids Worksheets for Nursery, Jr.KG &amp; Sr.KG — Delivered on WhatsApp!</h1>
+      <p class="sub" id="subheadline">Replace screen time with joyful hands-on learning. Get crisp A4 printable PDFs for Alphabet Tracing, Counting, Phonics, Coloring &amp; Flashcards in 60 seconds.</p>
 
       <div class="bundle-preview">
         <div id="hero-thumb-box" class="hero-thumb">📚</div>
         <div class="bundle-points">
-          <span style="color:#065f46; font-weight:800; font-size:0.88rem;">📦 સંપૂર્ણ Mega Bundle Preview</span>
-          <span>✓ 1000+ A4 Print-Ready PDF</span>
-          <span>✓ Nursery • Jr.KG • Sr.KG</span>
-          <span>✓ 20 પેજ મફત Demo + Flashcards</span>
+          <span style="color:#065f46; font-weight:800; font-size:0.86rem;">Complete Mega Bundle Preview</span>
+          <span>✓ 1,000+ A4 Print-Ready PDF Pages</span>
+          <span>✓ Nursery • Jr.KG • Sr.KG Included</span>
+          <span>✓ 20 Free Demo Pages + Flashcards</span>
         </div>
       </div>
 
       <a id="wa-cta" class="btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener">
-        <span>💬</span><span>WhatsApp પર મફત Demo મેળવો →</span>
+        <span>💬</span><span>Get 20 Free Demo Pages on WhatsApp →</span>
       </a>
       <a class="btn-secondary" href="#bundles">
-        <span>📦</span><span>₹99 / ₹199 બંડલ ઓફર જુઓ ↓</span>
+        <span>📦</span><span>View Bundle Pricing (80% OFF) ↓</span>
       </a>
     </header>
 
     <section class="sec">
-      <h2 class="sec-title">બંડલમાં શું-શું મળશે?</h2>
-      <p class="sec-sub">2.5 થી 6 વર્ષના બાળકો માટે સ્ટેપ-બાય-સ્ટેપ અભ્યાસક્રમ</p>
+      <h2 class="sec-title">What's Inside the Mega Bundle?</h2>
+      <p class="sec-sub">Step-by-step preschool curriculum designed for ages 2.5 to 6 years</p>
       <div class="kid-cards">
         <div class="kid-card c1">
           <div class="kid-emoji">🐣</div>
           <div>
-            <h3>Nursery (2.5–3.5 વર્ષ)</h3>
-            <p>લાઇન ટ્રેસિંગ, શેપ્સ, કલરિંગ, મોટા A–Z અને 1–10 ચિત્રો સાથે ગણતરી.</p>
+            <h3>Nursery Pack (Ages 2.5–3.5)</h3>
+            <p>Standing, sleeping &amp; curved line tracing, shapes, colors, big A–Z and 1–10 picture counting.</p>
           </div>
         </div>
         <div class="kid-card c2">
           <div class="kid-emoji">🐥</div>
           <div>
-            <h3>Jr.KG (3.5–4.5 વર્ષ)</h3>
-            <p>Capital &amp; Small ABCD, Phonics, 1–50 નંબર્સ, મેચિંગ અને મજેદાર Mazes.</p>
+            <h3>Jr.KG Pack (Ages 3.5–4.5)</h3>
+            <p>Capital &amp; lowercase writing, phonics sounds, 1–50 numbers, matching games &amp; fun mazes.</p>
           </div>
         </div>
         <div class="kid-card c3">
           <div class="kid-emoji">🦁</div>
           <div>
-            <h3>Sr.KG (4.5–6 વર્ષ)</h3>
-            <p>3-Letter Words, સરવાળા-બાદબાકી, ઘડિયાળ/સમય, GK અને Brain Puzzles.</p>
+            <h3>Sr.KG Pack (Ages 4.5–6)</h3>
+            <p>3-letter words, addition &amp; subtraction, clock reading, general knowledge &amp; brain puzzles.</p>
           </div>
         </div>
         <div class="kid-card c4">
           <div class="kid-emoji">🃏</div>
           <div>
-            <h3>Bonus: A–Z Colorful Flashcards</h3>
-            <p>પ્રાણીઓ, પક્ષીઓ, ફળો અને વાહનોના રંગીન ફ્લેશકાર્ડ્સ બિલકુલ મફત!</p>
+            <h3>Free Bonus: A–Z Colorful Flashcards</h3>
+            <p>Printable alphabet, animals, fruits &amp; vehicle flashcards included completely free with the combo!</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sec sec-alt">
-      <h2 class="sec-title">સેમ્પલ વર્કશીટ્સની ઝલક</h2>
-      <p class="sec-sub">ઘરે કે દુકાનેથી સરળતાથી A4 પ્રિન્ટ નીકળશે</p>
+      <h2 class="sec-title">Sample Worksheet Previews</h2>
+      <p class="sec-sub">High-resolution A4 pages ready to print at home or any print shop</p>
       <div id="samples-grid" class="samples-grid"></div>
     </section>
 
     <section id="bundles" class="sec">
-      <h2 class="sec-title">આજની ખાસ ઓફર</h2>
-      <p class="sec-sub">પહેલા 20 પેજ Free Demo જોઈને પછી જ લો!</p>
+      <h2 class="sec-title">Choose Your Child's Learning Pack</h2>
+      <p class="sec-sub">Try 20 free demo pages on WhatsApp before you pay</p>
 
       <div class="price-card featured">
-        <div class="pop-badge">🔥 સૌથી વધુ પસંદ • 80% OFF</div>
+        <div class="pop-badge">🔥 BEST VALUE • 80% OFF TODAY</div>
         <h3 style="font-size:1.1rem; font-weight:800;">ALL-IN-ONE MEGA COMBO</h3>
-        <p style="font-size:0.84rem; color:#065f46; font-weight:700;">Nursery + Jr.KG + Sr.KG + Flashcards (1000+ પેજ)</p>
+        <p style="font-size:0.82rem; color:#065f46; font-weight:700;">Nursery + Jr.KG + Sr.KG + Flashcards (1,000+ Pages)</p>
         <div><span class="price-num">₹199</span><span class="price-old">₹1,499</span></div>
         <ul class="price-list">
-          <li>✓ ત્રણેય ક્લાસ (1000+ કલરફુલ A4 PDF)</li>
-          <li>✓ A–Z Colorful Flashcards Book મફત</li>
-          <li>✓ 1 મિનિટમાં સીધી WhatsApp પર ડિલિવરી</li>
-          <li>✓ Lifetime ગમે તેટલી વાર પ્રિન્ટ કાઢો</li>
+          <li>✓ All 3 Preschool Levels (1,000+ Colorful Pages)</li>
+          <li>✓ A–Z Printable Flashcards Book (Free Bonus)</li>
+          <li>✓ 20 Free Demo Pages First on WhatsApp</li>
+          <li>✓ Lifetime Access — Print Unlimited Copies</li>
         </ul>
         <a class="btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener">
-          💬 ₹199 માં પૂરો Combo મેળવો →
+          💬 Get Mega Combo for ₹199 on WhatsApp →
         </a>
       </div>
 
       <div class="price-card">
-        <h3 style="font-size:1.02rem; font-weight:800;">કોઈ પણ ૧ ક્લાસ બંડલ</h3>
-        <p style="font-size:0.82rem; color:var(--ink-muted);">Nursery અથવા Jr.KG અથવા Sr.KG (300+ પેજ)</p>
+        <h3 style="font-size:1.02rem; font-weight:800;">Single Class Pack</h3>
+        <p style="font-size:0.8rem; color:var(--ink-muted);">Any 1 Class: Nursery OR Jr.KG OR Sr.KG (300+ Pages)</p>
         <div><span class="price-num" style="color:var(--ink);">₹99</span><span class="price-old">₹499</span></div>
-        <a class="btn-secondary wa-link" href="https://wa.me/" target="_blank" rel="noopener" style="border-color:var(--emerald); color:var(--emerald-dark); font-weight:800;">
-          💬 ₹99 પ્લાન WhatsApp પર લો
+        <a class="btn-secondary wa-link" href="https://wa.me/" target="_blank" rel="noopener" style="border-color:var(--emerald); color:var(--emerald-deep); font-weight:800;">
+          💬 Order ₹99 Single Pack on WhatsApp
         </a>
       </div>
 
       <a id="app-cta" class="btn-secondary" href="#" target="_blank" rel="noopener" style="display:none;">
-        📚 અમારો Kids PDF Store જુઓ →
+        📚 Visit Our Full Kids PDF Store →
       </a>
     </section>
 
     <section class="sec sec-alt" style="border-bottom:none;">
-      <h2 class="sec-title">વાલીઓના પ્રતિભાવ &amp; સવાલ</h2>
-      <p class="sec-sub">20,000+ ખુશ પરિવારોનો વિશ્વાસ</p>
+      <h2 class="sec-title">Loved by Parents &amp; Teachers</h2>
+      <p class="sec-sub">Real feedback from happy families across India</p>
       <div class="review">
-        "મારા દીકરાને કલરિંગ અને ટ્રેસિંગ બહુ ગમ્યું, હવે મોબાઇલ બિલકુલ નથી માંગતો!"
-        <strong>— હેતલબેન પટેલ, અમદાવાદ ⭐⭐⭐⭐⭐</strong>
+        "My 4-year-old son loves the tracing and coloring sheets. Best ₹199 spent — zero screen time now!"
+        <strong>— Hetal Patel, Ahmedabad ⭐⭐⭐⭐⭐</strong>
       </div>
       <div class="review">
-        "₹199 માં 1000+ કલરફુલ પેજ બહુ સરસ છે, WhatsApp પર તરત મળી ગયા."
-        <strong>— નિશાબેન શાહ, સુરત ⭐⭐⭐⭐⭐</strong>
+        "Crystal-clear A4 print quality! I use these worksheets daily for my preschool students."
+        <strong>— Nisha Shah, Surat ⭐⭐⭐⭐⭐</strong>
       </div>
 
       <details class="faq-item" open>
-        <summary>૧. પેમેન્ટ પછી PDF કેવી રીતે મળશે?</summary>
-        <p>તમે WhatsApp પર મેસેજ કરશો એટલે પહેલા 20 પેજ મફત Demo મળશે. પછી GPay/PhonePe કરતા જ 1 મિનિટમાં WhatsApp પર બધી PDF આવી જશે.</p>
+        <summary>1. How will I receive the worksheets?</summary>
+        <p>Tap the WhatsApp button to get 20 free demo pages first. Once you pay via UPI (GPay/PhonePe), you receive the full downloadable PDF link on WhatsApp within 1 minute.</p>
       </details>
       <details class="faq-item">
-        <summary>૨. શું ઘરે Print કાઢી શકાય?</summary>
-        <p>હા, બધી ફાઇલ્સ A4 High-Resolution PDF છે, ઘરે કે ઝેરોક્ષ દુકાનેથી સરળતાથી પ્રિન્ટ નીકળે છે.</p>
+        <summary>2. Can I print them at home or a local shop?</summary>
+        <p>Yes! Every file is a standard high-resolution A4 PDF. You can print as many copies as you want forever.</p>
       </details>
     </section>
   </div>
 
   <div class="sticky-bar">
     <a class="btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener">
-      💬 WhatsApp પર મફત 20 પેજ Demo મેળવો →
+      💬 Get 20 Free Demo Pages on WhatsApp →
     </a>
   </div>
 
@@ -467,10 +466,10 @@
       const list = Array.isArray(currentCfg.samples) && currentCfg.samples.length
         ? currentCfg.samples
         : [
-            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
-            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
-            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
-            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+            { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '' },
+            { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '' },
+            { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '' },
+            { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '' }
           ];
       grid.innerHTML = list.map((s, idx) => `
         <div class="sample-tile">
