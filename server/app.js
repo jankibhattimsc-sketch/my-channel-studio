@@ -180,6 +180,7 @@ const DEFAULT_WHATSAPP_PAGE = {
   playStoreUrl: '',
   metaPixelId: '',
   memberCountText: 'Trusted by 20,000+ Parents & Preschool Teachers',
+  topBannerUrl: '',
   heroImageUrl: '',
   samples: [
     { title: 'A–Z Alphabet Tracing', subtitle: 'Phonics & Dotted Practice', imageUrl: '' },
@@ -215,6 +216,7 @@ app.post('/api/whatsapp-page-config', (req, res) => {
       playStoreUrl: String(body.playStoreUrl || DEFAULT_WHATSAPP_PAGE.playStoreUrl).trim(),
       metaPixelId: String(body.metaPixelId || '').trim(),
       memberCountText: String(body.memberCountText || DEFAULT_WHATSAPP_PAGE.memberCountText).trim(),
+      topBannerUrl: String(body.topBannerUrl || '').trim(),
       heroImageUrl: String(body.heroImageUrl || '').trim(),
       samples,
       updatedAt: new Date().toISOString()

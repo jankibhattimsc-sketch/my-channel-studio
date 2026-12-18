@@ -364,7 +364,8 @@
     </div>
 
     <header class="hero">
-      <div class="brand-banner">
+      <div id="top-brand-banner-wrap">
+        <div class="brand-banner">
         <div class="brand-logo" aria-hidden="true" style="width:58px; height:58px; background:linear-gradient(135deg, #fde047 0%, #f59e0b 100%); position:relative;">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <!-- Open Kids Storybook -->
@@ -382,6 +383,7 @@
           <div class="brand-title" id="channel-name">Gyan Yatra Digital Kidsbooks</div>
           <div class="brand-sub">For Parents &amp; Teachers • Nursery • Jr.KG • Sr.KG</div>
         </div>
+      </div>
       </div>
 
       <div class="trust-pill">
@@ -633,6 +635,10 @@
           document.getElementById('headline').textContent = currentCfg.headline;
           document.getElementById('subheadline').textContent = currentCfg.subheadline;
           document.getElementById('member-text').textContent = currentCfg.memberCountText;
+          const topBannerWrap = document.getElementById('top-brand-banner-wrap');
+          if (topBannerWrap && currentCfg.topBannerUrl) {
+            topBannerWrap.innerHTML = `<div style="margin-bottom:16px; border-radius:16px; overflow:hidden; border:1.5px solid #cbd5e1; box-shadow:0 10px 24px rgba(15,23,42,0.12);"><img src="${currentCfg.topBannerUrl}" alt="Gyan Yatra Digital Kidsbooks" style="width:100%; max-height:190px; object-fit:cover; display:block;" /></div>`;
+          }
           const heroThumb = document.getElementById('hero-thumb-box');
           if (heroThumb) {
             if (currentCfg.heroImageUrl) {
