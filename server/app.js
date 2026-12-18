@@ -170,16 +170,22 @@ app.post('/api/fetch-script-url', async (req, res) => {
   }
 });
 
-// Trending WhatsApp Landing Page Config (persists Channel Link, Title, Subtitle, Meta Pixel ID)
+// Trending WhatsApp Landing Page Config (persists Channel Link, Title, Subtitle, Meta Pixel ID, and Sample Photos)
 const WHATSAPP_PAGE_FILE = path.join(__dirname, '..', 'data', 'whatsapp_page.json');
 const DEFAULT_WHATSAPP_PAGE = {
-  channelName: 'Little Stars Kids Worksheets • Official',
-  headline: 'Nursery, Jr.KG & Sr.KG માટે 1000+ Kids Worksheets સીધી WhatsApp પર!',
+  channelName: 'Gyan Yatra Digital Kidsbooks',
+  headline: 'Nursery, Jr.KG & Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!',
   subheadline: 'બાળકોને મોબાઇલની લત છોડાવો — Alphabet, Numbers, Tracing, Coloring & Flashcards ની A4 પ્રિન્ટેબલ કલરફુલ PDF ફાઇલ્સ તરત મેળવો.',
-  whatsappUrl: 'https://wa.me/?text=%E0%AA%B9%E0%AA%BE%E0%AA%AF%2C%20%E0%AA%AE%E0%AA%A8%E0%AB%87%20Kids%20Worksheets%20PDF%20Demo%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%AE%E0%AA%A4%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%8B',
+  whatsappUrl: 'https://wa.me/?text=%E0%AA%B9%E0%AA%BE%E0%AA%AF%2C%20%E0%AA%AE%E0%AA%A8%E0%AB%87%20Gyan%20Yatra%20Digital%20Kidsbooks%20Demo%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%AE%E0%AA%A4%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AB%8B',
   playStoreUrl: '',
   metaPixelId: '',
-  memberCountText: '20,000+ વાલીઓ અને ટીચર્સની પસંદ'
+  memberCountText: '20,000+ વાલીઓ અને ટીચર્સની પસંદ',
+  samples: [
+    { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+    { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+    { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+    { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+  ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
   try {
@@ -193,6 +199,13 @@ app.get('/api/whatsapp-page-config', (req, res) => {
 app.post('/api/whatsapp-page-config', (req, res) => {
   try {
     const body = req.body || {};
+    const samples = Array.isArray(body.samples)
+      ? body.samples.slice(0, 8).map((s, idx) => ({
+          title: String(s?.title || `Sample #${idx + 1}`).trim(),
+          subtitle: String(s?.subtitle || '').trim(),
+          imageUrl: String(s?.imageUrl || '').trim()
+        }))
+      : DEFAULT_WHATSAPP_PAGE.samples;
     const config = {
       channelName: String(body.channelName || DEFAULT_WHATSAPP_PAGE.channelName).trim(),
       headline: String(body.headline || DEFAULT_WHATSAPP_PAGE.headline).trim(),
@@ -201,6 +214,7 @@ app.post('/api/whatsapp-page-config', (req, res) => {
       playStoreUrl: String(body.playStoreUrl || DEFAULT_WHATSAPP_PAGE.playStoreUrl).trim(),
       metaPixelId: String(body.metaPixelId || '').trim(),
       memberCountText: String(body.memberCountText || DEFAULT_WHATSAPP_PAGE.memberCountText).trim(),
+      samples,
       updatedAt: new Date().toISOString()
     };
     const dir = path.dirname(WHATSAPP_PAGE_FILE);

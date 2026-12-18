@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌈 Little Stars Kids Worksheets • 9:16 Colorful Store</title>
+  <title>🌈 Gyan Yatra Digital Kidsbooks • 9:16 Colorful Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@500;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -266,7 +266,7 @@
         <span class="dot"></span>
         <span id="member-text">20,000+ વાલીઓ અને ટીચર્સની પસંદ</span>
       </div>
-      <div class="brand-tag" id="channel-name">Little Stars Kids Worksheets • Official ✅</div>
+      <div class="brand-tag" id="channel-name">Gyan Yatra Digital Kidsbooks ✅</div>
       <h1 id="headline">Nursery, Jr.KG &amp; Sr.KG માટે 1000+ કલરફુલ Kids Worksheets સીધી WhatsApp પર!</h1>
       <p class="sub" id="subheadline">બાળકોને મોબાઇલ છોડાવો — રમતા-રમતા Alphabet, Numbers, Tracing, Coloring અને Flashcards શીખવાડો!</p>
 
@@ -316,28 +316,7 @@
     <section class="sec" style="background:#ffffff; border-top:2px dashed #e2e8f0; border-bottom:2px dashed #e2e8f0;">
       <h2 class="sec-title">👀 સેમ્પલ વર્કશીટ્સની ઝલક</h2>
       <p class="sec-sub">ઘરે કે દુકાનેથી સરળતાથી A4 પ્રિન્ટ નીકળશે</p>
-      <div class="samples-grid">
-        <div class="sample-tile">
-          <div style="font-size:2rem;">✏️🍎</div>
-          <strong>A–Z Tracing</strong>
-          <span>A for Apple • Dotted</span>
-        </div>
-        <div class="sample-tile s2">
-          <div style="font-size:2rem;">🔢⭐</div>
-          <strong>1–50 Counting</strong>
-          <span>Count &amp; Match Fun</span>
-        </div>
-        <div class="sample-tile s3">
-          <div style="font-size:2rem;">🎨🦋</div>
-          <strong>Coloring Fun</strong>
-          <span>Bold Cute Outlines</span>
-        </div>
-        <div class="sample-tile s4">
-          <div style="font-size:2rem;">🧩🐾</div>
-          <strong>Flashcards</strong>
-          <span>Cut &amp; Play Cards</span>
-        </div>
-      </div>
+      <div id="samples-grid" class="samples-grid"></div>
     </section>
 
     <section id="bundles" class="sec">
@@ -409,9 +388,9 @@
   </div>
 
   <div id="edit-modal" class="modal-bg">
-    <div class="modal">
-      <strong style="font-size:1rem;">⚙️ WhatsApp પેજ સેટિંગ્સ બદલો</strong>
-      <label>બ્રાન્ડ / ચેનલનું નામ</label>
+    <div class="modal" style="max-height:90vh; overflow-y:auto;">
+      <strong style="font-size:1rem;">⚙️ Gyan Yatra Digital Kidsbooks — સેટિંગ્સ &amp; ફોટા</strong>
+      <label>બ્રાન્ડ / પેજનું નામ</label>
       <input id="in-name" type="text" />
       <label>મુખ્ય હેડલાઇન</label>
       <input id="in-head" type="text" />
@@ -423,6 +402,10 @@
       <input id="in-app" type="url" />
       <label>Meta Pixel ID (Optional - ₹100 Ad ટ્રેકિંગ માટે)</label>
       <input id="in-pixel" type="text" placeholder="દા.ત. 123456789012345" />
+      <div style="border-top:1px solid #e2e8f0; padding-top:8px; margin-top:4px;">
+        <strong style="font-size:0.88rem; color:#047857;">🖼️ અંદર મૂકવાના સેમ્પલ ફોટા (4 સ્લોટ):</strong>
+        <div id="photo-slots-editor" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+      </div>
       <div class="modal-actions">
         <button id="btn-cancel" class="btn-cancel" type="button">રદ કરો</button>
         <button id="btn-save" class="btn-save" type="button">💾 સેવ કરો</button>
@@ -432,6 +415,106 @@
 
   <script>
     let currentCfg = {};
+    let editingSamples = [];
+    const fallbackIcons = ['✏️🍎', '🔢⭐', '🎨🦋', '🧩🐾'];
+    const tileClasses = ['', 's2', 's3', 's4'];
+
+    function renderSamples() {
+      const grid = document.getElementById('samples-grid');
+      if (!grid) return;
+      const list = Array.isArray(currentCfg.samples) && currentCfg.samples.length
+        ? currentCfg.samples
+        : [
+            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+          ];
+      grid.innerHTML = list.map((s, idx) => `
+        <div class="sample-tile ${tileClasses[idx % 4]}">
+          ${s.imageUrl
+            ? `<img src="${s.imageUrl}" alt="${s.title || 'Sample'}" style="width:100%; height:130px; object-fit:cover; border-radius:10px; border:1px solid #e2e8f0;" />`
+            : `<div style="font-size:2rem;">${fallbackIcons[idx % 4]}</div>`}
+          <strong>${s.title || `Sample #${idx + 1}`}</strong>
+          <span>${s.subtitle || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 600;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoSlotsEditor() {
+      const box = document.getElementById('photo-slots-editor');
+      if (!box) return;
+      box.innerHTML = editingSamples.map((s, idx) => `
+        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; background:#f8fafc; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="font-size:0.8rem;">ફોટો #${idx + 1}</strong>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <label style="padding:4px 9px; background:#2563eb; color:#fff; border-radius:6px; font-size:0.74rem; cursor:pointer; margin:0;">
+                📷 ફોટો પસંદ કરો
+                <input type="file" accept="image/*" data-slot="${idx}" class="slot-file-in" style="display:none;" />
+              </label>
+              ${s.imageUrl ? `<button type="button" data-clear="${idx}" class="slot-clear-btn" style="padding:4px 8px; background:#fee2e2; color:#b91c1c; border:none; border-radius:6px; font-size:0.72rem; font-weight:800; cursor:pointer;">🗑️</button>` : ''}
+            </div>
+          </div>
+          ${s.imageUrl ? `<img src="${s.imageUrl}" style="width:100%; max-height:90px; object-fit:cover; border-radius:6px;" />` : ''}
+          <input type="text" data-title="${idx}" class="slot-title-in" value="${(s.title || '').replace(/"/g, '&quot;')}" placeholder="ટાઇટલ (દા.ત. A–Z Tracing)" />
+          <input type="text" data-sub="${idx}" class="slot-sub-in" value="${(s.subtitle || '').replace(/"/g, '&quot;')}" placeholder="નીચેની લાઇન" />
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.slot-file-in').forEach((inp) => {
+        inp.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          const idx = Number(inp.dataset.slot);
+          if (file && editingSamples[idx]) {
+            editingSamples[idx].imageUrl = await compressImageToDataUrl(file);
+            renderPhotoSlotsEditor();
+          }
+        });
+      });
+      box.querySelectorAll('.slot-clear-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.clear);
+          if (editingSamples[idx]) {
+            editingSamples[idx].imageUrl = '';
+            renderPhotoSlotsEditor();
+          }
+        });
+      });
+      box.querySelectorAll('.slot-title-in').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const idx = Number(inp.dataset.title);
+          if (editingSamples[idx]) editingSamples[idx].title = inp.value;
+        });
+      });
+      box.querySelectorAll('.slot-sub-in').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const idx = Number(inp.dataset.sub);
+          if (editingSamples[idx]) editingSamples[idx].subtitle = inp.value;
+        });
+      });
+    }
+
     async function loadConfig() {
       try {
         const res = await fetch('/api/whatsapp-page-config');
@@ -452,6 +535,7 @@
           } else {
             appBtn.style.display = 'none';
           }
+          renderSamples();
           if (currentCfg.metaPixelId && !window.fbq) {
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -473,12 +557,23 @@
 
     const modal = document.getElementById('edit-modal');
     document.getElementById('open-edit').addEventListener('click', () => {
-      document.getElementById('in-name').value = currentCfg.channelName || '';
+      document.getElementById('in-name').value = currentCfg.channelName || 'Gyan Yatra Digital Kidsbooks';
       document.getElementById('in-head').value = currentCfg.headline || '';
       document.getElementById('in-sub').value = currentCfg.subheadline || '';
       document.getElementById('in-wa').value = currentCfg.whatsappUrl || '';
       document.getElementById('in-app').value = currentCfg.playStoreUrl || '';
       document.getElementById('in-pixel').value = currentCfg.metaPixelId || '';
+      editingSamples = JSON.parse(JSON.stringify(
+        Array.isArray(currentCfg.samples) && currentCfg.samples.length
+          ? currentCfg.samples
+          : [
+              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
+              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
+              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
+              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+            ]
+      ));
+      renderPhotoSlotsEditor();
       modal.style.display = 'flex';
     });
     document.getElementById('btn-cancel').addEventListener('click', () => { modal.style.display = 'none'; });
@@ -489,7 +584,8 @@
         subheadline: document.getElementById('in-sub').value,
         whatsappUrl: document.getElementById('in-wa').value,
         playStoreUrl: document.getElementById('in-app').value,
-        metaPixelId: document.getElementById('in-pixel').value
+        metaPixelId: document.getElementById('in-pixel').value,
+        samples: editingSamples
       };
       const res = await fetch('/api/whatsapp-page-config', {
         method: 'POST',
