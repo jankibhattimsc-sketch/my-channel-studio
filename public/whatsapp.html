@@ -425,10 +425,10 @@
       const list = Array.isArray(currentCfg.samples) && currentCfg.samples.length
         ? currentCfg.samples
         : [
-            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
-            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
-            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
-            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+            { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '/images/kids_samples/sample_az_tracing.svg' },
+            { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '/images/kids_samples/sample_counting_math.svg' },
+            { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '/images/kids_samples/sample_coloring_fun.svg' },
+            { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '/images/kids_samples/sample_flashcards.jpg' }
           ];
       grid.innerHTML = list.map((s, idx) => `
         <div class="sample-tile ${tileClasses[idx % 4]}">
@@ -567,10 +567,10 @@
         Array.isArray(currentCfg.samples) && currentCfg.samples.length
           ? currentCfg.samples
           : [
-              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '' },
-              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '' },
-              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '' },
-              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '' }
+              { title: 'A–Z Tracing', subtitle: 'A for Apple • Dotted', imageUrl: '/images/kids_samples/sample_az_tracing.svg' },
+              { title: '1–50 Counting', subtitle: 'Count & Match Fun', imageUrl: '/images/kids_samples/sample_counting_math.svg' },
+              { title: 'Coloring Fun', subtitle: 'Bold Cute Outlines', imageUrl: '/images/kids_samples/sample_coloring_fun.svg' },
+              { title: 'Flashcards', subtitle: 'Cut & Play Cards', imageUrl: '/images/kids_samples/sample_flashcards.jpg' }
             ]
       ));
       renderPhotoSlotsEditor();
