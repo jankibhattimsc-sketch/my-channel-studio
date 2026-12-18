@@ -176,7 +176,7 @@ const DEFAULT_WHATSAPP_PAGE = {
   channelName: 'Gyan Yatra Digital Kidsbooks',
   headline: '1,000+ Printable Kids Worksheets for Nursery, Jr.KG & Sr.KG — Delivered on WhatsApp!',
   subheadline: 'Replace screen time with joyful hands-on learning. Get crisp A4 printable PDFs for Alphabet Tracing, Counting, Phonics, Coloring & Flashcards in 60 seconds.',
-  whatsappUrl: 'https://wa.me/?text=Hi%2C%20please%20send%20me%20the%2020%20Free%20Demo%20Kids%20Worksheets%20and%20bundle%20details!',
+  whatsappUrl: 'https://wa.me/?text=Hi%2C%20I%20want%20to%20order%20the%201000%2B%20Kids%20Worksheets%20Mega%20Bundle!',
   playStoreUrl: '',
   metaPixelId: '',
   memberCountText: 'Trusted by 20,000+ Parents & Preschool Teachers',
