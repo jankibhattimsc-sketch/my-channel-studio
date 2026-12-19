@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginning Phonics Sounds &amp; Missing Letters • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #0284c7); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #e0f2fe); color: var(--pill-ink, #0369a1);
+      border: 1.8px solid var(--accent, #0284c7); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f0f9ff); border: 1.8px solid var(--accent, #0284c7);
+      border-radius: 14px; padding: 9px 14px; margin: 7px 0 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.86rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Beginning Phonics Sounds &amp; Missing Letters (24 A4 Pages • Jr.KG)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const ALPHA = [
+      { u:'A', l:'a', sound:'/a/ ah', word:'Apple', rest:'pple', em:'🍎', col:'#ef4444', bg:'#fee2e2', d:['M 40 82 L 40 20','M 20 82 L 40 16 L 60 82','M 28 58 L 52 58'] },
+      { u:'B', l:'b', sound:'/b/ buh', word:'Ball', rest:'all', em:'⚽', col:'#2563eb', bg:'#dbeafe' },
+      { u:'C', l:'c', sound:'/k/ kuh', word:'Cat', rest:'at', em:'🐱', col:'#ea580c', bg:'#ffedd5' },
+      { u:'D', l:'d', sound:'/d/ duh', word:'Duck', rest:'uck', em:'🦆', col:'#ca8a04', bg:'#fef9c3' },
+      { u:'E', l:'e', sound:'/e/ eh', word:'Egg', rest:'gg', em:'🥚', col:'#db2777', bg:'#fce7f3' },
+      { u:'F', l:'f', sound:'/f/ fuh', word:'Fish', rest:'ish', em:'🐟', col:'#0284c7', bg:'#e0f2fe' },
+      { u:'G', l:'g', sound:'/g/ guh', word:'Grapes', rest:'rapes', em:'🍇', col:'#7c3aed', bg:'#ede9fe' },
+      { u:'H', l:'h', sound:'/h/ huh', word:'Hat', rest:'at', em:'👒', col:'#d97706', bg:'#fef3c7' },
+      { u:'I', l:'i', sound:'/i/ ih', word:'Ice Cream', rest:'ce', em:'🍦', col:'#e11d48', bg:'#ffe4e6' },
+      { u:'J', l:'j', sound:'/j/ juh', word:'Juice', rest:'uice', em:'🧃', col:'#0d9488', bg:'#ccfbf1' },
+      { u:'K', l:'k', sound:'/k/ kuh', word:'Kite', rest:'ite', em:'🪁', col:'#0891b2', bg:'#cffafe' },
+      { u:'L', l:'l', sound:'/l/ luh', word:'Lemon', rest:'emon', em:'🍋', col:'#ca8a04', bg:'#fef9c3' },
+      { u:'M', l:'m', sound:'/m/ muh', word:'Moon', rest:'oon', em:'🌙', col:'#4f46e5', bg:'#e0e7ff' },
+      { u:'N', l:'n', sound:'/n/ nuh', word:'Nest', rest:'est', em:'🪺', col:'#16a34a', bg:'#dcfce7' },
+      { u:'O', l:'o', sound:'/o/ aw', word:'Orange', rest:'range', em:'🍊', col:'#ea580c', bg:'#ffedd5' },
+      { u:'P', l:'p', sound:'/p/ puh', word:'Pig', rest:'ig', em:'🐷', col:'#db2777', bg:'#fce7f3' },
+      { u:'Q', l:'q', sound:'/kw/ kwuh', word:'Queen', rest:'ueen', em:'👑', col:'#d97706', bg:'#fef3c7' },
+      { u:'R', l:'r', sound:'/r/ ruh', word:'Rainbow', rest:'ainbow', em:'🌈', col:'#e11d48', bg:'#ffe4e6' },
+      { u:'S', l:'s', sound:'/s/ suh', word:'Sun', rest:'un', em:'☀️', col:'#eab308', bg:'#fef9c3' },
+      { u:'T', l:'t', sound:'/t/ tuh', word:'Tree', rest:'ree', em:'🌳', col:'#16a34a', bg:'#dcfce7' },
+      { u:'U', l:'u', sound:'/u/ uh', word:'Umbrella', rest:'mbrella', em:'☂️', col:'#2563eb', bg:'#dbeafe' },
+      { u:'V', l:'v', sound:'/v/ vuh', word:'Van', rest:'an', em:'🚐', col:'#dc2626', bg:'#fee2e2' },
+      { u:'W', l:'w', sound:'/w/ wuh', word:'Whale', rest:'hale', em:'🐳', col:'#0284c7', bg:'#e0f2fe' },
+      { u:'X', l:'x', sound:'/ks/ x-ray', word:'Xylophone', rest:'ylophone', em:'🎵', col:'#7c3aed', bg:'#ede9fe' },
+      { u:'Y', l:'y', sound:'/y/ yuh', word:'Yo-yo', rest:'o-yo', em:'🪀', col:'#db2777', bg:'#fce7f3' },
+      { u:'Z', l:'z', sound:'/z/ zuh', word:'Zebra', rest:'ebra', em:'🦓', col:'#0f172a', bg:'#f1f5f9' }
+    ];
+
+    const THEMES = [
+      { accent:'#0284c7', pillBg:'#e0f2fe', pillInk:'#0369a1', softBg:'#f0f9ff' },
+      { accent:'#16a34a', pillBg:'#dcfce7', pillInk:'#15803d', softBg:'#f0fdf4' },
+      { accent:'#db2777', pillBg:'#fce7f3', pillInk:'#be185d', softBg:'#fdf2f8' },
+      { accent:'#7c3aed', pillBg:'#ede9fe', pillInk:'#6d28d9', softBg:'#f5f3ff' },
+      { accent:'#ea580c', pillBg:'#ffedd5', pillInk:'#c2410c', softBg:'#fff7ed' }
+    ];
+
+    const PAGES = [];
+
+    // Page 1: Cute Cover Page
+    PAGES.push({
+      title: 'Beginning Phonics & Missing Letters',
+      inst: 'Jr.KG • Ages 3.5 – 4.5 Years • Complete Printable Workbook',
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="58" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="88" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="185" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#ea580c">Beginning Phonics</text>
+        <text x="325" y="242" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="42" font-weight="700" fill="#0284c7">Sounds &amp; Missing</text>
+        <text x="325" y="298" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#16a34a">Letters Book</text>
+        <rect x="145" y="330" width="360" height="54" rx="27" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="366" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="#ffffff">A–Z PHONICS WORKBOOK</text>
+        <circle cx="155" cy="458" r="46" fill="#fee2e2"/><text x="155" y="476" text-anchor="middle" font-size="52">🍎</text>
+        <circle cx="268" cy="458" r="46" fill="#ffedd5"/><text x="268" y="476" text-anchor="middle" font-size="52">🐱</text>
+        <circle cx="382" cy="458" r="46" fill="#e0f2fe"/><text x="382" y="476" text-anchor="middle" font-size="52">🐟</text>
+        <circle cx="495" cy="458" r="46" fill="#fef9c3"/><text x="495" y="476" text-anchor="middle" font-size="52">☀️</text>
+        <rect x="155" y="540" width="340" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="570" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Jr.KG • Ages 3.5 – 4.5 Years • 24 Pages</text>
+      `
+    });
+
+    // Helper: 2 letters per page (Pages 2–14 = 13 pages covering all 26 letters!)
+    for (let i = 0; i < 26; i += 2) {
+      const a = ALPHA[i], b = ALPHA[i + 1];
+      const distract = (idx) => [ALPHA[(idx + 3) % 26], ALPHA[(idx + 7) % 26]];
+      const block = (item, y, idx) => {
+        const [d1, d2] = distract(idx);
+        const choices = idx % 2 === 0 ? [item, d1, d2] : [d1, item, d2];
+        return `
+          <rect x="26" y="${y}" width="598" height="288" rx="22" fill="${item.bg}" stroke="${item.col}" stroke-width="3.5"/>
+          <circle cx="115" cy="${y + 82}" r="58" fill="#ffffff" stroke="${item.col}" stroke-width="3"/>
+          <text x="115" y="${y + 104}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="60" font-weight="700" fill="${item.col}">${item.u}${item.l}</text>
+          <circle cx="242" cy="${y + 82}" r="56" fill="#ffffff" stroke="${item.col}" stroke-width="2.5"/>
+          <text x="242" y="${y + 103}" text-anchor="middle" font-size="58">${item.em}</text>
+          <text x="455" y="${y + 68}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#0f172a">${item.word}</text>
+          <rect x="368" y="${y + 86}" width="174" height="36" rx="18" fill="${item.col}"/>
+          <text x="455" y="${y + 111}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="18" font-weight="700" fill="#ffffff">Sound: ${item.sound}</text>
+          <line x1="48" y1="${y + 158}" x2="602" y2="${y + 158}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="58" y="${y + 188}" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="#334155">Circle the picture starting with "${item.l}":</text>
+          ${choices.map((c, ci) => `
+            <circle cx="${165 + ci * 160}" cy="${y + 236}" r="36" fill="#ffffff" stroke="${item.col}" stroke-width="2.5"/>
+            <text x="${165 + ci * 160}" y="${y + 251}" text-anchor="middle" font-size="40">${c.em}</text>
+          `).join('')}
+        `;
+      };
+      PAGES.push({
+        title: `Phonics Sounds: ${a.u}${a.l} & ${b.u}${b.l}`,
+        inst: `Say the beginning sound out loud, then circle the picture matching "${a.l}" and "${b.l}"!`,
+        svg: () => block(a, 18, i) + block(b, 330, i + 1)
+      });
+    }
+
+    // Pages 15–18: Missing Beginning Letter (5 words per page = 20 words!)
+    for (let g = 0; g < 4; g++) {
+      const start = g * 5;
+      const slice = ALPHA.slice(start, start + 5);
+      PAGES.push({
+        title: `Write the Missing Beginning Letter (${slice[0].u}–${slice[4].u})`,
+        inst: 'Look at each picture, say its name, and write the missing FIRST letter in the box!',
+        svg: () => slice.map((item, idx) => {
+          const y = 32 + idx * 120;
+          return `
+            <rect x="30" y="${y}" width="590" height="102" rx="18" fill="${item.bg}" stroke="${item.col}" stroke-width="2.8"/>
+            <circle cx="96" cy="${y + 51}" r="40" fill="#ffffff" stroke="${item.col}" stroke-width="2.5"/>
+            <text x="96" y="${y + 66}" text-anchor="middle" font-size="46">${item.em}</text>
+            <rect x="172" y="${y + 18}" width="72" height="66" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 5"/>
+            <text x="208" y="${y + 68}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#cbd5e1">${item.l}</text>
+            <circle cx="182" cy="${y + 28}" r="5" fill="#16a34a"/>
+            <text x="256" y="${y + 67}" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#0f172a">${item.rest}</text>
+            <text x="548" y="${y + 58}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="#475569">${item.sound}</text>
+          `;
+        }).join('')
+      });
+    }
+
+    // Pages 19–22: Missing Letters in Alphabet Sequence (Train/Bubbles!)
+    const SEQS = [
+      { title: 'Missing Capital Letters (A to M)', items: [['A','_','C','_','E'],['F','_','H','_','J'],['K','_','M','_','O']], ans: ['B','D','G','I','L','N'] },
+      { title: 'Missing Capital Letters (N to Z)', items: [['N','_','P','_','R'],['S','_','U','_','W'],['X','_','Z','_','B']], ans: ['O','Q','T','V','Y','A'] },
+      { title: 'Missing Small Letters (a to m)', items: [['a','_','c','_','e'],['f','_','h','_','j'],['k','_','m','_','o']], ans: ['b','d','g','i','l','n'] },
+      { title: 'Missing Small Letters (n to z)', items: [['n','_','p','_','r'],['s','_','u','_','w'],['x','_','z','_','b']], ans: ['o','q','t','v','y','a'] }
+    ];
+    SEQS.forEach((sq) => {
+      PAGES.push({
+        title: sq.title,
+        inst: 'Fill in the missing letters inside the dotted bubbles to complete each alphabet train!',
+        svg: () => sq.items.map((row, ri) => {
+          const y = 95 + ri * 185;
+          return `
+            <line x1="80" y1="${y}" x2="570" y2="${y}" stroke="#94a3b8" stroke-width="5" stroke-dasharray="10 8"/>
+            ${row.map((ch, ci) => {
+              const cx = 92 + ci * 116;
+              const isBlank = ch === '_';
+              const col = ['#0284c7','#16a34a','#db2777','#7c3aed','#ea580c'][ci];
+              return `
+                <circle cx="${cx}" cy="${y}" r="48" fill="${isBlank ? '#ffffff' : col}" stroke="${col}" stroke-width="4" ${isBlank ? 'stroke-dasharray="8 6"' : ''}/>
+                <text x="${cx}" y="${y + 18}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="${isBlank ? '#cbd5e1' : '#ffffff'}">${isBlank ? '?' : ch}</text>
+              `;
+            }).join('')}
+          `;
+        }).join('') + `
+          <rect x="45" y="555" width="560" height="62" rx="18" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+          <text x="325" y="594" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#a16207">Word Bank:  ${sq.ans.join('   •   ')}</text>
+        `
+      });
+    });
+
+    // Page 23: Match Picture to Beginning Sound
+    const matchSet = [ALPHA[0], ALPHA[2], ALPHA[5], ALPHA[6], ALPHA[18]];
+    const shuffledLetters = [matchSet[2], matchSet[0], matchSet[4], matchSet[1], matchSet[3]];
+    PAGES.push({
+      title: 'Match Each Picture to Its First Sound!',
+      inst: 'Draw a line from every cute picture on the left to its starting letter on the right!',
+      svg: () => matchSet.map((it, idx) => {
+        const y = 78 + idx * 115;
+        const r = shuffledLetters[idx];
+        return `
+          <rect x="42" y="${y - 42}" width="210" height="84" rx="18" fill="${it.bg}" stroke="${it.col}" stroke-width="3"/>
+          <text x="95" y="${y + 18}" text-anchor="middle" font-size="48">${it.em}</text>
+          <text x="182" y="${y + 10}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0f172a">${it.word}</text>
+          <circle cx="272" cy="${y}" r="8" fill="#16a34a"/>
+          <circle cx="445" cy="${y}" r="8" fill="${r.col}"/>
+          <rect x="466" y="${y - 42}" width="128" height="84" rx="18" fill="#ffffff" stroke="${r.col}" stroke-width="3.5"/>
+          <text x="530" y="${y + 20}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="${r.col}">${r.l}</text>
+        `;
+      }).join('')
+    });
+
+    // Page 24: Star Learner Certificate
+    PAGES.push({
+      title: 'Certificate of Achievement',
+      inst: 'You finished the Beginning Phonics Sounds & Missing Letters Book!',
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#f9a8d4" stroke-width="6" stroke-dasharray="14 10"/>
+        <g transform="translate(325,165) scale(2.8)">
+          <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+          <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+          <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#ea580c">Star Learner!</text>
+        <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#be185d">Certificate of Achievement</text>
+        <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+        <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">has finished the</text>
+        <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0284c7">Beginning Phonics &amp; Missing Letters Book</text>
+        <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+        <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        <text x="95" y="135" text-anchor="middle" font-size="48">🍎</text>
+        <text x="555" y="135" text-anchor="middle" font-size="48">☀️</text>
+        <text x="95" y="375" text-anchor="middle" font-size="48">🌈</text>
+        <text x="555" y="375" text-anchor="middle" font-size="48">🦋</text>
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Beginning Phonics Sounds &amp; Missing Letters</span>
+              <span class="age-tag">Jr.KG (3.5–4.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          ${p.noBanner ? '' : `
+            <div class="task-banner">
+              <div>
+                <div class="task-title">${p.title}</div>
+                <div class="task-inst">${p.inst}</div>
+              </div>
+              <div class="legend">● Phonics Fun</div>
+            </div>
+          `}
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
