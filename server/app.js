@@ -174,7 +174,7 @@ app.post('/api/fetch-script-url', async (req, res) => {
 const WHATSAPP_PAGE_FILE = path.join(__dirname, '..', 'data', 'whatsapp_page.json');
 const DEFAULT_WHATSAPP_PAGE = {
   channelName: 'Gyan Yatra Digital Kidsbooks',
-  headline: '1,000+ Printable Kids Worksheets for Nursery, Jr.KG & Sr.KG — Delivered on WhatsApp!',
+  headline: '18 Complete Printable Kids Books (372+ Pages) for Nursery, Jr.KG & Sr.KG — Just ₹51!',
   subheadline: 'Replace screen time with joyful hands-on learning. Get crisp A4 printable PDFs for Alphabet Tracing, Counting, Phonics, Coloring & Flashcards in 60 seconds.',
   whatsappUrl: 'https://wa.me/?text=Hi%2C%20I%20want%20to%20order%20the%201000%2B%20Kids%20Worksheets%20Mega%20Bundle!',
   playStoreUrl: '',
