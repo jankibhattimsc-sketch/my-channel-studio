@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A–Z Colorful Printable Flashcards • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #db2777, #be185d);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 22px;
+      border: 4px solid var(--accent, #db2777); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .page-badge {
+      background: var(--pill-bg, #fce7f3); color: var(--pill-ink, #be185d);
+      border: 1.8px solid var(--accent, #db2777); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .cut-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px dashed #94a3b8;
+    }
+    .flashcard {
+      flex: 1; margin: 8px 0; border-radius: 28px;
+      background: linear-gradient(170deg, var(--soft-bg, #fdf2f8) 0%, #ffffff 55%, var(--pill-bg, #fce7f3) 100%);
+      border: 4px dashed var(--accent, #db2777);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 18px 20px; text-align: center;
+    }
+    .letters-row {
+      display: flex; align-items: baseline; justify-content: center; gap: 22px;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; color: var(--accent, #db2777);
+      line-height: 1;
+    }
+    .big-u { font-size: 9.8rem; }
+    .big-l { font-size: 8.4rem; opacity: 0.88; }
+    .pic-circle {
+      width: 240px; height: 240px; border-radius: 50%;
+      background: #ffffff; border: 6px solid var(--accent, #db2777);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8.2rem; box-shadow: 0 14px 32px rgba(15,23,42,0.1);
+    }
+    .word-title {
+      font-family: 'Fredoka', sans-serif; font-size: 3.6rem; font-weight: 700;
+      color: #0f172a; letter-spacing: 0.5px;
+    }
+    .sound-pill {
+      background: var(--accent, #db2777); color: #ffffff;
+      padding: 8px 24px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 1.45rem; font-weight: 700;
+    }
+    .say-box {
+      width: 100%; max-width: 480px; background: #ffffff;
+      border: 2.5px solid var(--accent, #db2777); border-radius: 16px;
+      padding: 10px 16px; font-size: 1.1rem; font-weight: 800; color: #334155;
+    }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">🃏 A–Z Colorful Printable Flashcards (26 A4 Pages • FREE BONUS)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Print, Cut &amp; Laminate!</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const CARDS = [
+      ['A','a','Apple','🍎','/a/ ah','#dc2626','#fee2e2','#fef2f2','Say "A-A-Apple!" and pretend to take a crunchy bite!'],
+      ['B','b','Ball','⚽','/b/ buh','#2563eb','#dbeafe','#eff6ff','Bounce an imaginary ball 3 times!'],
+      ['C','c','Cat','🐱','/k/ kuh','#ea580c','#ffedd5','#fff7ed','Say "Meow!" like a cute little cat!'],
+      ['D','d','Duck','🦆','/d/ duh','#ca8a04','#fef9c3','#fefce8','Quack! Quack! Waddle like a happy duck!'],
+      ['E','e','Egg','🥚','/e/ eh','#db2777','#fce7f3','#fdf2f8','Name something yummy made with eggs!'],
+      ['F','f','Fish','🐟','/f/ fuh','#0284c7','#e0f2fe','#f0f9ff','Swim your hands like a little blue fish!'],
+      ['G','g','Grapes','🍇','/g/ guh','#7c3aed','#ede9fe','#f5f3ff','Count 5 pretend grapes and eat them!'],
+      ['H','h','Hat','👒','/h/ huh','#d97706','#fef3c7','#fffbeb','Put your imaginary sunny hat on your head!'],
+      ['I','i','Ice Cream','🍦','/i/ ih','#e11d48','#ffe4e6','#fff1f2','What is your favorite ice cream flavor?'],
+      ['J','j','Juice','🧃','/j/ juh','#0d9488','#ccfbf1','#f0fdfa','Pretend to sip cool sweet juice!'],
+      ['K','k','Kite','🪁','/k/ kuh','#0891b2','#cffafe','#ecfeff','Fly a colorful kite high in the sky!'],
+      ['L','l','Lemon','🍋','/l/ luh','#ca8a04','#fef9c3','#fefce8','Make a funny sour face like tasting a lemon!'],
+      ['M','m','Moon','🌙','/m/ muh','#4f46e5','#e0e7ff','#eef2ff','Wave goodnight to the glowing moon!'],
+      ['N','n','Nest','🪺','/n/ nuh','#16a34a','#dcfce7','#f0fdf4','How many blue eggs are in the nest?'],
+      ['O','o','Orange','🍊','/o/ aw','#ea580c','#ffedd5','#fff7ed','Point to something ORANGE in the room!'],
+      ['P','p','Pig','🐷','/p/ puh','#db2777','#fce7f3','#fdf2f8','Give a cute little "Oink! Oink!"'],
+      ['Q','q','Queen','👑','/kw/ kwuh','#ca8a04','#fef9c3','#fefce8','Sit tall and proud like a royal Queen!'],
+      ['R','r','Rainbow','🌈','/r/ ruh','#e11d48','#ffe4e6','#fff1f2','Count the 7 bright colors of a rainbow!'],
+      ['S','s','Sun','☀️','/s/ suh','#d97706','#fef3c7','#fffbeb','Stretch your arms wide like sunny rays!'],
+      ['T','t','Tree','🌳','/t/ tuh','#16a34a','#dcfce7','#f0fdf4','Stand tall like a big shady tree!'],
+      ['U','u','Umbrella','☂️','/u/ uh','#2563eb','#dbeafe','#eff6ff','Hold up your umbrella for the rain!'],
+      ['V','v','Van','🚐','/v/ vuh','#dc2626','#fee2e2','#fef2f2','Beep! Beep! Drive your pretend van!'],
+      ['W','w','Whale','🐳','/w/ wuh','#0284c7','#e0f2fe','#f0f9ff','Make a big ocean splash like a whale!'],
+      ['X','x','Xylophone','🎵','/ks/ x','#7c3aed','#ede9fe','#f5f3ff','Tap the colorful keys and sing a tune!'],
+      ['Y','y','Yo-yo','🪀','/y/ yuh','#db2777','#fce7f3','#fdf2f8','Move your hand up and down like a yo-yo!'],
+      ['Z','z','Zebra','🦓','/z/ zuh','#0f172a','#e2e8f0','#f8fafc','Find black and white stripes like a zebra!']
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = CARDS.map(([u, l, word, em, sound, accent, pillBg, softBg, tip], idx) => `
+      <section class="page" style="--accent:${accent}; --pill-bg:${pillBg}; --pill-ink:${accent}; --soft-bg:${softBg};">
+        <div class="page-header">
+          <span class="page-badge">Page ${idx + 1} • A–Z Colorful Printable Flashcards</span>
+          <span class="cut-tag">✂ Print • Cut • Laminate</span>
+        </div>
+        <div class="flashcard">
+          <div class="letters-row">
+            <span class="big-u">${u}</span>
+            <span class="big-l">${l}</span>
+          </div>
+          <div class="pic-circle">${em}</div>
+          <div class="word-title">${word}</div>
+          <div class="sound-pill">Phonics Sound: ${sound}</div>
+          <div class="say-box">⭐ Fun Action: ${tip}</div>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Free Bonus Flashcard Edition</span>
+          <span>Card ${idx + 1} of ${CARDS.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
