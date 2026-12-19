@@ -317,12 +317,17 @@
             </select>
           </div>
           <div>
-            <label>પેજની સંખ્યા</label>
+            <label>પેજની સંખ્યા (જરૂર મુજબ)</label>
             <select id="p-pages">
+              <option value="auto" selected>Auto (જેટલા પેજની જરૂર હોય)</option>
+              <option value="8">8 A4 Pages</option>
               <option value="10">10 A4 Pages</option>
-              <option value="15">15 A4 Pages</option>
-              <option value="20" selected>20 A4 Pages</option>
+              <option value="12">12 A4 Pages</option>
+              <option value="16">16 A4 Pages</option>
+              <option value="20">20 A4 Pages</option>
+              <option value="24">24 A4 Pages</option>
               <option value="26">26 A4 Pages (A-Z)</option>
+              <option value="30">30 A4 Pages</option>
             </select>
           </div>
         </div>
@@ -335,6 +340,12 @@
         <div class="prompt-box">
           <textarea id="prompt-output" rows="6" readonly style="border:none; background:transparent; padding:0; font-size:0.84rem; color:#e2e8f0; line-height:1.5;"></textarea>
         </div>
+      </div>
+
+      <!-- Syllabus Sections Overview -->
+      <div class="card">
+        <div style="font-size:1rem; font-weight:800; color:#34d399;">🎓 સિલેબસ વિભાગો (Nursery • Junior KG • Senior KG)</div>
+        <div class="grid-2" id="syllabus-cards"></div>
       </div>
 
       <!-- Checklist Card -->
@@ -665,8 +676,11 @@
       const leftItems = allItems.filter(i => !doneSet.has(i.id));
       const doneTitles = doneItems.length ? doneItems.map(i => i.title).join(', ') : 'None yet';
       const nextTitles = leftItems.slice(0, 5).map(i => i.title).join(', ') || 'All complete!';
+      const pageRule = pages === 'auto'
+        ? 'As many separate A4 pages as naturally needed to cover the topic thoroughly (no fixed 15-page limit — keep it crisp and balanced!)'
+        : `${pages} separate A4 pages (each page wrapped in .page { page-break-after: always; } with a neat colorful border)`;
 
-      return `Create a complete, print-ready A4 HTML workbook (with clean @page { size: A4 portrait; margin: 12mm; } CSS so I can press Ctrl+P -> Save as PDF cleanly) for "Gyan Yatra Digital Kidsbooks".
+      return `Create a complete, print-ready A4 PDF file (with clean @page { size: A4 portrait; margin: 12mm; } layout) for "Gyan Yatra Digital Kidsbooks".
 
 📊 100+ PDF Bundle Status:
 - Total Target: ${allItems.length} PDFs
@@ -678,14 +692,14 @@
 📘 Current PDF to Generate:
 Topic: ${topic}
 Target Age Group: ${level}
-Total Pages: ${pages} separate A4 pages (each page wrapped in .page { page-break-after: always; } with a neat colorful border).
+Total Pages: ${pageRule}
 
 Design & Content Rules:
-1. Kid-friendly, vibrant pastel colors, high-contrast dark text, and large easy-to-read rounded fonts (Comic Neue / Fredoka / Nunito from Google Fonts).
+1. Kid-friendly, vibrant pastel colors, high-contrast dark text, and large easy-to-read rounded fonts (Fredoka / Nunito).
 2. Include clean inline SVG cartoon illustrations on every page (cute smiling animals, fruits, stars, or objects matching the topic).
-3. For tracing exercises, use large dotted/dashed practice letters/numbers with starting dots and clear guide lines.
+3. For tracing exercises, use large dotted/dashed practice letters/numbers with green starting dots and clear guide lines.
 4. Put a neat header on each page ("Page X • ${topic}") with a Name & Date line, and a small footer ("Gyan Yatra Digital Kidsbooks • Printable A4 Edition").
-5. Make every page visually balanced, engaging, and 100% ready for parents & preschool teachers to print.`;
+5. Export directly as a real downloadable A4 .pdf file and link it in the Hub.`;
     }
 
     function updatePromptBox(topic, level, pages) {
@@ -750,21 +764,63 @@ Design & Content Rules:
         return true;
       });
 
+      const sylEl = document.getElementById('syllabus-cards');
+      if (sylEl) {
+        const sections = [
+          { cat: 'Nursery', title: '🌱 Nursery Syllabus (2.5–3.5 Yrs)', color: '#16a34a', desc: 'Lines, Strokes, Big A–Z, Numbers 1–10, Shapes, Colors, Fruits, Animals & Mazes' },
+          { cat: 'Jr.KG', title: '🌿 Junior KG Syllabus (3.5–4.5 Yrs)', color: '#0284c7', desc: 'Small a–z, Phonics, 1–50 Counting, Before/After, Shadow Match, Seasons & Dot-to-Dot' },
+          { cat: 'Sr.KG', title: '🌳 Senior KG Syllabus (4.5–6 Yrs)', color: '#7c3aed', desc: 'Cursive, CVC Words, Sight Words, 51–100, Addition/Subtraction, Clock, Solar System & Puzzles' },
+          { cat: 'Bonus & Coloring', title: '🎁 Flashcards & Coloring Bonus', color: '#db2777', desc: 'A–Z & 1–50 Flashcards, Coloring Books, Origami, Certificates & Reward Stickers' }
+        ];
+        sylEl.innerHTML = sections.map(s => {
+          const items = allItems.filter(i => i.cat === s.cat);
+          const d = items.filter(i => doneSet.has(i.id)).length;
+          return `
+            <div data-jump-cat="${s.cat}" style="background:#0f172a; border:1.5px solid ${s.color}; border-radius:14px; padding:12px; cursor:pointer; display:flex; flex-direction:column; gap:5px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:0.9rem; color:#f8fafc;">${s.title}</strong>
+                <span style="font-size:0.74rem; font-weight:800; background:${s.color}; color:#fff; padding:2px 8px; border-radius:999px;">${d}/${items.length}</span>
+              </div>
+              <div style="font-size:0.76rem; color:#94a3b8; line-height:1.4;">${s.desc}</div>
+            </div>
+          `;
+        }).join('');
+        sylEl.querySelectorAll('[data-jump-cat]').forEach(card => {
+          card.addEventListener('click', () => {
+            filterCat = card.dataset.jumpCat;
+            document.querySelectorAll('#cat-chips .chip').forEach(x => x.classList.toggle('active', x.dataset.cat === filterCat));
+            renderTracker();
+            document.getElementById('pdf-list').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+      }
+
       const listEl = document.getElementById('pdf-list');
       if (!filtered.length) {
         listEl.innerHTML = `<div style="padding:22px; text-align:center; color:#94a3b8;">આ ફિલ્ટરમાં કોઈ PDF નથી.</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map((item, idx) => {
+      const sectionLabels = {
+        'Nursery': '🌱 Nursery Syllabus (Ages 2.5–3.5 Yrs)',
+        'Jr.KG': '🌿 Junior KG Syllabus (Ages 3.5–4.5 Yrs)',
+        'Sr.KG': '🌳 Senior KG Syllabus (Ages 4.5–6 Yrs)',
+        'Bonus & Coloring': '🎁 Flashcards, Coloring & Bonus Books'
+      };
+      let lastCat = '';
+      listEl.innerHTML = filtered.map((item) => {
         const isDone = doneSet.has(item.id);
-        return `
+        const headerHtml = (filterCat === 'All' && item.cat !== lastCat)
+          ? `<div style="font-size:0.86rem; font-weight:800; color:#93c5fd; padding:10px 4px 4px; border-bottom:1px solid #334155; margin-top:6px;">${sectionLabels[item.cat] || item.cat}</div>`
+          : '';
+        lastCat = item.cat;
+        return `${headerHtml}
           <div class="pdf-row ${isDone ? 'done' : ''}">
             <label class="pdf-left" style="margin:0;">
               <input type="checkbox" class="pdf-check" data-id="${item.id}" ${isDone ? 'checked' : ''} />
               <div style="min-width:0;">
                 <div class="pdf-title">${item.title}</div>
-                <div class="pdf-meta">${item.cat} • ${item.pages || 15} A4 Pages</div>
+                <div class="pdf-meta">${item.cat} • ${item.pages || 'Auto'} A4 Pages</div>
               </div>
             </label>
             <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
