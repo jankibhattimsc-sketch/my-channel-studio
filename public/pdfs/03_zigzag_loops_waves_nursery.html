@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zigzag, Loops &amp; Wave Strokes • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid var(--accent, #7c3aed); padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #ede9fe); color: var(--pill-ink, #6d28d9);
+      border: 1.5px solid var(--accent, #7c3aed); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f5f3ff); border: 1.5px solid var(--accent, #7c3aed);
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Zigzag, Loops &amp; Wave Strokes (15 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P (or click the green button) → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const SVG = {
+      cloud: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="0" cy="6" rx="32" ry="17" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="-12" cy="-4" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="8" cy="-7" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <ellipse cx="0" cy="6" rx="30" ry="14" fill="#e0f2fe"/>
+          <circle cx="-8" cy="4" r="2.4" fill="#0f172a"/><circle cx="8" cy="4" r="2.4" fill="#0f172a"/>
+          <path d="M-4 9 Q0 13 4 9" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      flower: (x, y, petal = '#f472b6') => `
+        <g transform="translate(${x},${y})">
+          <line x1="0" y1="0" x2="0" y2="24" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="0" cy="-11" r="8" fill="${petal}"/><circle cx="11" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="7" cy="9" r="8" fill="${petal}"/><circle cx="-7" cy="9" r="8" fill="${petal}"/>
+          <circle cx="-11" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="0" cy="0" r="7.5" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        </g>`,
+      star: (x, y, col = '#facc15') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+          <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      rocket: (x, y, col = '#38bdf8') => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -24 C13 -11 13 9 9 18 L-9 18 C-13 9 -13 -11 0 -24 Z" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <polygon points="-10,7 -18,20 -9,18" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="10,7 18,20 9,18" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="0" cy="-4" r="6.5" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+        </g>`,
+      bee: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="-6" cy="-13" rx="8.5" ry="6.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="6" cy="-13" rx="8.5" ry="6.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="18" ry="13" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="-5" y1="-12" x2="-5" y2="12" stroke="#0f172a" stroke-width="3.5"/>
+          <line x1="3" y1="-12" x2="3" y2="12" stroke="#0f172a" stroke-width="3.5"/>
+          <circle cx="10" cy="-3" r="2" fill="#0f172a"/>
+        </g>`,
+      bunny: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="-6" cy="-18" rx="4.5" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <ellipse cx="6" cy="-18" rx="4.5" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <circle cx="0" cy="0" r="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>
+          <circle cx="-4" cy="-2" r="2" fill="#0f172a"/><circle cx="4" cy="-2" r="2" fill="#0f172a"/>
+          <circle cx="0" cy="3" r="2.2" fill="#ec4899"/>
+        </g>`,
+      carrot: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -15 L-5 -23 M0 -15 L0 -25 M0 -15 L5 -23" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M-10 -14 L10 -14 L0 18 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+        </g>`,
+      car: (x, y, col = '#ef4444') => `
+        <g transform="translate(${x},${y})">
+          <path d="M-22 2 L-14 -11 L9 -11 L18 2 Z" fill="${col}" stroke="#0f172a" stroke-width="2"/>
+          <rect x="-25" y="0" width="50" height="14" rx="5" fill="${col}" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="-13" cy="14" r="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="13" cy="14" r="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+        </g>`,
+      fish: (x, y, col = '#38bdf8') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="-22,0 -33,-10 -33,10" fill="${col}" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="20" ry="13" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="9" cy="-3" r="2.2" fill="#0f172a"/>
+          <path d="M7 4 Q10 6 13 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      balloon: (x, y, col = '#fb7185') => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="0" cy="0" rx="19" ry="23" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <polygon points="-4,23 4,23 0,28" fill="${col}" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="-5" cy="0" r="2" fill="#0f172a"/><circle cx="5" cy="0" r="2" fill="#0f172a"/>
+        </g>`,
+      apple: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -13 Q4 -20 9 -18" fill="none" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="0" cy="2" r="15" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+          <circle cx="-5" cy="-1" r="2" fill="#0f172a"/><circle cx="5" cy="-1" r="2" fill="#0f172a"/>
+          <path d="M-3 4 Q0 7 3 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      heart: (x, y, col = '#f43f5e') => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 15 C-18 4 -20 -13 -8 -13 C-2 -13 0 -7 0 -7 C0 -7 2 -13 8 -13 C20 -13 18 4 0 15 Z" fill="${col}" stroke="#be123c" stroke-width="2"/>
+        </g>`
+    };
+
+    function tracePath(d, sx, sy, color = '#475569') {
+      return `
+        <path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${sx}" cy="${sy}" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+      `;
+    }
+
+    function loopRow(y, col, count = 4) {
+      let d = `M 95 ${y}`;
+      let x = 95;
+      for (let i = 0; i < count; i++) {
+        d += ` C ${x + 55} ${y}, ${x + 65} ${y - 85}, ${x + 40} ${y - 85} C ${x + 15} ${y - 85}, ${x + 25} ${y}, ${x + 115} ${y}`;
+        x += 115;
+      }
+      return tracePath(d, 95, y, col);
+    }
+
+    function downLoopRow(y, col, count = 4) {
+      let d = `M 95 ${y}`;
+      let x = 95;
+      for (let i = 0; i < count; i++) {
+        d += ` C ${x + 55} ${y}, ${x + 65} ${y + 85}, ${x + 40} ${y + 85} C ${x + 15} ${y + 85}, ${x + 25} ${y}, ${x + 115} ${y}`;
+        x += 115;
+      }
+      return tracePath(d, 95, y, col);
+    }
+
+    const THEMES = [
+      { accent: '#7c3aed', pillBg: '#ede9fe', pillInk: '#6d28d9', softBg: '#f5f3ff' },
+      { accent: '#0284c7', pillBg: '#e0f2fe', pillInk: '#0369a1', softBg: '#f0f9ff' },
+      { accent: '#db2777', pillBg: '#fce7f3', pillInk: '#be185d', softBg: '#fdf2f8' },
+      { accent: '#16a34a', pillBg: '#dcfce7', pillInk: '#15803d', softBg: '#f0fdf4' },
+      { accent: '#ea580c', pillBg: '#ffedd5', pillInk: '#c2410c', softBg: '#fff7ed' }
+    ];
+
+    const PAGES = [
+      {
+        title: 'Zigzag Peaks: Rocket Mountain Flight!',
+        inst: 'Start at the green dot and trace the tall zigzag paths to the stars!',
+        svg: () => [140, 340, 540].map((y, i) =>
+          SVG.rocket(55, y) +
+          tracePath(`M 95 ${y + 45} L 175 ${y - 55} L 255 ${y + 45} L 335 ${y - 55} L 415 ${y + 45} L 495 ${y - 55} L 560 ${y + 20}`, 95, y + 45, ['#7c3aed','#0284c7','#ea580c'][i]) +
+          SVG.star(600, y + 10)
+        ).join('')
+      },
+      {
+        title: 'Lightning Zigzags: Clouds to Flowers',
+        inst: 'Trace the vertical zigzag lightning bolts from each cloud down to the flowers!',
+        svg: () => [105, 250, 395, 540].map((x, i) =>
+          SVG.cloud(x, 65) +
+          tracePath(`M ${x} 112 L ${x - 32} 215 L ${x + 32} 315 L ${x - 32} 425 L ${x + 20} 540`, x, 112, ['#0284c7','#db2777','#16a34a','#7c3aed'][i]) +
+          SVG.flower(x + 20, 590, ['#f472b6','#38bdf8','#fbbf24','#a78bfa'][i])
+        ).join('')
+      },
+      {
+        title: 'Shark Teeth Zigzags: Fish Friends',
+        inst: 'Trace the sharp zigzag tracks across the page as the fish swim to the hearts!',
+        svg: () => {
+          const cols = ['#38bdf8','#fb7185','#34d399','#fbbf24'];
+          return [100, 245, 390, 535].map((y, i) =>
+            SVG.fish(62, y, cols[i]) +
+            tracePath(`M 105 ${y} L 155 ${y - 45} L 205 ${y + 45} L 255 ${y - 45} L 305 ${y + 45} L 355 ${y - 45} L 405 ${y + 45} L 455 ${y - 45} L 505 ${y + 45} L 550 ${y}`, 105, y, '#0284c7') +
+            SVG.heart(598, y, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Royal Crowns: Zigzag Peaks',
+        inst: 'Trace the shiny crown zigzags and color the cute stars!',
+        svg: () => [200, 490].map((y, i) => `
+          <line x1="90" y1="${y + 70}" x2="560" y2="${y + 70}" stroke="#eab308" stroke-width="6" stroke-linecap="round"/>
+          ${tracePath(`M 90 ${y + 65} L 135 ${y - 75} L 210 ${y + 15} L 325 ${y - 95} L 440 ${y + 15} L 515 ${y - 75} L 560 ${y + 65}`, 90, y + 65, ['#ea580c','#7c3aed'][i])}
+          ${SVG.star(325, y - 125)}
+        `).join('')
+      },
+      {
+        title: 'Zigzag Mastery: 4 Practice Rows',
+        inst: 'Trace each neat zigzag row slowly from the green dot to the end!',
+        svg: () => [95, 240, 385, 530].map((y, i) =>
+          tracePath(`M 65 ${y + 35} L 130 ${y - 35} L 195 ${y + 35} L 260 ${y - 35} L 325 ${y + 35} L 390 ${y - 35} L 455 ${y + 35} L 520 ${y - 35} L 585 ${y + 35}`, 65, y + 35, ['#16a34a','#db2777','#0284c7','#7c3aed'][i])
+        ).join('')
+      },
+      {
+        title: 'Upward Loops: Busy Bees Flying!',
+        inst: 'Start at the green dot and trace the fun loop-de-loops to the flowers!',
+        svg: () => [145, 345, 545].map((y, i) =>
+          SVG.bee(52, y - 10) + loopRow(y, ['#d97706','#db2777','#0284c7'][i], 4) + SVG.flower(600, y, ['#f472b6','#38bdf8','#34d399'][i])
+        ).join('')
+      },
+      {
+        title: 'Downward Loops: Bunny Hops!',
+        inst: 'Trace the upside-down loops so each cute bunny reaches its carrot!',
+        svg: () => [105, 305, 505].map((y, i) =>
+          SVG.bunny(50, y) + downLoopRow(y, ['#db2777','#7c3aed','#16a34a'][i], 4) + SVG.carrot(600, y)
+        ).join('')
+      },
+      {
+        title: 'Sweet Spirals: Swirl & Trace!',
+        inst: 'Start at the green dot in the middle and trace around the big spiral!',
+        svg: () => [
+          [175, 165, '#db2777'], [475, 165, '#0284c7'],
+          [175, 465, '#16a34a'], [475, 465, '#7c3aed']
+        ].map(([cx, cy, col]) =>
+          tracePath(`M ${cx} ${cy} C ${cx + 22} ${cy - 22}, ${cx + 22} ${cy + 22}, ${cx} ${cy + 26} C ${cx - 42} ${cy + 26}, ${cx - 42} ${cy - 46}, ${cx} ${cy - 46} C ${cx + 64} ${cy - 46}, ${cx + 64} ${cy + 68}, ${cx} ${cy + 68} C ${cx - 88} ${cy + 68}, ${cx - 88} ${cy - 90}, ${cx} ${cy - 90}`, cx, cy, col)
+        ).join('')
+      },
+      {
+        title: 'Roller Coaster Loops: Zoom Cars!',
+        inst: 'Drive the toy cars through the roller coaster loops to the finish stars!',
+        svg: () => {
+          const cols = ['#ef4444','#3b82f6','#10b981'];
+          return [155, 355, 555].map((y, i) =>
+            SVG.car(55, y - 6, cols[i]) + loopRow(y, cols[i], 4) + SVG.star(600, y)
+          ).join('');
+        }
+      },
+      {
+        title: 'Ocean Waves (~): Swimming Fish',
+        inst: 'Trace the smooth rolling ocean waves from left to right!',
+        svg: () => {
+          const cols = ['#38bdf8','#fb7185','#34d399','#a78bfa'];
+          return [100, 245, 390, 535].map((y, i) =>
+            SVG.fish(65, y, cols[i]) +
+            tracePath(`M 110 ${y} Q 170 ${y - 55} 230 ${y} T 350 ${y} T 470 ${y} T 565 ${y}`, 110, y, '#0284c7') +
+            SVG.star(605, y, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Tall Rolling Hills: Apples & Stars',
+        inst: 'Trace the big up-and-down curved hills smoothly without lifting your pencil!',
+        svg: () => [145, 345, 545].map((y, i) =>
+          SVG.apple(52, y) +
+          tracePath(`M 95 ${y} Q 175 ${y - 95} 255 ${y} T 415 ${y} T 560 ${y}`, 95, y, ['#16a34a','#ea580c','#7c3aed'][i]) +
+          SVG.star(602, y)
+        ).join('')
+      },
+      {
+        title: 'Wavy Balloon Ribbons: Float Up!',
+        inst: 'Trace the long wavy ribbons hanging down from each smiling balloon!',
+        svg: () => {
+          const cols = ['#fb7185','#38bdf8','#facc15','#a78bfa','#34d399'];
+          return [95, 210, 325, 440, 555].map((x, i) =>
+            SVG.balloon(x, 65, cols[i]) +
+            tracePath(`M ${x} 108 Q ${x - 32} 185 ${x} 260 T ${x} 415 T ${x} 555`, x, 108, '#db2777') +
+            SVG.heart(x, 595, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Bouncy Scallop Waves: Garden Hop!',
+        inst: 'Trace every bouncy curved wave from the flower to the star!',
+        svg: () => [110, 260, 410, 560].map((y, i) =>
+          SVG.flower(52, y, ['#f472b6','#38bdf8','#fbbf24','#a78bfa'][i]) +
+          tracePath(`M 95 ${y} Q 150 ${y - 68} 205 ${y} Q 260 ${y - 68} 315 ${y} Q 370 ${y - 68} 425 ${y} Q 480 ${y - 68} 545 ${y}`, 95, y, ['#db2777','#0284c7','#16a34a','#7c3aed'][i]) +
+          SVG.star(598, y)
+        ).join('')
+      },
+      {
+        title: 'Mix Trio: Zigzag + Loops + Waves!',
+        inst: 'Trace one Zigzag row, one Loop row, and one Wave row cleanly!',
+        svg: () => `
+          ${SVG.rocket(55, 115, '#38bdf8')}
+          ${tracePath('M 95 145 L 175 65 L 255 145 L 335 65 L 415 145 L 495 65 L 560 125', 95, 145, '#7c3aed')}
+          ${SVG.star(600, 115)}
+
+          ${SVG.bee(52, 335)}
+          ${loopRow(345, '#db2777', 4)}
+          ${SVG.flower(600, 345)}
+
+          ${SVG.fish(65, 535, '#34d399')}
+          ${tracePath('M 110 535 Q 170 475 230 535 T 350 535 T 470 535 T 565 535', 110, 535, '#0284c7')}
+          ${SVG.heart(602, 535)}
+        `
+      },
+      {
+        title: 'Super Star Finale: Stroke Champion!',
+        inst: 'Trace the final celebration strokes around the Super Star Medal!',
+        svg: () => `
+          <g transform="translate(325,118)">
+            <circle cx="0" cy="0" r="96" fill="#fef9c3" stroke="#f59e0b" stroke-width="5"/>
+            <circle cx="0" cy="0" r="84" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+            <g transform="translate(0,-14) scale(2.1)">
+              <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+              <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+              <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <rect x="-92" y="42" width="184" height="32" rx="16" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="0" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="19" font-weight="700" fill="#ffffff">SUPER TRACER!</text>
+          </g>
+          ${SVG.star(115, 75, '#38bdf8')} ${SVG.star(535, 75, '#f472b6')}
+          ${SVG.star(85, 165, '#34d399')} ${SVG.star(565, 165, '#a78bfa')}
+          ${tracePath('M 80 330 L 180 265 L 280 330 L 380 265 L 480 330 L 570 265', 80, 330, '#7c3aed')}
+          ${tracePath('M 80 465 Q 160 400 240 465 T 400 465 T 565 465', 80, 465, '#0284c7')}
+          ${SVG.heart(325, 585, '#f43f5e')}
+        `
+      }
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Zigzag, Loops &amp; Wave Strokes</span>
+              <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          <div class="task-banner">
+            <div>
+              <div class="task-title">${p.title}</div>
+              <div class="task-inst">${p.inst}</div>
+            </div>
+            <div class="legend">● Start Here</div>
+          </div>
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
