@@ -328,6 +328,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button id="btn-gen-prompt" type="button" class="btn btn-amber">⚡ નવો Prompt બનાવો</button>
+          <button id="btn-next-prompt" type="button" class="btn btn-blue">🚀 બાકી રહેલી આગામી PDF નો Prompt</button>
           <button id="btn-copy-prompt" type="button" class="btn btn-green">📋 Prompt કોપી કરો</button>
           <span id="copy-msg" style="font-size:0.84rem; color:#34d399; font-weight:700; align-self:center;"></span>
         </div>
@@ -658,8 +659,23 @@
     let filterCat = 'All';
 
     function buildPrompt(topic, level, pages) {
+      const allItems = [...BASE_PDFS, ...(trackerState.customItems || [])];
+      const doneSet = new Set(trackerState.doneIds || []);
+      const doneItems = allItems.filter(i => doneSet.has(i.id));
+      const leftItems = allItems.filter(i => !doneSet.has(i.id));
+      const doneTitles = doneItems.length ? doneItems.map(i => i.title).join(', ') : 'None yet';
+      const nextTitles = leftItems.slice(0, 5).map(i => i.title).join(', ') || 'All complete!';
+
       return `Create a complete, print-ready A4 HTML workbook (with clean @page { size: A4 portrait; margin: 12mm; } CSS so I can press Ctrl+P -> Save as PDF cleanly) for "Gyan Yatra Digital Kidsbooks".
 
+📊 100+ PDF Bundle Status:
+- Total Target: ${allItems.length} PDFs
+- Created (Done): ${doneItems.length} PDFs
+- Remaining: ${leftItems.length} PDFs
+- Already Created (Do NOT repeat): ${doneTitles}
+- Next Remaining in Queue: ${nextTitles}
+
+📘 Current PDF to Generate:
 Topic: ${topic}
 Target Age Group: ${level}
 Total Pages: ${pages} separate A4 pages (each page wrapped in .page { page-break-after: always; } with a neat colorful border).
@@ -722,6 +738,7 @@ Design & Content Rules:
       document.getElementById('stat-left').textContent = leftCount;
       document.getElementById('stat-pct').textContent = `${pct}%`;
       document.getElementById('prog-fill').style.width = `${pct}%`;
+      updatePromptBox();
 
       const q = (document.getElementById('pdf-search').value || '').toLowerCase().trim();
       const filtered = allItems.filter((item) => {
@@ -800,6 +817,20 @@ Design & Content Rules:
     }
 
     document.getElementById('btn-gen-prompt').addEventListener('click', () => updatePromptBox());
+    document.getElementById('btn-next-prompt').addEventListener('click', () => {
+      const allItems = [...BASE_PDFS, ...(trackerState.customItems || [])];
+      const doneSet = new Set(trackerState.doneIds || []);
+      const next = allItems.find(i => !doneSet.has(i.id));
+      if (!next) {
+        document.getElementById('copy-msg').textContent = '🎉 બધી 100+ PDF બની ગઈ છે!';
+        return;
+      }
+      updatePromptBox(next.title, next.cat === 'Bonus & Coloring' ? 'Preschool' : next.cat, next.pages || 15);
+      navigator.clipboard?.writeText(document.getElementById('prompt-output').value);
+      const msg = document.getElementById('copy-msg');
+      msg.textContent = `✅ બાકી રહેલી આગામી PDF "${next.title}" નો Prompt કોપી થઈ ગયો!`;
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    });
     document.getElementById('btn-copy-prompt').addEventListener('click', () => {
       updatePromptBox();
       navigator.clipboard?.writeText(document.getElementById('prompt-output').value);
