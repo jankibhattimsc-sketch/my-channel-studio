@@ -320,11 +320,20 @@
         title: 'Super Star Finale: You Did It!',
         inst: 'Trace the final slanted & curved celebration lines around the Super Star!',
         svg: () => `
-          <g transform="translate(325,135)">
-            <circle cx="0" cy="0" r="88" fill="#fef9c3" stroke="#eab308" stroke-width="5"/>
-            ${SVG.star(0, -10, '#facc15')}
-            <text x="0" y="48" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="25" font-weight="700" fill="#b45309">AWESOME WORK!</text>
+          <g transform="translate(325,118)">
+            <circle cx="0" cy="0" r="96" fill="#fef9c3" stroke="#f59e0b" stroke-width="5"/>
+            <circle cx="0" cy="0" r="84" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+            <g transform="translate(0,-14) scale(2.1)">
+              <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+              <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+              <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <rect x="-98" y="42" width="196" height="32" rx="16" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="0" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="19" font-weight="700" fill="#ffffff">AWESOME WORK!</text>
           </g>
+          ${SVG.star(115, 75, '#38bdf8')} ${SVG.star(535, 75, '#f472b6')}
+          ${SVG.star(85, 165, '#34d399')} ${SVG.star(565, 165, '#a78bfa')}
           ${tracePath('M 85 290 L 225 430 L 325 310 L 425 430 L 565 290', 85, 290, '#7c3aed')}
           ${tracePath('M 105 495 C 215 625, 435 625, 545 495', 105, 495, '#db2777')}
           ${SVG.heart(325, 595, '#f43f5e')}
