@@ -249,6 +249,34 @@ app.post('/api/whatsapp-page-config', (req, res) => {
   }
 });
 
+// 100+ Kids PDF Tracker Persistence (Created vs Remaining + Custom PDFs)
+const PDF_TRACKER_FILE = path.join(__dirname, '..', 'data', 'pdf_tracker.json');
+app.get('/api/pdf-tracker', (req, res) => {
+  try {
+    if (fs.existsSync(PDF_TRACKER_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(PDF_TRACKER_FILE, 'utf8'));
+      return res.json({ success: true, state: saved });
+    }
+  } catch (_) {}
+  res.json({ success: true, state: { doneIds: [], customItems: [] } });
+});
+app.post('/api/pdf-tracker', (req, res) => {
+  try {
+    const body = req.body || {};
+    const state = {
+      doneIds: Array.isArray(body.doneIds) ? body.doneIds.map(String) : [],
+      customItems: Array.isArray(body.customItems) ? body.customItems.slice(0, 100) : [],
+      updatedAt: new Date().toISOString()
+    };
+    const dir = path.dirname(PDF_TRACKER_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(PDF_TRACKER_FILE, JSON.stringify(state, null, 2), 'utf8');
+    res.json({ success: true, state });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Direct APK Download Route for Mobile (mounted before static so headers always apply)
 app.get(['/download-apk', '/app', '/gyan-yatra-studio.apk', '/gyan_yatra_studio.apk'], (req, res) => {
   const apkPath = path.join(__dirname, '..', 'public', 'gyan-yatra-studio.apk');
