@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standing &amp; Sleeping Lines Tracing • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3, .title-font { font-family: 'Fredoka', sans-serif; }
+
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
+    }
+
+    .workbook {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 10px 40px;
+    }
+
+    .page {
+      width: 186mm;
+      height: 273mm;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 3px solid var(--accent, #38bdf8);
+      padding: 10mm 11mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 8px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .page-badge {
+      background: var(--pill-bg, #e0f2fe);
+      color: var(--pill-ink, #0369a1);
+      border: 1.5px solid var(--accent, #38bdf8);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #475569;
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+    .name-date-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .line-blank {
+      display: inline-block;
+      border-bottom: 1.8px solid #94a3b8;
+      width: 68%;
+      height: 14px;
+      vertical-align: bottom;
+    }
+
+    .task-banner {
+      background: var(--soft-bg, #f0f9ff);
+      border: 1.5px solid var(--accent, #38bdf8);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 8px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .task-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.32rem;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .task-inst {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .canvas-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      padding: 6px;
+      margin: 4px 0;
+    }
+    .canvas-area svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1;
+      padding-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page {
+        width: 100%;
+        height: 273mm;
+        box-shadow: none;
+        border-radius: 12px;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Standing &amp; Sleeping Lines Tracing (15 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P (or click the green button) → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    // Reusable cute SVG illustrations
+    const SVG = {
+      cloud: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="0" cy="6" rx="34" ry="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="-14" cy="-4" r="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="8" cy="-8" r="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <ellipse cx="0" cy="6" rx="32" ry="15" fill="#e0f2fe"/>
+          <circle cx="-9" cy="4" r="2.5" fill="#0f172a"/>
+          <circle cx="9" cy="4" r="2.5" fill="#0f172a"/>
+          <path d="M-5 10 Q0 15 5 10" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      flower: (x, y, petal = '#f472b6') => `
+        <g transform="translate(${x},${y})">
+          <line x1="0" y1="0" x2="0" y2="26" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="0" cy="-12" r="8" fill="${petal}"/>
+          <circle cx="12" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="8" cy="10" r="8" fill="${petal}"/>
+          <circle cx="-8" cy="10" r="8" fill="${petal}"/>
+          <circle cx="-12" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        </g>`,
+      apple: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -14 Q4 -22 10 -20" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="7" cy="-19" rx="6" ry="3.5" fill="#22c55e" transform="rotate(-20 7 -19)"/>
+          <circle cx="0" cy="2" r="17" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+          <circle cx="-6" cy="-1" r="2.2" fill="#0f172a"/>
+          <circle cx="6" cy="-1" r="2.2" fill="#0f172a"/>
+          <path d="M-4 5 Q0 9 4 5" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      basket: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M-24 -6 L24 -6 L18 18 L-18 18 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="-27" y="-12" width="54" height="8" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+          <line x1="-10" y1="-4" x2="-8" y2="16" stroke="#b45309" stroke-width="2"/>
+          <line x1="0" y1="-4" x2="0" y2="16" stroke="#b45309" stroke-width="2"/>
+          <line x1="10" y1="-4" x2="8" y2="16" stroke="#b45309" stroke-width="2"/>
+        </g>`,
+      balloon: (x, y, col = '#fb7185') => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="0" cy="0" rx="20" ry="24" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <polygon points="-4,24 4,24 0,30" fill="${col}" stroke="#0f172a" stroke-width="1.5"/>
+          <ellipse cx="-6" cy="-8" rx="4" ry="7" fill="rgba(255,255,255,0.45)" transform="rotate(-18 -6 -8)"/>
+          <circle cx="-5" cy="0" r="2" fill="#0f172a"/>
+          <circle cx="5" cy="0" r="2" fill="#0f172a"/>
+          <path d="M-3 6 Q0 9 3 6" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      rocket: (x, y, col = '#38bdf8') => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -26 C14 -12 14 10 10 20 L-10 20 C-14 10 -14 -12 0 -26 Z" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <polygon points="-11,8 -20,22 -10,20" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="11,8 20,22 10,20" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="0" cy="-4" r="7" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="-6,20 6,20 0,31" fill="#facc15"/>
+        </g>`,
+      star: (x, y, col = '#facc15') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,-20 6,-6 21,-6 9,3 14,18 0,9 -14,18 -9,3 -21,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/>
+          <circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+          <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      bee: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="-6" cy="-14" rx="9" ry="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="6" cy="-14" rx="9" ry="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="20" ry="14" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="-6" y1="-13" x2="-6" y2="13" stroke="#0f172a" stroke-width="4"/>
+          <line x1="3" y1="-13" x2="3" y2="13" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="12" cy="-3" r="2.2" fill="#0f172a"/>
+          <path d="M10 3 Q13 6 16 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      car: (x, y, col = '#ef4444') => `
+        <g transform="translate(${x},${y})">
+          <path d="M-24 2 L-16 -12 L10 -12 L20 2 Z" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <rect x="-28" y="0" width="56" height="15" rx="6" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <rect x="-12" y="-9" width="20" height="9" rx="2" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="-15" cy="16" r="7" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="15" cy="16" r="7" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="-15" cy="16" r="2.5" fill="#e2e8f0"/>
+          <circle cx="15" cy="16" r="2.5" fill="#e2e8f0"/>
+        </g>`,
+      bunny: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="-7" cy="-20" rx="5" ry="13" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <ellipse cx="7" cy="-20" rx="5" ry="13" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <circle cx="0" cy="0" r="16" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>
+          <circle cx="-5" cy="-2" r="2.2" fill="#0f172a"/>
+          <circle cx="5" cy="-2" r="2.2" fill="#0f172a"/>
+          <circle cx="0" cy="3" r="2.5" fill="#ec4899"/>
+          <path d="M-4 7 Q0 10 4 7" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      carrot: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -18 L-6 -26 M0 -18 L0 -28 M0 -18 L6 -26" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-11 -16 L11 -16 L0 20 Z" fill="#f97316" stroke="#c2410c" stroke-width="2.2"/>
+        </g>`,
+      fish: (x, y, col = '#38bdf8') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="-24,0 -36,-11 -36,11" fill="${col}" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="22" ry="14" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="10" cy="-3" r="2.5" fill="#0f172a"/>
+          <path d="M8 4 Q12 7 15 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      heart: (x, y, col = '#f43f5e') => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 16 C-20 4 -22 -14 -9 -14 C-3 -14 0 -8 0 -8 C0 -8 3 -14 9 -14 C22 -14 20 4 0 16 Z" fill="${col}" stroke="#be123c" stroke-width="2.2"/>
+        </g>`
+    };
+
+    function vTrace(x, y1, y2, color = '#475569') {
+      return `
+        <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+        <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <circle cx="${x}" cy="${y1}" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="${x}" y="${y1 - 14}" text-anchor="middle" font-size="16" font-weight="800" fill="#16a34a">↓</text>
+      `;
+    }
+
+    function hTrace(x1, x2, y, color = '#475569') {
+      return `
+        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <circle cx="${x1}" cy="${y}" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="${x1 - 18}" y="${y + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#16a34a">→</text>
+      `;
+    }
+
+    const THEMES = [
+      { accent: '#0284c7', pillBg: '#e0f2fe', pillInk: '#0369a1', softBg: '#f0f9ff' },
+      { accent: '#16a34a', pillBg: '#dcfce7', pillInk: '#15803d', softBg: '#f0fdf4' },
+      { accent: '#db2777', pillBg: '#fce7f3', pillInk: '#be185d', softBg: '#fdf2f8' },
+      { accent: '#ea580c', pillBg: '#ffedd5', pillInk: '#c2410c', softBg: '#fff7ed' },
+      { accent: '#7c3aed', pillBg: '#ede9fe', pillInk: '#6d28d9', softBg: '#f5f3ff' }
+    ];
+
+    const PAGES = [
+      {
+        title: 'Standing Lines: Raindrops Falling!',
+        inst: 'Start at the green dot and trace straight DOWN to help the rain reach the flowers.',
+        svg: () => [95, 210, 325, 440, 555].map((x, i) =>
+          SVG.cloud(x, 68) + vTrace(x, 122, 540, '#0284c7') + SVG.flower(x, 590, ['#f472b6','#fbbf24','#a78bfa','#fb7185','#34d399'][i])
+        ).join('')
+      },
+      {
+        title: 'Standing Lines: Sweet Apples to Basket',
+        inst: 'Trace each standing line from the smiling apple straight down into the basket.',
+        svg: () => [100, 212, 325, 438, 550].map((x) =>
+          SVG.apple(x, 68) + vTrace(x, 118, 545, '#dc2626') + SVG.basket(x, 596)
+        ).join('')
+      },
+      {
+        title: 'Standing Lines: Colorful Party Balloons',
+        inst: 'Trace the straight balloon strings from top to bottom cleanly!',
+        svg: () => {
+          const cols = ['#fb7185','#38bdf8','#facc15','#a78bfa','#34d399'];
+          return [95, 210, 325, 440, 555].map((x, i) =>
+            SVG.balloon(x, 66, cols[i]) + vTrace(x, 122, 565, '#db2777') + SVG.star(x, 605, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Standing Lines: Space Rocket Launch!',
+        inst: 'Help each space rocket fly straight along the dotted standing line to the star!',
+        svg: () => {
+          const cols = ['#38bdf8','#f472b6','#a78bfa','#34d399','#fb923c'];
+          return [95, 210, 325, 440, 555].map((x, i) =>
+            SVG.rocket(x, 68, cols[i]) + vTrace(x, 126, 545, '#7c3aed') + SVG.star(x, 595)
+          ).join('');
+        }
+      },
+      {
+        title: 'Standing Lines: Guided Practice Rows',
+        inst: 'Trace all 10 neat standing lines slowly with your favorite crayon or pencil!',
+        svg: () => {
+          let out = '';
+          [85, 190, 295, 400, 505].forEach((x, i) => {
+            out += SVG.star(x + 30, 52, '#facc15');
+            out += vTrace(x, 105, 345, '#059669');
+            out += vTrace(x + 60, 105, 345, '#0284c7');
+            out += vTrace(x, 395, 610, '#db2777');
+            out += vTrace(x + 60, 395, 610, '#ea580c');
+          });
+          return out;
+        }
+      },
+      {
+        title: 'Sleeping Lines: Busy Bees to Flowers',
+        inst: 'Start at the green dot and trace straight ACROSS to help the bee reach the flower.',
+        svg: () => [90, 215, 340, 465, 590].map((y, i) =>
+          SVG.bee(62, y) + hTrace(116, 548, y, '#d97706') + SVG.flower(598, y, ['#f472b6','#38bdf8','#a78bfa','#fb7185','#34d399'][i])
+        ).join('')
+      },
+      {
+        title: 'Sleeping Lines: Cars on the Road',
+        inst: 'Drive each colorful car straight across the sleeping dotted road to the star!',
+        svg: () => {
+          const cols = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
+          return [90, 215, 340, 465, 590].map((y, i) =>
+            SVG.car(64, y - 4, cols[i]) + hTrace(122, 546, y, '#334155') + SVG.star(596, y)
+          ).join('');
+        }
+      },
+      {
+        title: 'Sleeping Lines: Hungry Bunnies & Carrots',
+        inst: 'Help every cute bunny hop across the sleeping line to eat its yummy carrot!',
+        svg: () => [95, 220, 345, 470, 595].map((y) =>
+          SVG.bunny(60, y) + hTrace(112, 548, y, '#db2777') + SVG.carrot(598, y)
+        ).join('')
+      },
+      {
+        title: 'Sleeping Lines: Swimming Fish Friends',
+        inst: 'Trace the sleeping lines from left to right as the little fish swim to the hearts!',
+        svg: () => {
+          const cols = ['#38bdf8','#fb7185','#34d399','#fbbf24','#a78bfa'];
+          return [90, 215, 340, 465, 590].map((y, i) =>
+            SVG.fish(70, y, cols[i]) + hTrace(124, 548, y, '#0284c7') + SVG.heart(598, y, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Sleeping Lines: Extra Practice Bars',
+        inst: 'Trace each long sleeping line carefully from the green dot to the arrow side.',
+        svg: () => [75, 165, 255, 345, 435, 525, 610].map((y, i) =>
+          hTrace(65, 595, y, ['#0284c7','#16a34a','#db2777','#ea580c','#7c3aed','#0284c7','#16a34a'][i])
+        ).join('')
+      },
+      {
+        title: 'Mix Practice: Build the Cute House!',
+        inst: 'Trace the standing walls and sleeping floors to finish both houses!',
+        svg: () => `
+          <g transform="translate(55,40)">
+            <polygon points="110,10 10,95 210,95" fill="#fca5a5" stroke="#dc2626" stroke-width="4"/>
+            ${vTrace(35, 105, 285, '#0284c7')}
+            ${vTrace(185, 105, 285, '#0284c7')}
+            ${hTrace(35, 185, 285, '#16a34a')}
+            ${hTrace(35, 185, 105, '#16a34a')}
+            <rect x="88" y="185" width="44" height="90" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="3" stroke-dasharray="7 6"/>
+          </g>
+          <g transform="translate(365,40)">
+            <polygon points="110,10 10,95 210,95" fill="#93c5fd" stroke="#2563eb" stroke-width="4"/>
+            ${vTrace(35, 105, 285, '#7c3aed')}
+            ${vTrace(185, 105, 285, '#7c3aed')}
+            ${hTrace(35, 185, 285, '#db2777')}
+            ${hTrace(35, 185, 105, '#db2777')}
+            <rect x="88" y="185" width="44" height="90" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 6"/>
+          </g>
+          <g transform="translate(0,375)">
+            ${hTrace(65, 585, 45, '#0284c7')}
+            ${hTrace(65, 585, 125, '#16a34a')}
+            ${hTrace(65, 585, 205, '#ea580c')}
+          </g>
+        `
+      },
+      {
+        title: 'Mix Practice: Climb the Tall Ladder!',
+        inst: 'Trace the 2 standing rails and all the sleeping ladder steps to reach the stars!',
+        svg: () => `
+          ${SVG.star(210, 48)}
+          ${SVG.star(440, 48)}
+          ${vTrace(210, 95, 600, '#0284c7')}
+          ${vTrace(440, 95, 600, '#0284c7')}
+          ${[150, 235, 320, 405, 490, 575].map(y => hTrace(222, 428, y, '#ea580c')).join('')}
+        `
+      },
+      {
+        title: 'Mix Practice: Plus (+) & Gift Boxes',
+        inst: 'Trace every standing and sleeping line to make big Plus signs and Gift Boxes!',
+        svg: () => `
+          ${[160, 490].map(cx => `
+            ${vTrace(cx, 60, 250, '#16a34a')}
+            ${hTrace(cx - 95, cx + 95, 155, '#db2777')}
+          `).join('')}
+          ${[95, 385].map(bx => `
+            <rect x="${bx}" y="340" width="170" height="170" rx="12" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+            ${vTrace(bx + 85, 345, 505, '#2563eb')}
+            ${hTrace(bx + 10, bx + 160, 425, '#ef4444')}
+          `).join('')}
+          ${SVG.star(325, 595)}
+        `
+      },
+      {
+        title: 'Mix Practice: Grid & Window Frames',
+        inst: 'Trace inside each big window frame using neat standing and sleeping lines!',
+        svg: () => [
+          [75, 55, '#0284c7'], [355, 55, '#db2777'],
+          [75, 355, '#16a34a'], [355, 355, '#7c3aed']
+        ].map(([x, y, col]) => `
+          <rect x="${x}" y="${y}" width="220" height="220" rx="16" fill="#f8fafc" stroke="${col}" stroke-width="4"/>
+          ${vTrace(x + 110, y + 18, y + 202, col)}
+          ${hTrace(x + 18, x + 202, y + 110, col)}
+        `).join('')
+      },
+      {
+        title: 'Super Star Finale: Great Job!',
+        inst: 'Trace the final celebration lines and color the big Star Trophy!',
+        svg: () => `
+          <g transform="translate(325,130)">
+            <circle cx="0" cy="0" r="88" fill="#fef9c3" stroke="#eab308" stroke-width="5"/>
+            ${SVG.star(0, -10, '#facc15')}
+            <text x="0" y="48" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="#b45309">SUPER STAR!</text>
+          </g>
+          ${vTrace(120, 275, 585, '#0284c7')}
+          ${vTrace(530, 275, 585, '#0284c7')}
+          ${hTrace(145, 505, 330, '#16a34a')}
+          ${hTrace(145, 505, 430, '#db2777')}
+          ${hTrace(145, 505, 530, '#ea580c')}
+          ${SVG.heart(325, 600, '#f43f5e')}
+        `
+      }
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Standing &amp; Sleeping Lines Tracing</span>
+              <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+
+          <div class="task-banner">
+            <div>
+              <div class="task-title">${p.title}</div>
+              <div class="task-inst">${p.inst}</div>
+            </div>
+            <div class="legend">● Start Here</div>
+          </div>
+
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">
+              ${p.svg()}
+            </svg>
+          </div>
+
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
