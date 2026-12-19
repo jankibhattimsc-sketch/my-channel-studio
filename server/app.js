@@ -187,7 +187,8 @@ const DEFAULT_WHATSAPP_PAGE = {
     { title: '1–50 Counting & Math', subtitle: 'Visual Numbers & Sums', imageUrl: '/images/kids_samples/promo_counting_math.jpg' },
     { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '/images/kids_samples/promo_creative_coloring.jpg' },
     { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '/images/kids_samples/promo_az_flashcards.jpg' }
-  ]
+  ],
+  books: []
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
   try {
@@ -210,7 +211,8 @@ app.get('/api/whatsapp-page-config', (req, res) => {
           memberCountText: (!saved.memberCountText || hasGujarati(saved.memberCountText)) ? DEFAULT_WHATSAPP_PAGE.memberCountText : saved.memberCountText,
           topBannerUrl: saved.topBannerUrl || DEFAULT_WHATSAPP_PAGE.topBannerUrl,
           heroImageUrl: saved.heroImageUrl || DEFAULT_WHATSAPP_PAGE.heroImageUrl,
-          samples: mergedSamples
+          samples: mergedSamples,
+          books: Array.isArray(saved.books) ? saved.books : []
         }
       });
     }
@@ -227,6 +229,18 @@ app.post('/api/whatsapp-page-config', (req, res) => {
           imageUrl: String(s?.imageUrl || '').trim()
         }))
       : DEFAULT_WHATSAPP_PAGE.samples;
+    const books = Array.isArray(body.books)
+      ? body.books.slice(0, 30).map((b, idx) => ({
+          id: String(b?.id || `bk_${idx + 1}`).trim(),
+          title: String(b?.title || 'Kids Workbook').trim(),
+          coverTitle: String(b?.coverTitle || b?.title || 'Kids Workbook').trim(),
+          cat: String(b?.cat || 'Nursery').trim(),
+          pages: Number(b?.pages) || 15,
+          emoji: String(b?.emoji || '📘').trim(),
+          url: String(b?.url || '').trim(),
+          coverUrl: String(b?.coverUrl || '').trim()
+        }))
+      : [];
     const config = {
       channelName: String(body.channelName || DEFAULT_WHATSAPP_PAGE.channelName).trim(),
       headline: String(body.headline || DEFAULT_WHATSAPP_PAGE.headline).trim(),
@@ -238,6 +252,7 @@ app.post('/api/whatsapp-page-config', (req, res) => {
       topBannerUrl: String(body.topBannerUrl || '').trim(),
       heroImageUrl: String(body.heroImageUrl || '').trim(),
       samples,
+      books,
       updatedAt: new Date().toISOString()
     };
     const dir = path.dirname(WHATSAPP_PAGE_FILE);

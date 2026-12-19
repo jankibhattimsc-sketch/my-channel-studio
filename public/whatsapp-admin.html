@@ -272,7 +272,10 @@
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
           <div style="font-size:1.05rem; font-weight:800; color:#fbbf24;">📚 ₹51 Mega Bundle — 18 Complete Books Tracker</div>
-          <span id="tracker-save-msg" style="font-size:0.8rem; color:#34d399; font-weight:700;"></span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-push-all-ready" type="button" class="btn btn-green" style="padding:7px 13px; font-size:0.8rem;">🚀 બધી તૈયાર PDF પેજમાં મોકલો</button>
+            <span id="tracker-save-msg" style="font-size:0.8rem; color:#34d399; font-weight:700;"></span>
+          </div>
         </div>
 
         <div class="grid-3">
@@ -543,7 +546,8 @@
         metaPixelId: document.getElementById('in-pixel').value,
         topBannerUrl: cfg.topBannerUrl || '',
         heroImageUrl: cfg.heroImageUrl || '',
-        samples: cfg.samples || []
+        samples: cfg.samples || [],
+        books: cfg.books || []
       };
       const res = await fetch('/api/whatsapp-page-config', {
         method: 'POST',
@@ -559,29 +563,69 @@
 
     // ── 3. ₹51 MEGA BUNDLE (18 COMPLETE BOOKS) TRACKER, COVER & PROMPT GENERATOR ──
     const BASE_PDFS = [
-      // Folder 1: Nursery (6 Books — 4 Already Ready!)
-      ['n1','Standing & Sleeping Lines Tracing','Nursery',15,'/pdfs/01_standing_sleeping_lines_nursery.pdf'],
-      ['n2','Slanting & Curved Lines Practice','Nursery',15,'/pdfs/02_slanting_curved_lines_nursery.pdf'],
-      ['n3','Zigzag, Loops & Wave Strokes','Nursery',15,'/pdfs/03_zigzag_loops_waves_nursery.pdf'],
-      ['n4','Big Capital Letters A to F Tracing','Nursery',15,'/pdfs/04_capital_a_to_f_tracing_nursery.pdf'],
-      ['n5','Big Capital Letters G to Z Tracing','Nursery',22,'/pdfs/05_capital_g_to_z_tracing_nursery.pdf'],
-      ['n6','Numbers 1–10, Shapes, Colors & Opposites','Nursery',20,'/pdfs/06_numbers_shapes_colors_opposites_nursery.pdf'],
+      // Folder 1: Nursery (6 Books — All Ready!)
+      ['n1','Standing & Sleeping Lines Tracing','Nursery',15,'/pdfs/01_standing_sleeping_lines_nursery.pdf','✏️'],
+      ['n2','Slanting & Curved Lines Practice','Nursery',15,'/pdfs/02_slanting_curved_lines_nursery.pdf','🌈'],
+      ['n3','Zigzag, Loops & Wave Strokes','Nursery',15,'/pdfs/03_zigzag_loops_waves_nursery.pdf','🌊'],
+      ['n4','Big Capital Letters A to F Tracing','Nursery',15,'/pdfs/04_capital_a_to_f_tracing_nursery.pdf','🍎'],
+      ['n5','Big Capital Letters G to Z Tracing','Nursery',22,'/pdfs/05_capital_g_to_z_tracing_nursery.pdf','🍇'],
+      ['n6','Numbers 1–10, Shapes, Colors & Opposites','Nursery',20,'/pdfs/06_numbers_shapes_colors_opposites_nursery.pdf','🔢'],
       // Folder 2: Jr.KG (4 Complete Books)
-      ['j1','Small Letters a–z + Aa–Zz Matching Book','Jr.KG',28],
-      ['j2','Beginning Phonics Sounds & Missing Letters','Jr.KG',24],
-      ['j3','Numbers 1–50 Counting, Before/After & Missing','Jr.KG',26],
-      ['j4','Brain Boosters (Mazes, Shadow & Odd One Out)','Jr.KG',24],
+      ['j1','Small Letters a–z + Aa–Zz Matching Book','Jr.KG',16,'/pdfs/07_small_letters_az_matching_jrkg.pdf','🅰️'],
+      ['j2','Beginning Phonics Sounds & Missing Letters','Jr.KG',24,'','🔊'],
+      ['j3','Numbers 1–50 Counting, Before/After & Missing','Jr.KG',26,'','🧮'],
+      ['j4','Brain Boosters (Mazes, Shadow & Odd One Out)','Jr.KG',24,'','🧩'],
       // Folder 3: Sr.KG (4 Complete Books)
-      ['s1','Cursive Strokes & Small Cursive a–z','Sr.KG',28],
-      ['s2','3-Letter CVC Words, Rhyming & Sight Words','Sr.KG',24],
-      ['s3','Numbers 51–100 + Visual Addition & Subtraction','Sr.KG',28],
-      ['s4','Clock Reading, Solar System, GK & Kids Sudoku','Sr.KG',24],
+      ['s1','Cursive Strokes & Small Cursive a–z','Sr.KG',28,'','✍️'],
+      ['s2','3-Letter CVC Words, Rhyming & Sight Words','Sr.KG',24,'','📖'],
+      ['s3','Numbers 51–100 + Visual Addition & Subtraction','Sr.KG',28,'','➕'],
+      ['s4','Clock Reading, Solar System, GK & Kids Sudoku','Sr.KG',24,'','🚀'],
       // Folder 4: Free Bonus Pack (4 Complete Books)
-      ['b1','A–Z Colorful Printable Flashcards','Bonus & Coloring',26],
-      ['b2','1–50 & Shapes Printable Flashcards','Bonus & Coloring',20],
-      ['b3','Mega Bold-Outline Coloring Book','Bonus & Coloring',25],
-      ['b4','Super Star Certificates, Stickers & Habit Chart','Bonus & Coloring',12]
-    ].map(([id, title, cat, pages, url]) => ({ id, title, cat, pages, url: url || '' }));
+      ['b1','A–Z Colorful Printable Flashcards','Bonus & Coloring',26,'','🃏'],
+      ['b2','1–50 & Shapes Printable Flashcards','Bonus & Coloring',20,'','🔺'],
+      ['b3','Mega Bold-Outline Coloring Book','Bonus & Coloring',25,'','🎨'],
+      ['b4','Super Star Certificates, Stickers & Habit Chart','Bonus & Coloring',12,'','🏆']
+    ].map(([id, title, cat, pages, url, emoji]) => ({ id, title, cat, pages, url: url || '', emoji: emoji || '📘' }));
+
+    function getCoverTitle(item) {
+      return `${item.emoji || '📘'} ${item.title}`;
+    }
+
+    async function saveConfigBooks(nextBooks, statusText) {
+      cfg.books = nextBooks;
+      const msg = document.getElementById('tracker-save-msg');
+      if (msg) msg.textContent = '⏳ WhatsApp પેજ અપડેટ થઈ રહ્યું છે...';
+      const payload = {
+        channelName: document.getElementById('in-name').value || cfg.channelName,
+        headline: document.getElementById('in-head').value || cfg.headline,
+        subheadline: document.getElementById('in-sub').value || cfg.subheadline,
+        whatsappUrl: document.getElementById('in-wa').value || cfg.whatsappUrl,
+        playStoreUrl: document.getElementById('in-app').value || cfg.playStoreUrl,
+        memberCountText: document.getElementById('in-member').value || cfg.memberCountText,
+        metaPixelId: document.getElementById('in-pixel').value || cfg.metaPixelId,
+        topBannerUrl: cfg.topBannerUrl || '',
+        heroImageUrl: cfg.heroImageUrl || '',
+        samples: cfg.samples || [],
+        books: cfg.books
+      };
+      try {
+        const res = await fetch('/api/whatsapp-page-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          if (msg) msg.textContent = statusText || '✅ WhatsApp પેજમાં સેવ થઈ ગયું!';
+          const iframe = document.getElementById('wa-iframe');
+          if (iframe) iframe.src = '/whatsapp.html?t=' + Date.now();
+        } else {
+          if (msg) msg.textContent = '⚠️ સેવ કરવામાં ભૂલ આવી';
+        }
+      } catch (_) {
+        if (msg) msg.textContent = '⚠️ સર્વર કનેક્શન ભૂલ';
+      }
+      renderTracker();
+    }
 
     function openCoverPage(item) {
       const palette = {
@@ -804,6 +848,7 @@ Design & Content Rules:
             </label>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; flex-shrink:0;">
               ${item.url ? `<a href="${item.url}" target="_blank" class="btn btn-green" style="padding:6px 10px; font-size:0.76rem;">📄 PDF</a>` : ''}
+              <button type="button" class="btn ${(cfg.books || []).some(b => b.id === item.id) ? 'btn-slate' : 'btn-green'}" style="padding:6px 10px; font-size:0.76rem; ${((cfg.books || []).some(b => b.id === item.id)) ? 'border:1.5px solid #22c55e; color:#86efac;' : 'background:#0d9488;'}" data-send-id="${item.id}">${(cfg.books || []).some(b => b.id === item.id) ? '✅ પેજમાં છે' : '🚀 પેજમાં મૂકો'}</button>
               <button type="button" class="btn btn-blue" style="padding:6px 10px; font-size:0.76rem;" data-cover-id="${item.id}">🎨 Cover</button>
               <button type="button" class="btn btn-amber" style="padding:6px 10px; font-size:0.76rem;" data-prompt-id="${item.id}">📋 Prompt</button>
             </div>
@@ -819,6 +864,31 @@ Design & Content Rules:
           trackerState.doneIds = [...set];
           renderTracker();
           saveTracker();
+        });
+      });
+
+      listEl.querySelectorAll('button[data-send-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = allItems.find(x => x.id === btn.dataset.sendId);
+          if (!item) return;
+          const existing = Array.isArray(cfg.books) ? [...cfg.books] : [];
+          const idx = existing.findIndex(b => b.id === item.id);
+          if (idx >= 0) {
+            existing.splice(idx, 1);
+            saveConfigBooks(existing, `🗑️ "${item.title}" WhatsApp પેજમાંથી હટાવી દીધી.`);
+          } else {
+            existing.push({
+              id: item.id,
+              title: item.title,
+              coverTitle: item.title,
+              cat: item.cat,
+              pages: item.pages || 15,
+              emoji: item.emoji || '📘',
+              url: item.url || '',
+              coverUrl: ''
+            });
+            saveConfigBooks(existing, `✅ "${item.title}" Book Cover સાથે WhatsApp પેજમાં ઉમેરાઈ ગઈ!`);
+          }
         });
       });
 
@@ -861,6 +931,20 @@ Design & Content Rules:
       updatePromptBox();
       renderTracker();
     }
+
+    document.getElementById('btn-push-all-ready').addEventListener('click', () => {
+      const ready = BASE_PDFS.filter(x => x.url).map(item => ({
+        id: item.id,
+        title: item.title,
+        coverTitle: item.title,
+        cat: item.cat,
+        pages: item.pages || 15,
+        emoji: item.emoji || '📘',
+        url: item.url || '',
+        coverUrl: ''
+      }));
+      saveConfigBooks(ready, `🚀 બધી ${ready.length} તૈયાર Books Cover સાથે WhatsApp પેજમાં મૂકી દીધી!`);
+    });
 
     document.getElementById('btn-gen-prompt').addEventListener('click', () => updatePromptBox());
     document.getElementById('btn-next-prompt').addEventListener('click', () => {

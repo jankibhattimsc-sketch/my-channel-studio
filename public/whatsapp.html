@@ -457,6 +457,15 @@
       <div class="tab-panel" id="level-panel"></div>
     </section>
 
+    <section id="bundle-books-section" class="sec" style="display:none; background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%); border-top:1px solid var(--border);">
+      <h2 class="sec-title">📚 Books Included in This ₹51 Bundle</h2>
+      <p class="sec-sub" id="bundle-books-sub">Colorful A4 Print-Ready Workbooks • Instant Download</p>
+      <div id="bundle-books-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
+      <a class="btn-wa rzp-link" href="https://rzp.io/rzp/HZcZvWRx" target="_blank" rel="noopener" style="margin-top:16px;">
+        <span>Unlock All Books for ₹51 →</span>
+      </a>
+    </section>
+
     <section class="sec sec-alt">
       <h2 class="sec-title">Worksheet Bundle Previews</h2>
       <p class="sec-sub">Crisp A4 Print-Ready Pages • Unlimited Printing Forever</p>
@@ -715,6 +724,40 @@
       });
     }
 
+    function renderBundleBooks() {
+      const sec = document.getElementById('bundle-books-section');
+      const grid = document.getElementById('bundle-books-grid');
+      const sub = document.getElementById('bundle-books-sub');
+      const books = Array.isArray(currentCfg.books) ? currentCfg.books : [];
+      if (!sec || !grid || !books.length) {
+        if (sec) sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      const totalPages = books.reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
+      if (sub) sub.textContent = `${books.length} Complete Book Covers • ${totalPages}+ Printable A4 Pages`;
+      const PAL = {
+        'Nursery': { primary: '#16a34a', soft: '#dcfce7', bg: '#f0fdf4', badge: 'NURSERY' },
+        'Jr.KG': { primary: '#0284c7', soft: '#e0f2fe', bg: '#f0f9ff', badge: 'JR.KG' },
+        'Sr.KG': { primary: '#7c3aed', soft: '#ede9fe', bg: '#f5f3ff', badge: 'SR.KG' },
+        'Bonus & Coloring': { primary: '#db2777', soft: '#fce7f3', bg: '#fdf2f8', badge: 'FREE BONUS' }
+      };
+      grid.innerHTML = books.map((b) => {
+        const p = PAL[b.cat] || { primary: '#2563eb', soft: '#dbeafe', bg: '#eff6ff', badge: b.cat || 'KIDS BOOK' };
+        return `
+          <div class="book-cover-card" style="background:linear-gradient(165deg,${p.bg} 0%,#ffffff 55%,${p.soft} 100%); border:2.5px solid ${p.primary}; border-radius:16px; padding:12px 10px 10px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; gap:7px; min-height:208px; box-shadow:0 8px 20px rgba(15,23,42,0.08);">
+            <div style="display:flex; align-items:center; gap:5px; width:100%; justify-content:space-between;">
+              <img src="/images/gyan_yatra_logo.jpg" alt="Gyan Yatra" style="width:22px; height:22px; border-radius:6px; object-fit:contain; background:#fff; border:1px solid ${p.primary};" />
+              <span style="background:${p.primary}; color:#ffffff; font-size:0.6rem; font-weight:800; padding:2px 7px; border-radius:999px; letter-spacing:0.3px;">${p.badge}</span>
+            </div>
+            <div style="width:52px; height:52px; border-radius:14px; background:#ffffff; border:2px solid ${p.primary}; display:flex; align-items:center; justify-content:center; font-size:1.75rem; box-shadow:0 4px 10px rgba(0,0,0,0.06);">${b.emoji || '📘'}</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:0.8rem; font-weight:800; color:#0f172a; line-height:1.25;">${b.coverTitle || b.title}</div>
+            <div style="width:100%; background:#ffffff; border:1px solid ${p.primary}; border-radius:999px; padding:3px 6px; font-size:0.66rem; font-weight:800; color:${p.primary};">${b.pages || 15} Printable A4 Pages</div>
+          </div>
+        `;
+      }).join('');
+    }
+
     async function loadConfig() {
       try {
         const res = await fetch('/api/whatsapp-page-config');
@@ -748,6 +791,7 @@
             appBtn.style.display = 'none';
           }
           renderSamples();
+          renderBundleBooks();
           if (currentCfg.metaPixelId && !window.fbq) {
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
