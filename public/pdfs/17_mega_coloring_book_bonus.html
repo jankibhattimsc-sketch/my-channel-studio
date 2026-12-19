@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Bold-Outline Coloring Book • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #db2777); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #fce7f3); color: var(--pill-ink, #be185d);
+      border: 1.8px solid var(--accent, #db2777); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .title-bar {
+      text-align: center; font-family: 'Fredoka', sans-serif; font-size: 2rem; font-weight: 700;
+      color: #0f172a; margin: 6px 0 2px;
+    }
+    .tip-bar { text-align: center; font-size: 0.9rem; font-weight: 700; color: #64748b; margin-bottom: 4px; }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 16px; border: 2px solid #e2e8f0; padding: 10px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">🎨 Mega Bold-Outline Coloring Book (20 A4 Pages • FREE BONUS)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Crisp Thick Outlines Ready for Crayons!</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const S = 'fill="#ffffff" stroke="#0f172a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"';
+    const THEMES = [
+      { accent:'#db2777', pillBg:'#fce7f3', pillInk:'#be185d' },
+      { accent:'#0284c7', pillBg:'#e0f2fe', pillInk:'#0369a1' },
+      { accent:'#16a34a', pillBg:'#dcfce7', pillInk:'#15803d' },
+      { accent:'#ea580c', pillBg:'#ffedd5', pillInk:'#c2410c' },
+      { accent:'#7c3aed', pillBg:'#ede9fe', pillInk:'#6d28d9' }
+    ];
+
+    const PAGES = [
+      {
+        cover: true,
+        svg: () => `
+          <rect x="28" y="20" width="594" height="600" rx="28" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="5" stroke-dasharray="12 10"/>
+          <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+          <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+          <text x="325" y="185" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="#db2777">Mega Bold-Outline</text>
+          <text x="325" y="246" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="50" font-weight="700" fill="#0284c7">Coloring Book</text>
+          <rect x="145" y="286" width="360" height="52" rx="26" fill="#16a34a" stroke="#15803d" stroke-width="3"/>
+          <text x="325" y="321" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="25" font-weight="700" fill="#ffffff">FREE BONUS PACK</text>
+          <text x="325" y="438" text-anchor="middle" font-size="88" letter-spacing="18">🎨 🦋 🌈 🖍️</text>
+          <rect x="150" y="538" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="325" y="568" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Ages 3 – 6 Years • 20 Thick-Line Pages</text>
+        `
+      },
+      {
+        title:'Smiling Sun', tip:'Color the sun bright yellow and the rays orange!',
+        svg: () => `${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${325+Math.cos(a)*168}" y1="${315+Math.sin(a)*168}" x2="${325+Math.cos(a)*245}" y2="${315+Math.sin(a)*245}" ${S}/>`}).join('')}<circle cx="325" cy="315" r="145" ${S}/><circle cx="275" cy="295" r="14" fill="#0f172a"/><circle cx="375" cy="295" r="14" fill="#0f172a"/><path d="M275 355 Q325 405 375 355" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>`
+      },
+      {
+        title:'Happy Butterfly', tip:'Use your favorite rainbow colors on the wings!',
+        svg: () => `<ellipse cx="215" cy="225" rx="125" ry="105" ${S}/><ellipse cx="435" cy="225" rx="125" ry="105" ${S}/><ellipse cx="235" cy="395" rx="95" ry="85" ${S}/><ellipse cx="415" cy="395" rx="95" ry="85" ${S}/><circle cx="200" cy="215" r="36" ${S}/><circle cx="450" cy="215" r="36" ${S}/><circle cx="225" cy="400" r="24" ${S}/><circle cx="425" cy="400" r="24" ${S}/><rect x="295" y="150" width="60" height="320" rx="30" ${S}/><path d="M312 152 Q275 75 235 82" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><path d="M338 152 Q375 75 415 82" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="230" cy="82" r="12" ${S}/><circle cx="420" cy="82" r="12" ${S}/><circle cx="315" cy="195" r="6" fill="#0f172a"/><circle cx="335" cy="195" r="6" fill="#0f172a"/><path d="M312 222 Q325 236 338 222" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>`
+      },
+      {
+        title:'Cute Smiling Cat', tip:'Color the cat orange, brown, gray, or pink!',
+        svg: () => `<polygon points="155,220 120,65 255,145" ${S}/><polygon points="495,220 530,65 395,145" ${S}/><polygon points="168,195 148,110 228,158" ${S}/><polygon points="482,195 502,110 422,158" ${S}/><circle cx="325" cy="340" r="195" ${S}/><circle cx="255" cy="310" r="18" fill="#0f172a"/><circle cx="395" cy="310" r="18" fill="#0f172a"/><polygon points="300,360 350,360 325,395" ${S}/><path d="M275 425 Q325 470 375 425" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><line x1="80" y1="345" x2="185" y2="355" ${S}/><line x1="80" y1="395" x2="185" y2="385" ${S}/><line x1="570" y1="345" x2="465" y2="355" ${S}/><line x1="570" y1="395" x2="465" y2="385" ${S}/>`
+      },
+      {
+        title:'Yummy Big Apple', tip:'Color the apple red and the leaf bright green!',
+        svg: () => `<path d="M325 145 Q335 65 385 62" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round"/><ellipse cx="425" cy="115" rx="75" ry="38" transform="rotate(-22 425 115)" ${S}/><path d="M325 165 C 215 110, 95 210, 115 360 C 135 510, 265 555, 325 515 C 385 555, 515 510, 535 360 C 555 210, 435 110, 325 165 Z" ${S}/><circle cx="255" cy="325" r="15" fill="#0f172a"/><circle cx="395" cy="325" r="15" fill="#0f172a"/><path d="M275 385 Q325 435 375 385" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>`
+      },
+      {
+        title:'Blooming Garden Flower', tip:'Color each petal a different happy color!',
+        svg: () => `<rect x="310" y="340" width="30" height="250" rx="15" ${S}/><ellipse cx="235" cy="495" rx="75" ry="32" transform="rotate(20 235 495)" ${S}/><ellipse cx="415" cy="475" rx="75" ry="32" transform="rotate(-20 415 475)" ${S}/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="${325+Math.cos(a*Math.PI/180)*125}" cy="${225+Math.sin(a*Math.PI/180)*125}" rx="72" ry="52" transform="rotate(${a} ${325+Math.cos(a*Math.PI/180)*125} ${225+Math.sin(a*Math.PI/180)*125})" ${S}/>`).join('')}<circle cx="325" cy="225" r="78" ${S}/><circle cx="298" cy="212" r="10" fill="#0f172a"/><circle cx="352" cy="212" r="10" fill="#0f172a"/><path d="M298 248 Q325 275 352 248" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>`
+      },
+      {
+        title:'Happy Swimming Fish', tip:'Add colorful stripes and polka dots on the fish!',
+        svg: () => `<polygon points="165,320 45,200 45,440" ${S}/><ellipse cx="350" cy="320" rx="220" ry="145" ${S}/><path d="M290 195 Q225 320 290 445" fill="none" stroke="#0f172a" stroke-width="6.5"/><circle cx="465" cy="285" r="24" ${S}/><circle cx="472" cy="285" r="10" fill="#0f172a"/><path d="M485 355 Q520 375 550 350" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><circle cx="590" cy="185" r="22" ${S}/><circle cx="565" cy="120" r="16" ${S}/><circle cx="605" cy="95" r="12" ${S}/>`
+      },
+      {
+        title:'Zoom Toy Car', tip:'Color the car body bright red or blue!',
+        svg: () => `<path d="M145 315 L205 185 L435 185 L505 315 Z" ${S}/><rect x="215" y="205" width="105" height="90" rx="12" ${S}/><rect x="335" y="205" width="105" height="90" rx="12" ${S}/><rect x="65" y="305" width="520" height="145" rx="36" ${S}/><circle cx="185" cy="465" r="78" ${S}/><circle cx="185" cy="465" r="34" ${S}/><circle cx="465" cy="465" r="78" ${S}/><circle cx="465" cy="465" r="34" ${S}/>`
+      },
+      {
+        title:'Space Rocket Ship', tip:'Blast off! Color the flame orange and yellow!',
+        svg: () => `<polygon points="215,385 110,505 215,485" ${S}/><polygon points="435,385 540,505 435,485" ${S}/><path d="M325 45 C435 165 445 355 435 485 L215 485 C205 355 215 165 325 45 Z" ${S}/><circle cx="325" cy="255" r="62" ${S}/><path d="M255 485 Q325 615 395 485 Z" ${S}/><circle cx="115" cy="145" r="24" ${S}/><circle cx="535" cy="195" r="18" ${S}/>`
+      },
+      {
+        title:'Hot Air Balloon', tip:'Decorate each stripe with bright pastel colors!',
+        svg: () => `<ellipse cx="325" cy="245" rx="190" ry="200" ${S}/><path d="M325 45 C245 145 245 345 325 445" fill="none" stroke="#0f172a" stroke-width="6"/><path d="M325 45 C405 145 405 345 325 445" fill="none" stroke="#0f172a" stroke-width="6"/><line x1="255" y1="435" x2="275" y2="505" ${S}/><line x1="395" y1="435" x2="375" y2="505" ${S}/><rect x="260" y="505" width="130" height="85" rx="14" ${S}/>`
+      },
+      {
+        title:'Sweet Ice Cream Cone', tip:'Add colorful sprinkles on top of the scoop!',
+        svg: () => `<polygon points="205,315 445,315 325,600" ${S}/><line x1="235" y1="380" x2="415" y2="380" ${S}/><line x1="265" y1="455" x2="385" y2="455" ${S}/><line x1="295" y1="530" x2="355" y2="530" ${S}/><circle cx="325" cy="225" r="135" ${S}/><circle cx="325" cy="82" r="34" ${S}/>`
+      },
+      {
+        title:'Cozy Little House', tip:'Color the roof red, the walls yellow, and the door brown!',
+        svg: () => `<polygon points="325,65 85,265 565,265" ${S}/><rect x="135" y="265" width="380" height="310" rx="12" ${S}/><rect x="275" y="385" width="100" height="190" rx="12" ${S}/><circle cx="355" cy="485" r="10" fill="#0f172a"/><rect x="175" y="315" width="75" height="75" rx="10" ${S}/><rect x="400" y="315" width="75" height="75" rx="10" ${S}/>`
+      },
+      {
+        title:'Rainbow & Fluffy Clouds', tip:'Color all 7 arcs of the rainbow brightly!',
+        svg: () => `${[240,205,170,135,100].map(r=>`<path d="M ${325-r} 430 A ${r} ${r} 0 0 1 ${325+r} 430" fill="none" stroke="#0f172a" stroke-width="6.5"/>`).join('')}<ellipse cx="145" cy="445" rx="95" ry="52" ${S}/><ellipse cx="505" cy="445" rx="95" ry="52" ${S}/>`
+      },
+      {
+        title:'Twinkle Little Star', tip:'Color the giant star golden yellow!',
+        svg: () => `<polygon points="325,45 405,220 595,235 450,365 495,555 325,455 155,555 200,365 55,235 245,220" ${S}/><circle cx="275" cy="300" r="16" fill="#0f172a"/><circle cx="375" cy="300" r="16" fill="#0f172a"/><path d="M280 355 Q325 398 370 355" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>`
+      },
+      {
+        title:'Big Happy Heart', tip:'Color the big heart pink or red with bright designs!',
+        svg: () => `<path d="M325 565 C75 405, 55 115, 225 115 C285 115, 325 175, 325 175 C325 175, 365 115, 425 115 C595 115, 575 405, 325 565 Z" ${S}/><circle cx="255" cy="275" r="15" fill="#0f172a"/><circle cx="395" cy="275" r="15" fill="#0f172a"/><path d="M275 335 Q325 385 375 335" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>`
+      },
+      {
+        title:'Cute Little Duck', tip:'Color the duck yellow and the beak orange!',
+        svg: () => `<ellipse cx="305" cy="395" rx="165" ry="125" ${S}/><circle cx="405" cy="205" r="95" ${S}/><polygon points="495,190 585,220 495,245" ${S}/><ellipse cx="265" cy="395" rx="85" ry="48" ${S}/><circle cx="425" cy="185" r="12" fill="#0f172a"/>`
+      },
+      {
+        title:'Party Cupcake', tip:'Decorate the icing with sprinkles and a cherry!',
+        svg: () => `<polygon points="185,335 465,335 425,575 225,575" ${S}/><line x1="265" y1="335" x2="280" y2="575" ${S}/><line x1="385" y1="335" x2="370" y2="575" ${S}/><path d="M165 335 C125 225, 225 155, 325 155 C425 155, 525 225, 485 335 Z" ${S}/><circle cx="325" cy="120" r="38" ${S}/>`
+      },
+      {
+        title:'Sailboat on the Sea', tip:'Color the ocean waves blue and the sails bright!',
+        svg: () => `<line x1="325" y1="65" x2="325" y2="385" ${S}/><polygon points="325,75 155,345 325,345" ${S}/><polygon points="325,115 485,345 325,345" ${S}/><path d="M95 385 L555 385 L495 495 L155 495 Z" ${S}/><path d="M45 535 Q125 495 205 535 T365 535 T525 535 T605 535" fill="none" stroke="#0f172a" stroke-width="6.5"/>`
+      },
+      {
+        title:'Calm Flower Mandala', tip:'Take your time and color each petal pattern!',
+        svg: () => `${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${325+Math.cos(a*Math.PI/180)*135}" cy="${315+Math.sin(a*Math.PI/180)*135}" rx="85" ry="42" transform="rotate(${a} ${325+Math.cos(a*Math.PI/180)*135} ${315+Math.sin(a*Math.PI/180)*135})" ${S}/>`).join('')}<circle cx="325" cy="315" r="105" ${S}/><circle cx="325" cy="315" r="52" ${S}/>`
+      },
+      {
+        cert: true,
+        svg: () => `
+          <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#f9a8d4" stroke-width="6" stroke-dasharray="14 10"/>
+          <g transform="translate(325,165) scale(2.8)">
+            <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+            <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+            <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#db2777">Artist Star!</text>
+          <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0284c7">Certificate of Achievement</text>
+          <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+          <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">completed the</text>
+          <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#16a34a">Mega Bold-Outline Coloring Book</text>
+          <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+          <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+          <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+          <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        `
+      }
+    ];
+
+    document.getElementById('workbook').innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Mega Bold-Outline Coloring Book</span>
+              <span class="age-tag">Ages 3–6 Yrs</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          ${(p.cover || p.cert) ? '' : `<div class="title-bar">${p.title}</div><div class="tip-bar">${p.tip}</div>`}
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
