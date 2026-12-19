@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Capital Letters G to Z Tracing • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid var(--accent, #2563eb); padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #dbeafe); color: var(--pill-ink, #1d4ed8);
+      border: 1.5px solid var(--accent, #2563eb); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #eff6ff); border: 1.5px solid var(--accent, #2563eb);
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Big Capital Letters G to Z Tracing (22 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const starSvg = (x, y, col = '#facc15', s = 1) => `
+      <g transform="translate(${x},${y}) scale(${s})">
+        <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+        <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+        <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>`;
+
+    // Cute picture badge per letter (clean high-contrast vector illustrations + emoji fallback)
+    function badgeIcon(emoji, col, bg) {
+      return `
+        <circle cx="435" cy="112" r="68" fill="#ffffff" stroke="${col}" stroke-width="4"/>
+        <circle cx="435" cy="112" r="58" fill="${bg}" opacity="0.65"/>
+        <text x="435" y="134" text-anchor="middle" font-size="68">${emoji}</text>
+      `;
+    }
+
+    // Crisp vector stroke paths in 0..100 x 0..110 box for G–Z
+    const LETTERS = {
+      G: { word:'Grapes', emoji:'🍇', color:'#7c3aed', bg:'#ede9fe', dot:[82,26], strokes:['M 82 26 C 55 0, 14 14, 14 55 C 14 96, 55 110, 82 86 L 82 58 L 50 58'] },
+      H: { word:'Hat', emoji:'🎩', color:'#0284c7', bg:'#e0f2fe', dot:[20,8], strokes:['M 20 8 L 20 102','M 80 8 L 80 102','M 20 55 L 80 55'] },
+      I: { word:'Ice Cream', emoji:'🍦', color:'#db2777', bg:'#fce7f3', dot:[50,8], strokes:['M 26 8 L 74 8','M 50 8 L 50 102','M 26 102 L 74 102'] },
+      J: { word:'Juice', emoji:'🧃', color:'#ea580c', bg:'#ffedd5', dot:[68,8], strokes:['M 36 8 L 82 8','M 66 8 L 66 78 C 66 106, 22 106, 22 80'] },
+      K: { word:'Kite', emoji:'🪁', color:'#16a34a', bg:'#dcfce7', dot:[22,8], strokes:['M 22 8 L 22 102','M 82 10 L 22 56','M 22 56 L 82 102'] },
+      L: { word:'Leaf', emoji:'🍃', color:'#15803d', bg:'#dcfce7', dot:[24,8], strokes:['M 24 8 L 24 102 L 82 102'] },
+      M: { word:'Mango', emoji:'🥭', color:'#d97706', bg:'#fef3c7', dot:[12,102], strokes:['M 12 102 L 18 10 L 50 66 L 82 10 L 88 102'] },
+      N: { word:'Nest', emoji:'🪺', color:'#0369a1', bg:'#e0f2fe', dot:[20,102], strokes:['M 20 102 L 20 10 L 80 102 L 80 10'] },
+      O: { word:'Orange', emoji:'🍊', color:'#ea580c', bg:'#ffedd5', dot:[50,10], strokes:['M 50 10 C 86 10, 88 100, 50 100 C 12 100, 14 10, 50 10 Z'] },
+      P: { word:'Panda', emoji:'🐼', color:'#475569', bg:'#f1f5f9', dot:[22,8], strokes:['M 22 8 L 22 102','M 22 8 C 86 8, 86 58, 22 58'] },
+      Q: { word:'Queen', emoji:'👑', color:'#ca8a04', bg:'#fef9c3', dot:[50,10], strokes:['M 50 10 C 84 10, 86 98, 50 98 C 14 98, 16 10, 50 10 Z','M 58 76 L 88 104'] },
+      R: { word:'Rainbow', emoji:'🌈', color:'#db2777', bg:'#fce7f3', dot:[22,8], strokes:['M 22 8 L 22 102','M 22 8 C 84 8, 84 56, 22 56','M 44 56 L 82 102'] },
+      S: { word:'Sun', emoji:'☀️', color:'#d97706', bg:'#fef3c7', dot:[78,24], strokes:['M 78 24 C 66 2, 18 6, 18 32 C 18 54, 82 54, 82 78 C 82 104, 30 108, 18 84'] },
+      T: { word:'Tree', emoji:'🌳', color:'#16a34a', bg:'#dcfce7', dot:[16,10], strokes:['M 16 10 L 84 10','M 50 10 L 50 102'] },
+      U: { word:'Umbrella', emoji:'☂️', color:'#2563eb', bg:'#dbeafe', dot:[20,10], strokes:['M 20 10 L 20 70 C 20 108, 80 108, 80 70 L 80 10'] },
+      V: { word:'Van', emoji:'🚐', color:'#dc2626', bg:'#fee2e2', dot:[14,10], strokes:['M 14 10 L 50 102 L 86 10'] },
+      W: { word:'Whale', emoji:'🐳', color:'#0284c7', bg:'#e0f2fe', dot:[8,10], strokes:['M 8 10 L 28 102 L 50 40 L 72 102 L 92 10'] },
+      X: { word:'Xylophone', emoji:'🎵', color:'#7c3aed', bg:'#ede9fe', dot:[18,10], strokes:['M 18 10 L 82 102','M 82 10 L 18 102'] },
+      Y: { word:'Yo-Yo', emoji:'🪀', color:'#db2777', bg:'#fce7f3', dot:[18,10], strokes:['M 18 10 L 50 56 L 82 10','M 50 56 L 50 102'] },
+      Z: { word:'Zebra', emoji:'🦓', color:'#0f172a', bg:'#f1f5f9', dot:[18,10], strokes:['M 18 10 L 82 10 L 18 102 L 82 102'] }
+    };
+
+    function drawGuideLines(yTop, h = 110) {
+      return `
+        <line x1="30" y1="${yTop}" x2="620" y2="${yTop}" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="30" y1="${yTop + h * 0.5}" x2="620" y2="${yTop + h * 0.5}" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="30" y1="${yTop + h}" x2="620" y2="${yTop + h}" stroke="#fca5a5" stroke-width="2.5"/>
+      `;
+    }
+
+    function drawTraceLetter(ch, x, y, scale = 1, showDot = true) {
+      const L = LETTERS[ch];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          ${L.strokes.map(d => `
+            <path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${d}" fill="none" stroke="${L.color}" stroke-width="4.5" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round"/>
+          `).join('')}
+          ${showDot ? `<circle cx="${L.dot[0]}" cy="${L.dot[1]}" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2.2"/>` : ''}
+        </g>
+      `;
+    }
+
+    const keys = Object.keys(LETTERS);
+    const PAGES = keys.map((ch) => {
+      const L = LETTERS[ch];
+      return {
+        accent: L.color,
+        bg: L.bg,
+        title: `Letter ${ch} • ${ch} is for ${L.word}!`,
+        inst: `Start at the green dot and trace the big letter ${ch}, then trace all the ${ch}'s below.`,
+        svg: () => `
+          <rect x="40" y="18" width="570" height="232" rx="22" fill="${L.bg}" stroke="${L.color}" stroke-width="3"/>
+          ${drawTraceLetter(ch, 95, 38, 1.75, true)}
+          ${badgeIcon(L.emoji, L.color, L.bg)}
+          <text x="435" y="224" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="33" font-weight="700" fill="${L.color}">${ch} for ${L.word}</text>
+          ${drawGuideLines(295, 110)}
+          ${[60, 200, 340, 480].map(x => drawTraceLetter(ch, x, 295, 1, true)).join('')}
+          ${drawGuideLines(465, 110)}
+          ${[60, 200, 340, 480].map(x => drawTraceLetter(ch, x, 465, 1, true)).join('')}
+        `
+      };
+    });
+
+    // Page 21: Complete G–Z Review Tracing Grid
+    PAGES.push({
+      accent: '#2563eb', bg: '#dbeafe',
+      title: 'Quick Review: Trace G to Z!',
+      inst: 'Practice tracing all 20 capital letters from G to Z neatly in order!',
+      svg: () => keys.map((ch, i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        return drawTraceLetter(ch, 40 + col * 118, 25 + row * 150, 0.92, true);
+      }).join('')
+    });
+
+    // Page 22: Super Star Finale
+    PAGES.push({
+      accent: '#d97706', bg: '#fef3c7',
+      title: 'Super Star Finale: G to Z Champion!',
+      inst: 'Congratulations! You finished the entire Capital Alphabet G to Z!',
+      svg: () => `
+        <g transform="translate(325,135)">
+          <circle cx="0" cy="0" r="105" fill="#fef9c3" stroke="#f59e0b" stroke-width="6"/>
+          <circle cx="0" cy="0" r="92" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+          <g transform="translate(0,-16) scale(2.3)">
+            <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+            <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+            <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <rect x="-102" y="46" width="204" height="34" rx="17" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <text x="0" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#ffffff">G–Z CHAMPION!</text>
+        </g>
+        ${starSvg(110, 80, '#38bdf8', 1.1)} ${starSvg(540, 80, '#f472b6', 1.1)}
+        ${starSvg(80, 185, '#34d399', 1)} ${starSvg(570, 185, '#a78bfa', 1)}
+        ${drawGuideLines(305, 110)}
+        ${['G','H','I','J'].map((c, i) => drawTraceLetter(c, 55 + i * 140, 305, 1, true)).join('')}
+        ${drawGuideLines(465, 110)}
+        ${['W','X','Y','Z'].map((c, i) => drawTraceLetter(c, 55 + i * 140, 465, 1, true)).join('')}
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => `
+      <section class="page" style="--accent:${p.accent}; --pill-bg:${p.bg}; --pill-ink:${p.accent}; --soft-bg:${p.bg};">
+        <div class="page-header">
+          <div class="header-top">
+            <span class="page-badge">Page ${idx + 1} • Big Capital Letters G to Z Tracing</span>
+            <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+          </div>
+          <div class="name-date-row">
+            <div>Name: <span class="line-blank"></span></div>
+            <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+          </div>
+        </div>
+        <div class="task-banner">
+          <div>
+            <div class="task-title">${p.title}</div>
+            <div class="task-inst">${p.inst}</div>
+          </div>
+          <div class="legend">● Start Here</div>
+        </div>
+        <div class="canvas-area">
+          <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+          <span>Page ${idx + 1} of ${PAGES.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
