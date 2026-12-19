@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numbers 1–10, Shapes, Colors &amp; Opposites • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid var(--accent, #16a34a); padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #dcfce7); color: var(--pill-ink, #15803d);
+      border: 1.5px solid var(--accent, #16a34a); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f0fdf4); border: 1.5px solid var(--accent, #16a34a);
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.28rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Numbers 1–10, Shapes, Colors &amp; Opposites (20 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const starSvg = (x, y, col = '#facc15', s = 1) => `
+      <g transform="translate(${x},${y}) scale(${s})">
+        <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+        <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+        <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>`;
+
+    const guideLines = (yTop, h = 110) => `
+      <line x1="30" y1="${yTop}" x2="620" y2="${yTop}" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="30" y1="${yTop + h * 0.5}" x2="620" y2="${yTop + h * 0.5}" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="30" y1="${yTop + h}" x2="620" y2="${yTop + h}" stroke="#fca5a5" stroke-width="2.5"/>
+    `;
+
+    const dottedNum = (n, x, y, size = 128, col = '#0284c7') => `
+      <text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="${size}" font-weight="700"
+        fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" stroke-linejoin="round">${n}</text>
+    `;
+
+    const tracePath = (d, sx, sy, col = '#0284c7') => `
+      <path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${sx}" cy="${sy}" r="9" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+    `;
+
+    const NUMS = [
+      { n:1, word:'One', emoji:'🍎', col:'#dc2626', bg:'#fee2e2' },
+      { n:2, word:'Two', emoji:'🎈', col:'#2563eb', bg:'#dbeafe' },
+      { n:3, word:'Three', emoji:'⭐', col:'#d97706', bg:'#fef3c7' },
+      { n:4, word:'Four', emoji:'🌸', col:'#db2777', bg:'#fce7f3' },
+      { n:5, word:'Five', emoji:'🐟', col:'#0284c7', bg:'#e0f2fe' },
+      { n:6, word:'Six', emoji:'🍓', col:'#e11d48', bg:'#ffe4e6' },
+      { n:7, word:'Seven', emoji:'🦋', col:'#7c3aed', bg:'#ede9fe' },
+      { n:8, word:'Eight', emoji:'🍊', col:'#ea580c', bg:'#ffedd5' },
+      { n:9, word:'Nine', emoji:'🐢', col:'#16a34a', bg:'#dcfce7' },
+      { n:10, word:'Ten', emoji:'💛', col:'#ca8a04', bg:'#fef9c3' }
+    ];
+
+    function countGrid(n, emoji) {
+      let out = '';
+      const cols = Math.min(n, 5);
+      const rows = Math.ceil(n / 5);
+      const startX = 435 - ((cols - 1) * 48) / 2;
+      const startY = rows === 1 ? 118 : 90;
+      for (let i = 0; i < n; i++) {
+        const cx = startX + (i % 5) * 48;
+        const cy = startY + Math.floor(i / 5) * 56;
+        out += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="38">${emoji}</text>`;
+      }
+      return out;
+    }
+
+    const PAGES = NUMS.map(({ n, word, emoji, col, bg }) => ({
+      accent: col, bg,
+      title: `Number ${n} • ${word}!`,
+      inst: `Count the ${n} cute picture${n > 1 ? 's' : ''}, then trace the dotted number ${n} below.`,
+      svg: () => `
+        <rect x="35" y="18" width="580" height="232" rx="22" fill="${bg}" stroke="${col}" stroke-width="3"/>
+        ${dottedNum(n, 155, 178, 170, col)}
+        <text x="155" y="226" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="${col}">${word}</text>
+        ${countGrid(n, emoji)}
+        <text x="435" y="226" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#334155">Count: ${n}</text>
+        ${guideLines(295, 110)}
+        ${[110, 255, 400, 545].map(x => dottedNum(n, x, 398, 118, col)).join('')}
+        ${guideLines(465, 110)}
+        ${[110, 255, 400, 545].map(x => dottedNum(n, x, 568, 118, col)).join('')}
+      `
+    }));
+
+    // Pages 11 & 12: Count & Match
+    function matchPage(list, accent, bg, title) {
+      return {
+        accent, bg, title,
+        inst: 'Count each group of pictures and draw a line to the matching number!',
+        svg: () => {
+          const rightOrder = [list[2], list[0], list[4], list[1], list[3]];
+          return list.map((item, i) => {
+            const y = 72 + i * 116;
+            const rItem = rightOrder[i];
+            return `
+              <rect x="40" y="${y - 42}" width="110" height="84" rx="18" fill="${bg}" stroke="${accent}" stroke-width="3"/>
+              <text x="95" y="${y + 18}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="${accent}">${item.n}</text>
+              <circle cx="168" cy="${y}" r="8" fill="#16a34a"/>
+              <circle cx="330" cy="${y}" r="8" fill="${accent}"/>
+              <rect x="348" y="${y - 42}" width="265" height="84" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+              <text x="480" y="${y + 12}" text-anchor="middle" font-size="30" letter-spacing="4">${rItem.emoji.repeat(Math.min(rItem.n, 5))}</text>
+              ${rItem.n > 5 ? `<text x="480" y="${y + 36}" text-anchor="middle" font-size="22" letter-spacing="4">${rItem.emoji.repeat(rItem.n - 5)}</text>` : ''}
+            `;
+          }).join('');
+        }
+      };
+    }
+    PAGES.push(matchPage(NUMS.slice(0, 5), '#0284c7', '#e0f2fe', 'Count & Match: Numbers 1 to 5!'));
+    PAGES.push(matchPage(NUMS.slice(5, 10), '#db2777', '#fce7f3', 'Count & Match: Numbers 6 to 10!'));
+
+    // Page 13: Circle & Square
+    PAGES.push({
+      accent:'#0284c7', bg:'#e0f2fe',
+      title:'Shapes Fun: Circle & Square!',
+      inst:'Trace the big dotted Circle and Square, then color them brightly!',
+      svg: () => `
+        ${tracePath('M 190 70 C 280 70, 280 265, 190 265 C 100 265, 100 70, 190 70 Z', 190, 70, '#ef4444')}
+        <text x="190" y="305" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#ef4444">CIRCLE</text>
+        <text x="470" y="185" text-anchor="middle" font-size="92">⚽ 🍊</text>
+        <text x="470" y="245" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Ball &amp; Orange are Circles!</text>
+        ${tracePath('M 105 365 L 275 365 L 275 535 L 105 535 Z', 105, 365, '#2563eb')}
+        <text x="190" y="575" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#2563eb">SQUARE</text>
+        <text x="470" y="465" text-anchor="middle" font-size="92">🎁 🪟</text>
+        <text x="470" y="525" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Gift &amp; Window are Squares!</text>
+      `
+    });
+
+    // Page 14: Triangle & Rectangle
+    PAGES.push({
+      accent:'#16a34a', bg:'#dcfce7',
+      title:'Shapes Fun: Triangle & Rectangle!',
+      inst:'Trace the dotted Triangle and Rectangle cleanly starting from the green dot!',
+      svg: () => `
+        ${tracePath('M 190 65 L 295 260 L 85 260 Z', 190, 65, '#16a34a')}
+        <text x="190" y="302" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#16a34a">TRIANGLE</text>
+        <text x="470" y="185" text-anchor="middle" font-size="92">🍕 ⛺</text>
+        <text x="470" y="245" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Pizza &amp; Tent are Triangles!</text>
+        ${tracePath('M 65 375 L 325 375 L 325 525 L 65 525 Z', 65, 375, '#7c3aed')}
+        <text x="195" y="570" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#7c3aed">RECTANGLE</text>
+        <text x="480" y="465" text-anchor="middle" font-size="92">📘 🚪</text>
+        <text x="480" y="525" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Book &amp; Door are Rectangles!</text>
+      `
+    });
+
+    // Page 15: Star & Heart
+    PAGES.push({
+      accent:'#db2777', bg:'#fce7f3',
+      title:'Shapes Fun: Star & Heart!',
+      inst:'Trace the dotted Star and Heart, then color them yellow and pink!',
+      svg: () => `
+        ${tracePath('M 195 60 L 228 145 L 320 148 L 248 205 L 272 292 L 195 242 L 118 292 L 142 205 L 70 148 L 162 145 Z', 195, 60, '#eab308')}
+        <text x="475" y="185" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#ca8a04">STAR ⭐</text>
+        <text x="475" y="228" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Twinkle little star!</text>
+        ${tracePath('M 195 570 C 60 475, 55 340, 140 340 C 175 340, 195 375, 195 375 C 195 375, 215 340, 250 340 C 335 340, 330 475, 195 570 Z', 195, 375, '#e11d48')}
+        <text x="475" y="465" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#e11d48">HEART 💖</text>
+        <text x="475" y="508" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#475569">Full of love &amp; joy!</text>
+      `
+    });
+
+    // Page 16: Primary Colors
+    PAGES.push({
+      accent:'#ef4444', bg:'#fee2e2',
+      title:'Primary Colors: Red, Blue & Yellow!',
+      inst:'Say each color out loud and circle the matching objects below!',
+      svg: () => [
+        ['RED', '#ef4444', '#fee2e2', '🍎 🍓 🚗', 105],
+        ['BLUE', '#2563eb', '#dbeafe', '🐳 🧢 💎', 310],
+        ['YELLOW', '#eab308', '#fef9c3', '☀️ 🍌 🦆', 515]
+      ].map(([name, col, bg, emojis, y]) => `
+        <rect x="40" y="${y - 72}" width="570" height="145" rx="22" fill="${bg}" stroke="${col}" stroke-width="4"/>
+        <circle cx="135" cy="${y}" r="50" fill="${col}"/>
+        <text x="135" y="${y + 8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#fff">${name}</text>
+        <text x="415" y="${y + 22}" text-anchor="middle" font-size="68" letter-spacing="12">${emojis}</text>
+      `).join('')
+    });
+
+    // Page 17: Rainbow Colors
+    PAGES.push({
+      accent:'#7c3aed', bg:'#ede9fe',
+      title:'More Colors: Green, Orange & Purple!',
+      inst:'Point and name every colorful fruit, animal, and object!',
+      svg: () => [
+        ['GREEN', '#16a34a', '#dcfce7', '🍃 🐸 🥦', 105],
+        ['ORANGE', '#ea580c', '#ffedd5', '🍊 🥕 🏀', 310],
+        ['PURPLE', '#7c3aed', '#ede9fe', '🍇 🍆 ☂️', 515]
+      ].map(([name, col, bg, emojis, y]) => `
+        <rect x="40" y="${y - 72}" width="570" height="145" rx="22" fill="${bg}" stroke="${col}" stroke-width="4"/>
+        <circle cx="135" cy="${y}" r="50" fill="${col}"/>
+        <text x="135" y="${y + 8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#fff">${name}</text>
+        <text x="415" y="${y + 22}" text-anchor="middle" font-size="68" letter-spacing="12">${emojis}</text>
+      `).join('')
+    });
+
+    // Page 18: Opposites Big vs Small
+    PAGES.push({
+      accent:'#ea580c', bg:'#ffedd5',
+      title:'Opposites: BIG vs SMALL!',
+      inst:'In each row, circle the BIG picture and point to the SMALL picture!',
+      svg: () => [
+        ['🐘', 110, 120, '🐘', 450, 48, 120, 'Big Elephant / Small Elephant'],
+        ['🍎', 115, 290, '🍎', 450, 46, 290, 'Big Apple / Small Apple'],
+        ['⭐', 110, 460, '⭐', 450, 46, 460, 'Big Star / Small Star']
+      ].map(([e1, x1, y1, e2, x2, s2, y2, lbl], i) => `
+        <rect x="40" y="${y1 - 75}" width="570" height="150" rx="20" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+        <text x="${i % 2 === 0 ? 180 : 470}" y="${y1 + 32}" text-anchor="middle" font-size="112">${e1}</text>
+        <text x="${i % 2 === 0 ? 470 : 180}" y="${y1 + 18}" text-anchor="middle" font-size="48">${e2}</text>
+        <text x="325" y="${y1 + 62}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="18" font-weight="600" fill="#9a3412">${lbl}</text>
+      `).join('')
+    });
+
+    // Page 19: Same vs Different
+    PAGES.push({
+      accent:'#0284c7', bg:'#e0f2fe',
+      title:'Spot the Different One!',
+      inst:'Look closely in every row and circle the ONE picture that is DIFFERENT!',
+      svg: () => [
+        ['🍎','🍎','🍌','🍎'],
+        ['⭐','⭐','⭐','❤️'],
+        ['🐶','🐱','🐶','🐶'],
+        ['🚗','🚗','🚗','🚲']
+      ].map((row, r) => `
+        <rect x="35" y="${45 + r * 145}" width="580" height="122" rx="20" fill="#f8fafc" stroke="#93c5fd" stroke-width="3"/>
+        ${row.map((em, c) => `
+          <circle cx="${115 + c * 140}" cy="${106 + r * 145}" r="48" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+          <text x="${115 + c * 140}" y="${124 + r * 145}" text-anchor="middle" font-size="56">${em}</text>
+        `).join('')}
+      `).join('')
+    });
+
+    // Page 20: Super Star Finale
+    PAGES.push({
+      accent:'#d97706', bg:'#fef3c7',
+      title:'Super Star Finale: Nursery Graduate!',
+      inst:'You learned 1–10, Shapes, Colors & Opposites! Trace the numbers to celebrate!',
+      svg: () => `
+        <g transform="translate(325,135)">
+          <circle cx="0" cy="0" r="105" fill="#fef9c3" stroke="#f59e0b" stroke-width="6"/>
+          <circle cx="0" cy="0" r="92" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+          <g transform="translate(0,-16) scale(2.3)">
+            <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+            <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+            <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <rect x="-102" y="46" width="204" height="34" rx="17" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <text x="0" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#ffffff">NURSERY STAR!</text>
+        </g>
+        ${starSvg(110, 80, '#38bdf8', 1.1)} ${starSvg(540, 80, '#f472b6', 1.1)}
+        ${starSvg(80, 185, '#34d399', 1)} ${starSvg(570, 185, '#a78bfa', 1)}
+        ${guideLines(305, 110)}
+        ${[1,2,3,4,5].map((n, i) => dottedNum(n, 85 + i * 120, 405, 112, '#0284c7')).join('')}
+        ${guideLines(465, 110)}
+        ${[6,7,8,9,10].map((n, i) => dottedNum(n, 85 + i * 120, 565, 102, '#16a34a')).join('')}
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => `
+      <section class="page" style="--accent:${p.accent}; --pill-bg:${p.bg}; --pill-ink:${p.accent}; --soft-bg:${p.bg};">
+        <div class="page-header">
+          <div class="header-top">
+            <span class="page-badge">Page ${idx + 1} • Numbers 1–10, Shapes, Colors &amp; Opposites</span>
+            <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+          </div>
+          <div class="name-date-row">
+            <div>Name: <span class="line-blank"></span></div>
+            <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+          </div>
+        </div>
+        <div class="task-banner">
+          <div>
+            <div class="task-title">${p.title}</div>
+            <div class="task-inst">${p.inst}</div>
+          </div>
+          <div class="legend">● Start Here</div>
+        </div>
+        <div class="canvas-area">
+          <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+          <span>Page ${idx + 1} of ${PAGES.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
