@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slanting &amp; Curved Lines Practice • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid var(--accent, #ec4899); padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #fce7f3); color: var(--pill-ink, #be185d);
+      border: 1.5px solid var(--accent, #ec4899); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #fdf2f8); border: 1.5px solid var(--accent, #ec4899);
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Slanting &amp; Curved Lines Practice (15 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P (or click the green button) → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const SVG = {
+      cloud: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="0" cy="6" rx="32" ry="17" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="-12" cy="-4" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="8" cy="-7" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <ellipse cx="0" cy="6" rx="30" ry="14" fill="#e0f2fe"/>
+          <circle cx="-8" cy="4" r="2.4" fill="#0f172a"/><circle cx="8" cy="4" r="2.4" fill="#0f172a"/>
+          <path d="M-4 9 Q0 13 4 9" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      flower: (x, y, petal = '#f472b6') => `
+        <g transform="translate(${x},${y})">
+          <line x1="0" y1="0" x2="0" y2="24" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="0" cy="-11" r="8" fill="${petal}"/><circle cx="11" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="7" cy="9" r="8" fill="${petal}"/><circle cx="-7" cy="9" r="8" fill="${petal}"/>
+          <circle cx="-11" cy="-2" r="8" fill="${petal}"/>
+          <circle cx="0" cy="0" r="7.5" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        </g>`,
+      star: (x, y, col = '#facc15') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+          <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      kite: (x, y, col = '#fb7185') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,-24 20,-2 0,24 -20,-2" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="0" y1="-24" x2="0" y2="24" stroke="#ffffff" stroke-width="2"/>
+          <line x1="-20" y1="-2" x2="20" y2="-2" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="-5" cy="-6" r="2" fill="#0f172a"/><circle cx="5" cy="-6" r="2" fill="#0f172a"/>
+        </g>`,
+      bunny: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <ellipse cx="-6" cy="-18" rx="4.5" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <ellipse cx="6" cy="-18" rx="4.5" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <circle cx="0" cy="0" r="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>
+          <circle cx="-4" cy="-2" r="2" fill="#0f172a"/><circle cx="4" cy="-2" r="2" fill="#0f172a"/>
+          <circle cx="0" cy="3" r="2.2" fill="#ec4899"/>
+        </g>`,
+      carrot: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -15 L-5 -23 M0 -15 L0 -25 M0 -15 L5 -23" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M-10 -14 L10 -14 L0 18 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+        </g>`,
+      fish: (x, y, col = '#38bdf8') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="-22,0 -33,-10 -33,10" fill="${col}" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="20" ry="13" fill="${col}" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="9" cy="-3" r="2.2" fill="#0f172a"/>
+          <path d="M7 4 Q10 6 13 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      apple: (x, y) => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 -13 Q4 -20 9 -18" fill="none" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="0" cy="2" r="15" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+          <circle cx="-5" cy="-1" r="2" fill="#0f172a"/><circle cx="5" cy="-1" r="2" fill="#0f172a"/>
+          <path d="M-3 4 Q0 7 3 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`,
+      heart: (x, y, col = '#f43f5e') => `
+        <g transform="translate(${x},${y})">
+          <path d="M0 15 C-18 4 -20 -13 -8 -13 C-2 -13 0 -7 0 -7 C0 -7 2 -13 8 -13 C20 -13 18 4 0 15 Z" fill="${col}" stroke="#be123c" stroke-width="2"/>
+        </g>`
+    };
+
+    function tracePath(d, sx, sy, color = '#475569') {
+      return `
+        <path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${sx}" cy="${sy}" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+      `;
+    }
+
+    const THEMES = [
+      { accent: '#db2777', pillBg: '#fce7f3', pillInk: '#be185d', softBg: '#fdf2f8' },
+      { accent: '#0284c7', pillBg: '#e0f2fe', pillInk: '#0369a1', softBg: '#f0f9ff' },
+      { accent: '#ea580c', pillBg: '#ffedd5', pillInk: '#c2410c', softBg: '#fff7ed' },
+      { accent: '#7c3aed', pillBg: '#ede9fe', pillInk: '#6d28d9', softBg: '#f5f3ff' },
+      { accent: '#16a34a', pillBg: '#dcfce7', pillInk: '#15803d', softBg: '#f0fdf4' }
+    ];
+
+    const PAGES = [
+      {
+        title: 'Right Slanting Lines (/): Rain in the Breeze',
+        inst: 'Start at the green dot and trace the slanted rain lines down to the flowers!',
+        svg: () => [140, 260, 380, 500].map((x, i) =>
+          SVG.cloud(x + 35, 65) + tracePath(`M ${x + 30} 112 L ${x - 45} 540`, x + 30, 112, '#0284c7') + SVG.flower(x - 45, 590, ['#f472b6','#fbbf24','#a78bfa','#34d399'][i])
+        ).join('')
+      },
+      {
+        title: 'Left Slanting Lines (\\): Playground Slides!',
+        inst: 'Trace each slanted slide from the smiling star down to the heart!',
+        svg: () => [95, 215, 335, 455].map((x, i) =>
+          SVG.star(x, 65) + tracePath(`M ${x + 12} 110 L ${x + 95} 540`, x + 12, 110, '#ea580c') + SVG.heart(x + 95, 590, ['#fb7185','#38bdf8','#a78bfa','#34d399'][i])
+        ).join('')
+      },
+      {
+        title: 'Zigzag Mountain Peaks (/\\): Climb & Slide!',
+        inst: 'Trace up and down the zigzag mountain paths from left to right.',
+        svg: () => [145, 345, 545].map((y, idx) =>
+          tracePath(`M 60 ${y + 60} L 160 ${y - 60} L 260 ${y + 60} L 360 ${y - 60} L 460 ${y + 60} L 560 ${y - 60}`, 60, y + 60, ['#7c3aed','#0284c7','#16a34a'][idx]) + SVG.star(600, y - 60)
+        ).join('')
+      },
+      {
+        title: 'Slanting Kite Strings: Fly High!',
+        inst: 'Hold the kite string! Trace the long slanted lines from each kite down to the star.',
+        svg: () => {
+          const cols = ['#fb7185','#38bdf8','#facc15','#34d399'];
+          return [135, 265, 395, 525].map((x, i) =>
+            SVG.kite(x + 40, 68, cols[i]) + tracePath(`M ${x + 30} 112 L ${x - 50} 545`, x + 30, 112, '#db2777') + SVG.star(x - 50, 595, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Slanting Cross (X) & Mountain Tents',
+        inst: 'Trace both slanted lines to make giant X shapes and camping tents!',
+        svg: () => `
+          ${[160, 490].map(cx => `
+            ${tracePath(`M ${cx - 85} 60 L ${cx + 85} 230`, cx - 85, 60, '#0284c7')}
+            ${tracePath(`M ${cx + 85} 60 L ${cx - 85} 230`, cx + 85, 60, '#db2777')}
+          `).join('')}
+          ${[165, 485].map(cx => `
+            <line x1="${cx - 100}" y1="540" x2="${cx + 100}" y2="540" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+            ${tracePath(`M ${cx} 330 L ${cx - 100} 540`, cx, 330, '#ea580c')}
+            ${tracePath(`M ${cx} 330 L ${cx + 100} 540`, cx, 330, '#7c3aed')}
+          `).join('')}
+          ${SVG.star(325, 595)}
+        `
+      },
+      {
+        title: 'Left Curves (C): Moon & Smiling Apples',
+        inst: 'Start at the green dot and curve smoothly around like a C!',
+        svg: () => [
+          [200, 165, '#0284c7'], [470, 165, '#db2777'],
+          [200, 455, '#16a34a'], [470, 455, '#ea580c']
+        ].map(([cx, cy, col]) =>
+          tracePath(`M ${cx + 45} ${cy - 95} C ${cx - 110} ${cy - 95}, ${cx - 110} ${cy + 95}, ${cx + 45} ${cy + 95}`, cx + 45, cy - 95, col) + SVG.apple(cx + 65, cy)
+        ).join('')
+      },
+      {
+        title: 'Right Curves: Happy Curved Paths',
+        inst: 'Start at the green dot and curve to the right like a backwards C!',
+        svg: () => [
+          [165, 165, '#7c3aed'], [445, 165, '#0284c7'],
+          [165, 455, '#db2777'], [445, 455, '#16a34a']
+        ].map(([cx, cy, col]) =>
+          tracePath(`M ${cx - 45} ${cy - 95} C ${cx + 110} ${cy - 95}, ${cx + 110} ${cy + 95}, ${cx - 45} ${cy + 95}`, cx - 45, cy - 95, col) + SVG.star(cx - 65, cy)
+        ).join('')
+      },
+      {
+        title: 'U-Curves: Smiling Playground Swings',
+        inst: 'Trace each deep U-shaped swing curve from left to right!',
+        svg: () => [
+          [170, 140, '#0284c7'], [480, 140, '#db2777'],
+          [170, 430, '#16a34a'], [480, 430, '#ea580c']
+        ].map(([cx, cy, col]) =>
+          tracePath(`M ${cx - 95} ${cy - 55} C ${cx - 95} ${cy + 145}, ${cx + 95} ${cy + 145}, ${cx + 95} ${cy - 55}`, cx - 95, cy - 55, col) + SVG.heart(cx, cy + 10, col)
+        ).join('')
+      },
+      {
+        title: 'Hop Curves: Hungry Bunnies Hopping!',
+        inst: 'Trace the curved bunny hops to help each bunny reach the carrot!',
+        svg: () => [145, 335, 525].map((y, i) =>
+          SVG.bunny(55, y) +
+          tracePath(`M 95 ${y} Q 180 ${y - 105} 265 ${y} Q 350 ${y - 105} 435 ${y} Q 495 ${y - 85} 550 ${y}`, 95, y, ['#db2777','#0284c7','#16a34a'][i]) +
+          SVG.carrot(595, y)
+        ).join('')
+      },
+      {
+        title: 'Rainbow Arches: Trace the Big Rainbow!',
+        inst: 'Trace all 4 colorful rainbow curves from one smiling cloud to the other!',
+        svg: () => `
+          ${SVG.cloud(95, 520)}
+          ${SVG.cloud(555, 520)}
+          ${tracePath('M 95 470 C 95 85, 555 85, 555 470', 95, 470, '#ef4444')}
+          ${tracePath('M 145 470 C 145 155, 505 155, 505 470', 145, 470, '#f59e0b')}
+          ${tracePath('M 195 470 C 195 225, 455 225, 455 470', 195, 470, '#16a34a')}
+          ${tracePath('M 245 470 C 245 295, 405 295, 405 470', 245, 470, '#3b82f6')}
+          ${SVG.star(325, 470)}
+        `
+      },
+      {
+        title: 'Wavy Ocean Lines (~): Swimming Fish',
+        inst: 'Trace the smooth ocean waves as the fish swim across the page!',
+        svg: () => {
+          const cols = ['#38bdf8','#fb7185','#34d399','#a78bfa'];
+          return [105, 250, 395, 540].map((y, i) =>
+            SVG.fish(68, y, cols[i]) +
+            tracePath(`M 118 ${y} Q 190 ${y - 60} 262 ${y} T 406 ${y} T 550 ${y}`, 118, y, '#0284c7') +
+            SVG.star(600, y, cols[i])
+          ).join('');
+        }
+      },
+      {
+        title: 'Gentle Curves: Garden Flower Trails',
+        inst: 'Trace each rolling hill curve cleanly from the green dot to the flower!',
+        svg: () => [120, 270, 420, 565].map((y, i) =>
+          tracePath(`M 70 ${y} Q 185 ${y - 75} 300 ${y} T 535 ${y}`, 70, y, ['#16a34a','#db2777','#ea580c','#7c3aed'][i]) +
+          SVG.flower(590, y, ['#f472b6','#38bdf8','#fbbf24','#a78bfa'][i])
+        ).join('')
+      },
+      {
+        title: 'Mix Fun: Yummy Ice Cream Cones!',
+        inst: 'Trace the slanted cone lines and the curved ice cream scoop on top!',
+        svg: () => [175, 475].map((cx, i) => `
+          ${tracePath(`M ${cx - 85} 230 C ${cx - 85} 85, ${cx + 85} 85, ${cx + 85} 230`, cx - 85, 230, ['#db2777','#0284c7'][i])}
+          <line x1="${cx - 85}" y1="230" x2="${cx + 85}" y2="230" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          ${tracePath(`M ${cx - 85} 235 L ${cx} 540`, cx - 85, 235, '#d97706')}
+          ${tracePath(`M ${cx + 85} 235 L ${cx} 540`, cx + 85, 235, '#d97706')}
+          ${SVG.star(cx, 585)}
+        `).join('')
+      },
+      {
+        title: 'Mix Fun: Sailboat on the Waves!',
+        inst: 'Trace the slanted sails, the curved boat, and the wavy sea below!',
+        svg: () => `
+          <line x1="325" y1="70" x2="325" y2="360" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+          ${tracePath('M 325 75 L 175 340', 325, 75, '#ef4444')}
+          ${tracePath('M 325 75 L 475 340', 325, 75, '#3b82f6')}
+          ${tracePath('M 145 365 C 195 475, 455 475, 505 365', 145, 365, '#ea580c')}
+          ${tracePath('M 65 525 Q 150 475 235 525 T 405 525 T 585 525', 65, 525, '#0284c7')}
+          ${tracePath('M 65 595 Q 150 545 235 595 T 405 595 T 585 595', 65, 595, '#0284c7')}
+        `
+      },
+      {
+        title: 'Super Star Finale: You Did It!',
+        inst: 'Trace the final slanted & curved celebration lines around the Super Star!',
+        svg: () => `
+          <g transform="translate(325,135)">
+            <circle cx="0" cy="0" r="88" fill="#fef9c3" stroke="#eab308" stroke-width="5"/>
+            ${SVG.star(0, -10, '#facc15')}
+            <text x="0" y="48" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="25" font-weight="700" fill="#b45309">AWESOME WORK!</text>
+          </g>
+          ${tracePath('M 85 290 L 225 430 L 325 310 L 425 430 L 565 290', 85, 290, '#7c3aed')}
+          ${tracePath('M 105 495 C 215 625, 435 625, 545 495', 105, 495, '#db2777')}
+          ${SVG.heart(325, 595, '#f43f5e')}
+        `
+      }
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Slanting &amp; Curved Lines Practice</span>
+              <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          <div class="task-banner">
+            <div>
+              <div class="task-title">${p.title}</div>
+              <div class="task-inst">${p.inst}</div>
+            </div>
+            <div class="legend">● Start Here</div>
+          </div>
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
