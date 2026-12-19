@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Boosters (Mazes, Shadow &amp; Odd One Out) • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #7c3aed); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #ede9fe); color: var(--pill-ink, #6d28d9);
+      border: 1.8px solid var(--accent, #7c3aed); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.88rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f5f3ff); border: 1.8px solid var(--accent, #7c3aed);
+      border-radius: 14px; padding: 9px 14px; margin: 7px 0 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.86rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800;
+      color: #6d28d9; background: #ede9fe; border: 1px solid #c4b5fd;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Brain Boosters: Mazes, Shadow &amp; Odd One Out (24 A4 Pages • Jr.KG)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const THEMES = [
+      { accent:'#7c3aed', pillBg:'#ede9fe', pillInk:'#6d28d9', softBg:'#f5f3ff' },
+      { accent:'#0284c7', pillBg:'#e0f2fe', pillInk:'#0369a1', softBg:'#f0f9ff' },
+      { accent:'#16a34a', pillBg:'#dcfce7', pillInk:'#15803d', softBg:'#f0fdf4' },
+      { accent:'#ea580c', pillBg:'#ffedd5', pillInk:'#c2410c', softBg:'#fff7ed' },
+      { accent:'#db2777', pillBg:'#fce7f3', pillInk:'#be185d', softBg:'#fdf2f8' }
+    ];
+
+    const PAGES = [];
+
+    // Page 1: Cover Page
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="185" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="#7c3aed">Brain Boosters</text>
+        <text x="325" y="242" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#0284c7">Mazes, Shadow Match</text>
+        <text x="325" y="292" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="#ea580c">&amp; Odd One Out</text>
+        <rect x="145" y="328" width="360" height="52" rx="26" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="363" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="25" font-weight="700" fill="#ffffff">JR.KG LOGIC WORKBOOK</text>
+        <circle cx="150" cy="454" r="46" fill="#e0e7ff"/><text x="150" y="472" text-anchor="middle" font-size="50">🧩</text>
+        <circle cx="268" cy="454" r="46" fill="#dcfce7"/><text x="268" y="472" text-anchor="middle" font-size="50">🐰</text>
+        <circle cx="385" cy="454" r="46" fill="#fef9c3"/><text x="385" y="472" text-anchor="middle" font-size="50">🔍</text>
+        <circle cx="502" cy="454" r="46" fill="#fce7f3"/><text x="502" y="472" text-anchor="middle" font-size="50">🚀</text>
+        <rect x="150" y="538" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="568" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Jr.KG • Ages 3.5 – 4.5 Years • 24 Pages</text>
+      `
+    });
+
+    // Helper: Clean Printable Rectangular/Grid Maze
+    const MAZES = [
+      { from:'🐝', to:'🌸', title:'Help the Bee Reach the Flower!', col:'#eab308', walls: [[1,0,1,2],[2,1,2,3],[3,0,3,2],[4,2,4,4],[1,3,3,3],[0,4,2,4],[3,4,5,4]] },
+      { from:'🐰', to:'🥕', title:'Help the Bunny Find the Carrot!', col:'#ec4899', walls: [[0,1,2,1],[3,0,3,2],[1,2,1,4],[2,2,4,2],[4,1,4,3],[2,4,4,4],[0,3,1,3]] },
+      { from:'🐶', to:'🦴', title:'Guide the Puppy to Its Bone!', col:'#0284c7', walls: [[1,0,1,1],[2,0,2,2],[0,2,1,2],[3,1,3,3],[1,3,3,3],[4,2,4,4],[2,4,3,4]] },
+      { from:'🐱', to:'🐟', title:'Help the Cat Reach the Fish!', col:'#16a34a', walls: [[0,1,1,1],[2,0,2,2],[3,1,4,1],[1,2,1,4],[2,3,4,3],[4,2,4,3],[3,4,5,4]] },
+      { from:'🐵', to:'🍌', title:'Guide the Monkey to the Banana!', col:'#ea580c', walls: [[1,0,1,2],[2,1,3,1],[4,0,4,2],[0,3,2,3],[3,2,3,4],[1,4,2,4],[4,3,5,3]] },
+      { from:'🐭', to:'🧀', title:'Help the Mouse Find the Cheese!', col:'#7c3aed', walls: [[0,1,2,1],[3,0,3,1],[4,1,4,3],[1,2,3,2],[0,3,1,3],[2,3,2,4],[3,4,4,4]] },
+      { from:'🚀', to:'⭐', title:'Fly the Rocket to the Star!', col:'#2563eb', walls: [[1,0,1,1],[3,0,3,2],[0,2,2,2],[2,3,4,3],[1,3,1,4],[4,1,4,2],[3,4,5,4]] },
+      { from:'🐻', to:'🍯', title:'Help the Bear Find the Honey!', col:'#d97706', walls: [[2,0,2,2],[0,1,1,1],[3,1,4,1],[1,2,1,3],[3,2,3,4],[0,4,2,4],[4,3,5,3]] }
+    ];
+
+    // Pages 2–9: 8 Fun Mazes
+    MAZES.forEach((m) => {
+      PAGES.push({
+        title: m.title,
+        inst: 'Draw a path from START to FINISH without crossing any walls!',
+        svg: () => {
+          const x0 = 95, y0 = 95, cw = 92, ch = 88, cols = 5, rows = 5;
+          const wallLines = m.walls.map(([c1, r1, c2, r2]) =>
+            `<line x1="${x0 + c1 * cw}" y1="${y0 + r1 * ch}" x2="${x0 + c2 * cw}" y2="${y0 + r2 * ch}" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>`
+          ).join('');
+          return `
+            <circle cx="${x0 - 46}" cy="${y0 + 44}" r="36" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+            <text x="${x0 - 46}" y="${y0 + 58}" text-anchor="middle" font-size="40">${m.from}</text>
+            <text x="${x0 - 46}" y="${y0 - 2}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#15803d">START</text>
+
+            <rect x="${x0}" y="${y0}" width="${cols * cw}" height="${rows * ch}" rx="12" fill="#f8fafc" stroke="${m.col}" stroke-width="8"/>
+            <line x1="${x0}" y1="${y0 + 6}" x2="${x0}" y2="${y0 + ch - 6}" stroke="#f8fafc" stroke-width="12"/>
+            <line x1="${x0 + cols * cw}" y1="${y0 + (rows - 1) * ch + 6}" x2="${x0 + cols * cw}" y2="${y0 + rows * ch - 6}" stroke="#f8fafc" stroke-width="12"/>
+            ${wallLines}
+
+            <circle cx="${x0 + cols * cw + 46}" cy="${y0 + rows * ch - 44}" r="36" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+            <text x="${x0 + cols * cw + 46}" y="${y0 + rows * ch - 30}" text-anchor="middle" font-size="40">${m.to}</text>
+            <text x="${x0 + cols * cw + 46}" y="${y0 + rows * ch + 14}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#a16207">FINISH</text>
+
+            <text x="325" y="592" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="600" fill="#64748b">Use a pencil or crayon to trace the path!</text>
+          `;
+        }
+      });
+    });
+
+    // Pages 10–15: Shadow Matching (6 Pages)
+    const SHADOW_SETS = [
+      { title:'Shadow Match: Cute Animals', items:['🐶','🐱','🐰','🐸','🐻'] },
+      { title:'Shadow Match: Yummy Fruits', items:['🍎','🍌','🍇','🍓','🍍'] },
+      { title:'Shadow Match: Vehicles & Travel', items:['🚗','✈️','🚂','🚢','🚲'] },
+      { title:'Shadow Match: Sea Friends', items:['🐟','🐳','🐢','🐙','🦀'] },
+      { title:'Shadow Match: Sky & Nature', items:['☀️','🌈','🌙','🌳','🦋'] },
+      { title:'Shadow Match: Fun Toys & Objects', items:['⚽','🎈','🎁','🪁','👑'] }
+    ];
+    SHADOW_SETS.forEach((ss) => {
+      const shuffled = [ss.items[2], ss.items[4], ss.items[0], ss.items[3], ss.items[1]];
+      PAGES.push({
+        title: ss.title,
+        inst: 'Match each colorful picture on the left to its dark shadow on the right!',
+        svg: () => ss.items.map((em, i) => {
+          const y = 78 + i * 116;
+          const rEm = shuffled[i];
+          return `
+            <rect x="44" y="${y - 44}" width="118" height="88" rx="18" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+            <text x="103" y="${y + 20}" text-anchor="middle" font-size="56">${em}</text>
+            <circle cx="182" cy="${y}" r="8" fill="#16a34a"/>
+            <circle cx="468" cy="${y}" r="8" fill="#0f172a"/>
+            <rect x="488" y="${y - 44}" width="118" height="88" rx="18" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+            <text x="547" y="${y + 20}" text-anchor="middle" font-size="56" style="filter:brightness(0);">${rEm}</text>
+          `;
+        }).join('')
+      });
+    });
+
+    // Pages 16–21: Odd One Out (6 Pages × 4 rows)
+    const ODD_SETS = [
+      { title:'Odd One Out: Fruits & More', rows:[['🍎','🍎','🚗','🍎'],['🍌','🍌','🍌','🐶'],['🍇','⭐','🍇','🍇'],['🍓','🍓','🍓','🎈']] },
+      { title:'Odd One Out: Animals & Things', rows:[['🐶','🐶','🏠','🐶'],['🐱','🐱','🍕','🐱'],['🐘','⚽','🐘','🐘'],['🦁','🦁','🦁','📚']] },
+      { title:'Odd One Out: Shapes & Colors', rows:[['🔴','🔴','🔵','🔴'],['⭐','⭐','⭐','❤️'],['🟨','🟩','🟨','🟨'],['🔺','🔺','🔺','🟢']] },
+      { title:'Odd One Out: Vehicles & Food', rows:[['🚗','🚗','🍦','🚗'],['✈️','✈️','🍎','✈️'],['🚂','🚂','🚂','🌻'],['🚢','🐱','🚢','🚢']] },
+      { title:'Odd One Out: Weather & Sky', rows:[['☀️','☀️','🐸','☀️'],['🌙','🌙','🌙','🍰'],['🌈','🎈','🌈','🌈'],['☁️','☁️','☁️','🥕']] },
+      { title:'Odd One Out: Mixed Challenge!', rows:[['🦋','🦋','🦋','🪨'],['🌸','🌸','🧁','🌸'],['🐳','🚀','🐳','🐳'],['👑','👑','👑','🥦']] }
+    ];
+    ODD_SETS.forEach((os) => {
+      PAGES.push({
+        title: os.title,
+        inst: 'Look carefully at each row and circle the ONE picture that does NOT belong!',
+        svg: () => os.rows.map((row, r) => `
+          <rect x="34" y="${42 + r * 146}" width="582" height="122" rx="22" fill="#f8fafc" stroke="#93c5fd" stroke-width="3"/>
+          ${row.map((em, c) => `
+            <circle cx="${114 + c * 140}" cy="${103 + r * 146}" r="48" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+            <text x="${114 + c * 140}" y="${121 + r * 146}" text-anchor="middle" font-size="54">${em}</text>
+          `).join('')}
+        `).join('')
+      });
+    });
+
+    // Pages 22–23: Complete the Pattern
+    const PATTERNS = [
+      { title:'Complete the Pattern (ABAB Fun!)', rows:[
+        ['🍎','🍌','🍎','🍌','?'],
+        ['⭐','❤️','⭐','❤️','?'],
+        ['🐶','🐱','🐶','🐱','?'],
+        ['🔵','🟡','🔵','🟡','?']
+      ]},
+      { title:'Complete the Pattern (ABC Challenge!)', rows:[
+        ['🍎','🍌','🍇','🍎','?'],
+        ['🚗','✈️','🚂','🚗','?'],
+        ['🔴','🟢','🔵','🔴','?'],
+        ['☀️','🌙','⭐','☀️','?']
+      ]}
+    ];
+    PATTERNS.forEach((pt) => {
+      PAGES.push({
+        title: pt.title,
+        inst: 'Look at the pattern carefully and draw the picture that comes NEXT in the ? box!',
+        svg: () => pt.rows.map((row, r) => `
+          <rect x="28" y="${42 + r * 146}" width="594" height="122" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="2.8"/>
+          ${row.map((em, c) => {
+            const isQ = em === '?';
+            return `
+              <rect x="${48 + c * 114}" y="${60 + r * 146}" width="94" height="86" rx="16" fill="${isQ ? '#fef9c3' : '#f8fafc'}" stroke="${isQ ? '#eab308' : '#cbd5e1'}" stroke-width="${isQ ? 3.5 : 2}" ${isQ ? 'stroke-dasharray="7 5"' : ''}/>
+              <text x="${95 + c * 114}" y="${118 + r * 146}" text-anchor="middle" font-size="${isQ ? 42 : 48}" font-family="Fredoka,sans-serif" font-weight="700" fill="${isQ ? '#ca8a04' : '#0f172a'}">${em}</text>
+            `;
+          }).join('')}
+        `).join('')
+      });
+    });
+
+    // Page 24: Certificate
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#c4b5fd" stroke-width="6" stroke-dasharray="14 10"/>
+        <g transform="translate(325,165) scale(2.8)">
+          <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+          <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+          <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#7c3aed">Brain Champion!</text>
+        <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0284c7">Certificate of Achievement</text>
+        <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+        <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">has finished the</text>
+        <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ea580c">Brain Boosters (Mazes &amp; Puzzles) Book</text>
+        <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+        <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        <text x="95" y="135" text-anchor="middle" font-size="48">🧩</text>
+        <text x="555" y="135" text-anchor="middle" font-size="48">🏆</text>
+        <text x="95" y="375" text-anchor="middle" font-size="48">🔍</text>
+        <text x="555" y="375" text-anchor="middle" font-size="48">🚀</text>
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Brain Boosters (Mazes, Shadow &amp; Odd One Out)</span>
+              <span class="age-tag">Jr.KG (3.5–4.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          ${p.noBanner ? '' : `
+            <div class="task-banner">
+              <div>
+                <div class="task-title">${p.title}</div>
+                <div class="task-inst">${p.inst}</div>
+              </div>
+              <div class="legend">● Brain Fun</div>
+            </div>
+          `}
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
