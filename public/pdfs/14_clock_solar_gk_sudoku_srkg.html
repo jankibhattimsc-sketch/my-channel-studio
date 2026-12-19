@@ -318,10 +318,10 @@
       ].map(([em,lbl,desc,col,bg],i) => {
         const y = 32 + i * 198;
         return `
-          <rect x="36" y="${y}" width="578" height="172" rx="24" fill="${bg}" stroke="${col}" stroke-width="4"/>
-          <text x="115" y="${y + 108}" text-anchor="middle" font-size="76">${em}</text>
-          <text x="200" y="${y + 72}" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="${col}">${lbl}</text>
-          <text x="200" y="${y + 118}" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#1e293b">${desc}</text>
+          <rect x="28" y="${y}" width="594" height="172" rx="24" fill="${bg}" stroke="${col}" stroke-width="4"/>
+          <text x="102" y="${y + 108}" text-anchor="middle" font-size="72">${em}</text>
+          <text x="172" y="${y + 72}" font-family="Fredoka,sans-serif" font-size="33" font-weight="700" fill="${col}">${lbl}</text>
+          <text x="172" y="${y + 114}" font-family="Nunito,sans-serif" font-size="18.5" font-weight="800" fill="#1e293b">${desc}</text>
         `;
       }).join('')
     });
