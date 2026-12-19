@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1–50 &amp; Shapes Printable Flashcards • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 22px;
+      border: 4px solid var(--accent, #0284c7); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .page-badge {
+      background: var(--pill-bg, #e0f2fe); color: var(--pill-ink, #0369a1);
+      border: 1.8px solid var(--accent, #0284c7); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .cut-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px dashed #94a3b8;
+    }
+    .card-grid-4 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 14px; margin: 10px 0;
+    }
+    .num-card {
+      border-radius: 22px; border: 3.5px dashed var(--c, #0284c7);
+      background: linear-gradient(165deg, var(--bg, #f0f9ff) 0%, #ffffff 60%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 14px; text-align: center;
+    }
+    .num-big { font-family: 'Fredoka', sans-serif; font-size: 6.2rem; font-weight: 700; color: var(--c, #0284c7); line-height: 1; }
+    .num-word { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; font-weight: 700; color: #0f172a; }
+    .num-pill { font-size: 0.85rem; font-weight: 800; color: var(--c, #0284c7); background: #fff; border: 2px solid var(--c, #0284c7); padding: 3px 14px; border-radius: 999px; }
+    .shape-card {
+      flex: 1; margin: 8px 0; border-radius: 28px;
+      background: linear-gradient(170deg, var(--soft-bg, #f0f9ff) 0%, #ffffff 55%, var(--pill-bg, #e0f2fe) 100%);
+      border: 4px dashed var(--accent, #0284c7);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 22px; text-align: center;
+    }
+    .shape-title { font-family: 'Fredoka', sans-serif; font-size: 4rem; font-weight: 700; color: var(--accent, #0284c7); }
+    .shape-fact { background: var(--accent, #0284c7); color: #fff; padding: 9px 26px; border-radius: 999px; font-family: 'Fredoka', sans-serif; font-size: 1.45rem; font-weight: 700; }
+    .shape-ex { background: #fff; border: 2.5px solid var(--accent, #0284c7); border-radius: 18px; padding: 12px 22px; font-size: 1.25rem; font-weight: 800; color: #334155; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">🔺 1–50 &amp; Shapes Printable Flashcards (20 A4 Pages • FREE BONUS)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Print, Cut &amp; Laminate!</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const WORDS = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+      'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty',
+      'Twenty-One','Twenty-Two','Twenty-Three','Twenty-Four','Twenty-Five','Twenty-Six','Twenty-Seven','Twenty-Eight','Twenty-Nine','Thirty',
+      'Thirty-One','Thirty-Two','Thirty-Three','Thirty-Four','Thirty-Five','Thirty-Six','Thirty-Seven','Thirty-Eight','Thirty-Nine','Forty',
+      'Forty-One','Forty-Two','Forty-Three','Forty-Four','Forty-Five','Forty-Six','Forty-Seven','Forty-Eight','Forty-Nine','Fifty'];
+
+    const CARD_COLORS = [
+      ['#dc2626','#fef2f2'], ['#0284c7','#f0f9ff'], ['#16a34a','#f0fdf4'], ['#7c3aed','#f5f3ff'],
+      ['#ea580c','#fff7ed'], ['#db2777','#fdf2f8'], ['#0d9488','#f0fdfa'], ['#ca8a04','#fefce8']
+    ];
+
+    const ALL_ITEMS = [];
+    for (let n = 1; n <= 50; n++) ALL_ITEMS.push({ txt: String(n), word: WORDS[n], tag: 'NUMBER CARD' });
+    ALL_ITEMS.push({ txt: '+', word: 'Plus (Add)', tag: 'MATH SIGN' });
+    ALL_ITEMS.push({ txt: '−', word: 'Minus (Subtract)', tag: 'MATH SIGN' });
+
+    let html = '';
+    let pageNum = 0;
+
+    // Pages 1–13: 4 cards per page (52 cards = 1..50 + Plus + Minus)
+    for (let i = 0; i < ALL_ITEMS.length; i += 4) {
+      pageNum++;
+      const [accent, softBg] = CARD_COLORS[(pageNum - 1) % CARD_COLORS.length];
+      const chunk = ALL_ITEMS.slice(i, i + 4);
+      html += `
+        <section class="page" style="--accent:${accent}; --pill-bg:${softBg}; --pill-ink:${accent}; --soft-bg:${softBg};">
+          <div class="page-header">
+            <span class="page-badge">Page ${pageNum} • 1–50 &amp; Shapes Printable Flashcards</span>
+            <span class="cut-tag">✂ Print • Cut • Laminate</span>
+          </div>
+          <div class="card-grid-4">
+            ${chunk.map((it, idx) => {
+              const [c, bg] = CARD_COLORS[(i + idx) % CARD_COLORS.length];
+              return `
+                <div class="num-card" style="--c:${c}; --bg:${bg};">
+                  <div class="num-pill">${it.tag}</div>
+                  <div class="num-big">${it.txt}</div>
+                  <div class="num-word">${it.word}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Free Bonus Flashcard Edition</span>
+            <span>Page ${pageNum} of 20</span>
+          </div>
+        </section>
+      `;
+    }
+
+    // Pages 14–20: 7 Full-Size Shapes Flashcards
+    const SHAPES = [
+      { name:'Circle', fact:'0 Corners • Perfectly Round!', ex:'⚽ Ball  •  🍊 Orange  •  🕐 Clock', col:'#ef4444', bg:'#fef2f2', svg:`<circle cx="150" cy="150" r="122" fill="#fca5a5" stroke="#dc2626" stroke-width="10"/>` },
+      { name:'Square', fact:'4 Equal Sides • 4 Corners!', ex:'🎁 Gift Box  •  🪟 Window  •  🎲 Dice', col:'#2563eb', bg:'#eff6ff', svg:`<rect x="34" y="34" width="232" height="232" rx="14" fill="#93c5fd" stroke="#2563eb" stroke-width="10"/>` },
+      { name:'Triangle', fact:'3 Sides • 3 Corners!', ex:'🍕 Pizza Slice  •  ⛺ Tent  •  🚩 Flag', col:'#16a34a', bg:'#f0fdf4', svg:`<polygon points="150,24 276,264 24,264" fill="#86efac" stroke="#16a34a" stroke-width="10" stroke-linejoin="round"/>` },
+      { name:'Rectangle', fact:'2 Long Sides • 2 Short Sides!', ex:'📘 Book  •  🚪 Door  •  📺 TV Screen', col:'#7c3aed', bg:'#f5f3ff', svg:`<rect x="14" y="66" width="272" height="168" rx="14" fill="#c4b5fd" stroke="#7c3aed" stroke-width="10"/>` },
+      { name:'Star', fact:'5 Shiny Points!', ex:'⭐ Sky Star  •  🏆 Trophy  •  🪄 Magic Wand', col:'#d97706', bg:'#fffbeb', svg:`<polygon points="150,18 186,108 282,114 208,176 232,272 150,220 68,272 92,176 18,114 114,108" fill="#fde047" stroke="#d97706" stroke-width="9" stroke-linejoin="round"/>` },
+      { name:'Heart', fact:'Full of Love & Smiles!', ex:'❤️ Love Card  •  🍓 Strawberry  •  🎁 Gift', col:'#db2777', bg:'#fdf2f8', svg:`<path d="M150 264 C 24 184, 16 44, 100 44 C 132 44, 150 76, 150 76 C 150 76, 168 44, 200 44 C 284 44, 276 184, 150 264 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="10" stroke-linejoin="round"/>` },
+      { name:'Oval', fact:'Like a Stretched Circle!', ex:'🥚 Egg  •  🎈 Balloon  •  🍉 Watermelon', col:'#0284c7', bg:'#f0f9ff', svg:`<ellipse cx="150" cy="150" rx="102" ry="132" fill="#7dd3fc" stroke="#0284c7" stroke-width="10"/>` }
+    ];
+
+    SHAPES.forEach((s) => {
+      pageNum++;
+      html += `
+        <section class="page" style="--accent:${s.col}; --pill-bg:${s.bg}; --pill-ink:${s.col}; --soft-bg:${s.bg};">
+          <div class="page-header">
+            <span class="page-badge">Page ${pageNum} • 1–50 &amp; Shapes Printable Flashcards</span>
+            <span class="cut-tag">✂ Print • Cut • Laminate</span>
+          </div>
+          <div class="shape-card">
+            <div class="shape-title">${s.name}</div>
+            <svg viewBox="0 0 300 300" style="width:290px; height:290px;">
+              ${s.svg}
+              <circle cx="122" cy="142" r="9" fill="#0f172a"/><circle cx="178" cy="142" r="9" fill="#0f172a"/>
+              <path d="M130 168 Q150 188 170 168" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <div class="shape-fact">${s.fact}</div>
+            <div class="shape-ex">Real Examples: ${s.ex}</div>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Free Bonus Flashcard Edition</span>
+            <span>Page ${pageNum} of 20</span>
+          </div>
+        </section>
+      `;
+    });
+
+    document.getElementById('workbook').innerHTML = html;
+  </script>
+</body>
+</html>
