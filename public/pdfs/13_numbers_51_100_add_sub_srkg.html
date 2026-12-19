@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numbers 51–100 + Visual Addition &amp; Subtraction • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #16a34a); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #dcfce7); color: var(--pill-ink, #15803d);
+      border: 1.8px solid var(--accent, #16a34a); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.84rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f0fdf4); border: 1.8px solid var(--accent, #16a34a);
+      border-radius: 14px; padding: 9px 14px; margin: 7px 0 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.86rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">➕ Numbers 51–100 + Visual Addition &amp; Subtraction (24 A4 Pages • Sr.KG)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const THEMES = [
+      { accent:'#16a34a', pillBg:'#dcfce7', pillInk:'#15803d', softBg:'#f0fdf4' },
+      { accent:'#0284c7', pillBg:'#e0f2fe', pillInk:'#0369a1', softBg:'#f0f9ff' },
+      { accent:'#ea580c', pillBg:'#ffedd5', pillInk:'#c2410c', softBg:'#fff7ed' },
+      { accent:'#7c3aed', pillBg:'#ede9fe', pillInk:'#6d28d9', softBg:'#f5f3ff' },
+      { accent:'#db2777', pillBg:'#fce7f3', pillInk:'#be185d', softBg:'#fdf2f8' }
+    ];
+
+    // True single-dot centerline SVG digit paths (0–9)
+    const DIGIT_PATHS = {
+      '0': { d: ['M 14 4 C 26 4, 27 52, 14 52 C 1 52, 2 4, 14 4'], dot: [14, 4] },
+      '1': { d: ['M 7 14 L 16 4 L 16 52'], dot: [7, 14] },
+      '2': { d: ['M 4 16 C 4 4, 25 4, 25 17 C 25 29, 4 40, 4 52 L 26 52'], dot: [4, 16] },
+      '3': { d: ['M 5 12 C 10 4, 25 4, 25 16 C 25 26, 16 28, 10 28 C 18 28, 26 31, 26 41 C 26 52, 10 54, 4 46'], dot: [5, 12] },
+      '4': { d: ['M 21 52 L 21 4 L 3 36 L 27 36'], dot: [21, 4] },
+      '5': { d: ['M 24 4 L 6 4 L 5 26 C 11 21, 25 21, 25 38 C 25 52, 10 54, 4 46'], dot: [24, 4] },
+      '6': { d: ['M 23 9 C 14 1, 4 12, 4 32 C 4 50, 25 54, 25 38 C 25 25, 9 24, 5 33'], dot: [23, 9] },
+      '7': { d: ['M 3 5 L 26 5 L 10 52'], dot: [3, 5] },
+      '8': { d: ['M 14 26 C 5 26, 5 4, 14 4 C 24 4, 24 26, 14 26 C 3 26, 3 52, 14 52 C 26 52, 26 26, 14 26'], dot: [14, 4] },
+      '9': { d: ['M 24 22 C 20 31, 4 31, 4 17 C 4 3, 25 3, 25 24 C 25 44, 16 53, 7 49'], dot: [24, 22] }
+    };
+
+    function drawSingleDotNumber(num, cx, yTop, showDot = true) {
+      const s = String(num);
+      const digitW = s.length >= 3 ? 25 : 30;
+      const sc = s.length >= 3 ? 0.85 : 0.96;
+      const startX = cx - (s.length * digitW) / 2;
+      return s.split('').map((ch, idx) => {
+        const dp = DIGIT_PATHS[ch];
+        if (!dp) return '';
+        return `
+          <g transform="translate(${startX + idx * digitW},${yTop}) scale(${sc})">
+            ${dp.d.map(path => `<path d="${path}" fill="none" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.4 7.8"/>`).join('')}
+            ${showDot ? `<circle cx="${dp.dot[0]}" cy="${dp.dot[1]}" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>` : ''}
+          </g>
+        `;
+      }).join('');
+    }
+
+    const PAGES = [];
+
+    // Page 1: Cover Page
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#f0fdf4" stroke="#86efac" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="182" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#16a34a">Numbers 51 – 100</text>
+        <text x="325" y="238" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="#0284c7">+ Visual Addition &amp;</text>
+        <text x="325" y="288" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#ea580c">Subtraction</text>
+        <rect x="140" y="324" width="370" height="52" rx="26" fill="#7c3aed" stroke="#5b21b6" stroke-width="3"/>
+        <text x="325" y="359" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ffffff">SR.KG MATH WORKBOOK</text>
+        <circle cx="145" cy="452" r="46" fill="#fee2e2"/><text x="145" y="470" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="#dc2626">51</text>
+        <circle cx="265" cy="452" r="46" fill="#dcfce7"/><text x="265" y="470" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="#16a34a">2+3</text>
+        <circle cx="385" cy="452" r="46" fill="#fef9c3"/><text x="385" y="470" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" font-weight="700" fill="#ca8a04">7−2</text>
+        <circle cx="505" cy="452" r="46" fill="#ede9fe"/><text x="505" y="470" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#7c3aed">100</text>
+        <rect x="150" y="538" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="568" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Sr.KG • Ages 4.5 – 6 Years • 24 Pages</text>
+      `
+    });
+
+    // Pages 2–6: Single-Dot Tracing 51–100
+    for (let g = 0; g < 5; g++) {
+      const start = 51 + g * 10;
+      const end = start + 9;
+      PAGES.push({
+        title: `Single-Dot Trace: Numbers ${start} to ${end}`,
+        inst: 'Start at the green dot and trace each single-dot number neatly!',
+        svg: () => {
+          let out = '';
+          for (let i = 0; i < 10; i++) {
+            const num = start + i;
+            const col = i % 2;
+            const row = Math.floor(i / 2);
+            const x = 28 + col * 304;
+            const y = 18 + row * 124;
+            const c = ['#16a34a','#0284c7','#db2777','#7c3aed','#ea580c'][row];
+            out += `
+              <rect x="${x}" y="${y}" width="286" height="106" rx="16" fill="#f8fafc" stroke="${c}" stroke-width="2.8"/>
+              <text x="${x + 54}" y="${y + 72}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="${num >= 100 ? 44 : 50}" font-weight="700" fill="${c}">${num}</text>
+              <line x1="${x + 102}" y1="${y + 24}" x2="${x + 274}" y2="${y + 24}" stroke="#fca5a5" stroke-width="1.3"/>
+              <line x1="${x + 102}" y1="${y + 52}" x2="${x + 274}" y2="${y + 52}" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="${x + 102}" y1="${y + 80}" x2="${x + 274}" y2="${y + 80}" stroke="#fca5a5" stroke-width="1.4"/>
+              ${drawSingleDotNumber(num, x + 148, y + 25, true)}
+              ${drawSingleDotNumber(num, x + 232, y + 25, false)}
+            `;
+          }
+          return out;
+        }
+      });
+    }
+
+    // Page 7: Missing Numbers 51–100 Chart
+    PAGES.push({
+      title: 'Missing Numbers Chart: 51 to 100',
+      inst: 'Fill in every missing number inside the yellow blank boxes in order!',
+      svg: () => {
+        const missing = new Set([52,55,58,61,64,67,70,73,76,79,82,85,88,91,94,97,100]);
+        let out = '';
+        for (let i = 0; i < 50; i++) {
+          const num = 51 + i;
+          const c = i % 10, r = Math.floor(i / 10);
+          const x = 35 + c * 58, y = 48 + r * 110;
+          const blank = missing.has(num);
+          const col = ['#16a34a','#0284c7','#7c3aed','#ea580c','#db2777'][r];
+          out += `
+            <rect x="${x}" y="${y}" width="54" height="96" rx="10" fill="${blank ? '#fef9c3' : '#f8fafc'}" stroke="${blank ? '#eab308' : col}" stroke-width="${blank ? 3 : 2}" ${blank ? 'stroke-dasharray="6 4"' : ''}/>
+            <text x="${x + 27}" y="${y + 56}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="${blank ? '#eab308' : '#0f172a'}">${blank ? '?' : num}</text>
+          `;
+        }
+        return out;
+      }
+    });
+
+    // Page 8: Full 1–100 Quick Chart
+    PAGES.push({
+      title: 'My 1 to 100 Number Chart (Read & Practice!)',
+      inst: 'Point and read from 1 to 100 out loud with your parent or teacher!',
+      svg: () => {
+        let out = '';
+        for (let i = 0; i < 100; i++) {
+          const num = i + 1;
+          const c = i % 10, r = Math.floor(i / 10);
+          const x = 35 + c * 58, y = 20 + r * 58;
+          const isTen = num % 10 === 0;
+          out += `
+            <rect x="${x}" y="${y}" width="53" height="52" rx="8" fill="${isTen ? '#dcfce7' : (r % 2 === 0 ? '#f0f9ff' : '#fdf2f8')}" stroke="${isTen ? '#16a34a' : '#cbd5e1'}" stroke-width="1.5"/>
+            <text x="${x + 26.5}" y="${y + 34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="${isTen ? '#15803d' : '#0f172a'}">${num}</text>
+          `;
+        }
+        return out;
+      }
+    });
+
+    // Pages 9–14: Visual Addition Fun (6 pages × 4 sums)
+    const ADD_SETS = [
+      [['🍎',1,2],['⭐',2,2],['🐟',2,1],['🌸',3,1]],
+      [['🎈',2,3],['🍓',3,2],['🦋',1,4],['🍊',4,1]],
+      [['🚗',3,3],['🐣',4,2],['🍇',2,4],['🍭',5,1]],
+      [['🌻',4,3],['🐳',3,4],['🍩',5,2],['🍎',2,5]],
+      [['⭐',4,4],['🐟',5,3],['🌸',3,5],['🎈',6,2]],
+      [['🍓',5,4],['🦋',4,5],['🍊',5,5],['🚗',6,3]]
+    ];
+    ADD_SETS.forEach((rows, si) => {
+      PAGES.push({
+        title: `Visual Addition Fun (+) • Set ${si + 1}`,
+        inst: 'Count both groups of cute pictures, add them together, and write the total!',
+        svg: () => rows.map(([em, a, b], ri) => {
+          const y = 26 + ri * 150;
+          const col = ['#16a34a','#0284c7','#db2777','#ea580c'][ri];
+          const drawGroup = (cnt, cx) => {
+            const cols = Math.min(cnt, 3);
+            const rowsN = Math.ceil(cnt / 3);
+            let out = '';
+            for (let k = 0; k < cnt; k++) {
+              const ix = cx - ((cols - 1) * 34) / 2 + (k % 3) * 34;
+              const iy = y + 66 - ((rowsN - 1) * 32) / 2 + Math.floor(k / 3) * 32;
+              out += `<text x="${ix}" y="${iy}" text-anchor="middle" font-size="30">${em}</text>`;
+            }
+            return out;
+          };
+          return `
+            <rect x="26" y="${y}" width="598" height="128" rx="20" fill="#f8fafc" stroke="${col}" stroke-width="3"/>
+            ${drawGroup(a, 108)}
+            <text x="108" y="${y + 118}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" fill="${col}">${a}</text>
+            <text x="208" y="${y + 74}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#16a34a">+</text>
+            ${drawGroup(b, 308)}
+            <text x="308" y="${y + 118}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" fill="${col}">${b}</text>
+            <text x="415" y="${y + 74}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#64748b">=</text>
+            <rect x="468" y="${y + 22}" width="124" height="84" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="7 5"/>
+            <text x="530" y="${y + 78}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" fill="#cbd5e1">?</text>
+          `;
+        }).join('')
+      });
+    });
+
+    // Pages 15–20: Visual Subtraction Fun (6 pages × 4 sums with X cross-out)
+    const SUB_SETS = [
+      [['🍎',3,1],['⭐',4,1],['🐟',3,2],['🌸',5,1]],
+      [['🎈',5,2],['🍓',4,2],['🦋',6,1],['🍊',5,3]],
+      [['🚗',6,2],['🐣',7,2],['🍇',6,3],['🍭',7,3]],
+      [['🌻',8,2],['🐳',7,4],['🍩',8,3],['🍎',9,2]],
+      [['⭐',8,4],['🐟',9,3],['🌸',8,5],['🎈',9,4]],
+      [['🍓',10,2],['🦋',10,4],['🍊',9,5],['🚗',10,5]]
+    ];
+    SUB_SETS.forEach((rows, si) => {
+      PAGES.push({
+        title: `Visual Subtraction Fun (−) • Set ${si + 1}`,
+        inst: 'Count the pictures left AFTER crossing out the red ones, and write the answer!',
+        svg: () => rows.map(([em, a, b], ri) => {
+          const y = 26 + ri * 150;
+          const col = ['#ea580c','#7c3aed','#0284c7','#db2777'][ri];
+          const cols = Math.min(a, 5);
+          const rowsN = Math.ceil(a / 5);
+          let icons = '';
+          for (let k = 0; k < a; k++) {
+            const ix = 76 + (k % 5) * 58;
+            const iy = rowsN === 1 ? y + 66 : y + 46 + Math.floor(k / 5) * 44;
+            const crossed = k >= a - b;
+            icons += `<text x="${ix}" y="${iy}" text-anchor="middle" font-size="34" opacity="${crossed ? 0.45 : 1}">${em}</text>`;
+            if (crossed) icons += `<line x1="${ix - 18}" y1="${iy - 22}" x2="${ix + 18}" y2="${iy + 8}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>`;
+          }
+          return `
+            <rect x="26" y="${y}" width="598" height="128" rx="20" fill="#f8fafc" stroke="${col}" stroke-width="3"/>
+            ${icons}
+            <text x="415" y="${y + 72}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" font-weight="700" fill="#0f172a">${a} − ${b} =</text>
+            <rect x="498" y="${y + 22}" width="102" height="84" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="3.5" stroke-dasharray="7 5"/>
+            <text x="549" y="${y + 78}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="36" fill="#cbd5e1">?</text>
+          `;
+        }).join('')
+      });
+    });
+
+    // Pages 21–22: Greater Than, Less Than, Equal (> < =)
+    const CMP_SETS = [
+      [[12,8],[5,9],[15,15],[24,19],[31,40],[50,50]],
+      [[62,58],[77,81],[69,69],[84,72],[90,95],[100,99]]
+    ];
+    CMP_SETS.forEach((pairs, ci) => {
+      PAGES.push({
+        title: `Compare Numbers: > , < or = (Part ${ci + 1})`,
+        inst: 'Write > (greater), < (less), or = (equal) inside each yellow circle!',
+        svg: () => pairs.map(([a, b], i) => {
+          const y = 32 + i * 98;
+          const col = ['#0284c7','#16a34a','#7c3aed','#ea580c','#db2777','#0d9488'][i];
+          return `
+            <rect x="65" y="${y}" width="150" height="76" rx="16" fill="#f8fafc" stroke="${col}" stroke-width="3.5"/>
+            <text x="140" y="${y + 52}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="42" font-weight="700" fill="${col}">${a}</text>
+            <circle cx="325" cy="${y + 38}" r="38" fill="#fef9c3" stroke="#eab308" stroke-width="3.5" stroke-dasharray="7 5"/>
+            <text x="325" y="${y + 50}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" fill="#cbd5e1">?</text>
+            <rect x="435" y="${y}" width="150" height="76" rx="16" fill="#f8fafc" stroke="${col}" stroke-width="3.5"/>
+            <text x="510" y="${y + 52}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="42" font-weight="700" fill="${col}">${b}</text>
+          `;
+        }).join('')
+      });
+    });
+
+    // Page 23: Skip Counting by 2s, 5s & 10s
+    PAGES.push({
+      title: 'Skip Counting by 2s, 5s & 10s!',
+      inst: 'Fill in the blank bubbles to jump forward by 2s, 5s, and 10s!',
+      svg: () => [
+        { lbl:'Jump by 2s:', col:'#0284c7', vals:['2','4','?','8','?','12'] },
+        { lbl:'Jump by 5s:', col:'#16a34a', vals:['5','10','?','20','?','30'] },
+        { lbl:'Jump by 10s:', col:'#7c3aed', vals:['10','20','?','40','?','60'] }
+      ].map((r, ri) => {
+        const y = 105 + ri * 185;
+        return `
+          <text x="45" y="${y - 68}" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="${r.col}">${r.lbl}</text>
+          <line x1="65" y1="${y}" x2="585" y2="${y}" stroke="#cbd5e1" stroke-width="5" stroke-dasharray="8 6"/>
+          ${r.vals.map((v, ci) => {
+            const cx = 75 + ci * 100;
+            const isQ = v === '?';
+            return `
+              <circle cx="${cx}" cy="${y}" r="42" fill="${isQ ? '#fef9c3' : r.col}" stroke="${isQ ? '#eab308' : r.col}" stroke-width="3.5" ${isQ ? 'stroke-dasharray="7 5"' : ''}/>
+              <text x="${cx}" y="${y + 13}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" font-weight="700" fill="${isQ ? '#ca8a04' : '#ffffff'}">${v}</text>
+            `;
+          }).join('')}
+        `;
+      }).join('')
+    });
+
+    // Page 24: Certificate
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#86efac" stroke-width="6" stroke-dasharray="14 10"/>
+        <g transform="translate(325,165) scale(2.8)">
+          <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+          <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+          <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#16a34a">Math Master!</text>
+        <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0284c7">Certificate of Achievement</text>
+        <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+        <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">has finished the</text>
+        <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="23" font-weight="700" fill="#ea580c">Numbers 51–100 + Add &amp; Sub Book</text>
+        <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+        <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        <text x="95" y="135" text-anchor="middle" font-size="48">➕</text>
+        <text x="555" y="135" text-anchor="middle" font-size="48">🏆</text>
+        <text x="95" y="375" text-anchor="middle" font-size="48">💯</text>
+        <text x="555" y="375" text-anchor="middle" font-size="48">🎉</text>
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Numbers 51–100 + Visual Addition &amp; Subtraction</span>
+              <span class="age-tag">Sr.KG (4.5–6 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          ${p.noBanner ? '' : `
+            <div class="task-banner">
+              <div>
+                <div class="task-title">${p.title}</div>
+                <div class="task-inst">${p.inst}</div>
+              </div>
+              <div class="legend">● Math Fun</div>
+            </div>
+          `}
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
