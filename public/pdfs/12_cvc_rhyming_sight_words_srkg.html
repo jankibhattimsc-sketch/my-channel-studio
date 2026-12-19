@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Letter CVC Words, Rhyming &amp; Sight Words • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #0284c7); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #e0f2fe); color: var(--pill-ink, #0369a1);
+      border: 1.8px solid var(--accent, #0284c7); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.86rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f0f9ff); border: 1.8px solid var(--accent, #0284c7);
+      border-radius: 14px; padding: 9px 14px; margin: 7px 0 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.86rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800;
+      color: #0369a1; background: #e0f2fe; border: 1px solid #7dd3fc;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📖 3-Letter CVC Words, Rhyming &amp; Sight Words (24 A4 Pages • Sr.KG)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const THEMES = [
+      { accent:'#0284c7', pillBg:'#e0f2fe', pillInk:'#0369a1', softBg:'#f0f9ff' },
+      { accent:'#16a34a', pillBg:'#dcfce7', pillInk:'#15803d', softBg:'#f0fdf4' },
+      { accent:'#db2777', pillBg:'#fce7f3', pillInk:'#be185d', softBg:'#fdf2f8' },
+      { accent:'#ea580c', pillBg:'#ffedd5', pillInk:'#c2410c', softBg:'#fff7ed' },
+      { accent:'#7c3aed', pillBg:'#ede9fe', pillInk:'#6d28d9', softBg:'#f5f3ff' }
+    ];
+
+    const PAGES = [];
+
+    // Page 1: Cover Page
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="182" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#0284c7">3-Letter CVC Words</text>
+        <text x="325" y="238" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#16a34a">Rhyming Words &amp;</text>
+        <text x="325" y="290" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="42" font-weight="700" fill="#ea580c">Sight Words</text>
+        <rect x="140" y="326" width="370" height="52" rx="26" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="361" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ffffff">SR.KG READING WORKBOOK</text>
+        <circle cx="145" cy="452" r="46" fill="#fee2e2"/><text x="145" y="468" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#dc2626">CAT</text>
+        <circle cx="265" cy="452" r="46" fill="#dcfce7"/><text x="265" y="468" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#16a34a">DOG</text>
+        <circle cx="385" cy="452" r="46" fill="#fef9c3"/><text x="385" y="468" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#ca8a04">SUN</text>
+        <circle cx="505" cy="452" r="46" fill="#ede9fe"/><text x="505" y="468" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#7c3aed">PEN</text>
+        <rect x="150" y="538" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="568" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Sr.KG • Ages 4.5 – 6 Years • 24 Pages</text>
+      `
+    });
+
+    // Pages 2–11: 10 CVC Word Families
+    const FAMILIES = [
+      { fam:'-at', words:[['c','a','t','🐱'],['h','a','t','👒'],['m','a','t','🧶'],['b','a','t','🦇']] },
+      { fam:'-an', words:[['f','a','n','🪭'],['v','a','n','🚐'],['p','a','n','🍳'],['c','a','n','🥫']] },
+      { fam:'-ap', words:[['c','a','p','🧢'],['m','a','p','🗺️'],['t','a','p','🚰'],['n','a','p','😴']] },
+      { fam:'-et', words:[['p','e','t','🐶'],['n','e','t','🥅'],['j','e','t','✈️'],['w','e','t','💧']] },
+      { fam:'-en', words:[['p','e','n','🖊️'],['h','e','n','🐔'],['t','e','n','🔟'],['m','e','n','👨‍👩‍👦']] },
+      { fam:'-ig', words:[['p','i','g','🐷'],['d','i','g','⛏️'],['w','i','g','💇'],['f','i','g','🫐']] },
+      { fam:'-ip', words:[['l','i','p','👄'],['z','i','p','🤐'],['t','i','p','💡'],['s','i','p','🥤']] },
+      { fam:'-og', words:[['d','o','g','🐕'],['f','o','g','🌫️'],['l','o','g','🪵'],['h','o','g','🐗']] },
+      { fam:'-ot', words:[['p','o','t','🍲'],['h','o','t','🔥'],['c','o','t','🛏️'],['d','o','t','🔴']] },
+      { fam:'-ug', words:[['m','u','g','☕'],['b','u','g','🐞'],['r','u','g','🧺'],['h','u','g','🤗']] }
+    ];
+
+    FAMILIES.forEach((f, fi) => {
+      PAGES.push({
+        title: `Word Family "${f.fam}" • Read & Write`,
+        inst: `Blend the sounds together (e.g. c + a + t = cat), read aloud, and write each word in the boxes!`,
+        svg: () => f.words.map(([c1, v, c2, em], i) => {
+          const y = 26 + i * 150;
+          const col = ['#0284c7','#16a34a','#db2777','#ea580c'][i];
+          return `
+            <rect x="28" y="${y}" width="594" height="128" rx="20" fill="#f8fafc" stroke="${col}" stroke-width="3"/>
+            <circle cx="96" cy="${y + 64}" r="46" fill="#ffffff" stroke="${col}" stroke-width="2.8"/>
+            <text x="96" y="${y + 82}" text-anchor="middle" font-size="52">${em}</text>
+            ${[c1, v, c2].map((ch, bi) => `
+              <rect x="${168 + bi * 66}" y="${y + 24}" width="54" height="58" rx="12" fill="${bi === 1 ? '#fef9c3' : '#ffffff'}" stroke="${col}" stroke-width="2.5"/>
+              <text x="${195 + bi * 66}" y="${y + 66}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#0f172a">${ch}</text>
+            `).join('')}
+            <text x="380" y="${y + 65}" font-family="Fredoka,sans-serif" font-size="30" fill="#64748b">=</text>
+            <rect x="415" y="${y + 22}" width="182" height="62" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="506" y="${y + 65}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#cbd5e1">${c1}${v}${c2}</text>
+            <line x1="168" y1="${y + 108}" x2="597" y2="${y + 108}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+          `;
+        }).join('')
+      });
+    });
+
+    // Pages 12–15: Missing Middle Vowel (a, e, i, o, u)
+    const VOWEL_PAGES = [
+      [['c','a','t','🐱'],['p','e','n','🖊️'],['p','i','g','🐷'],['d','o','g','🐕'],['m','u','g','☕']],
+      [['b','a','t','🦇'],['h','e','n','🐔'],['z','i','p','🤐'],['p','o','t','🍲'],['b','u','g','🐞']],
+      [['f','a','n','🪭'],['n','e','t','🥅'],['l','i','p','👄'],['h','o','t','🔥'],['s','u','n','☀️']],
+      [['c','a','p','🧢'],['j','e','t','✈️'],['w','i','g','💇'],['l','o','g','🪵'],['r','u','g','🧺']]
+    ];
+    VOWEL_PAGES.forEach((rows, pi) => {
+      PAGES.push({
+        title: `Missing Vowel Fun (a, e, i, o, u) • Set ${pi + 1}`,
+        inst: 'Say each picture name and write the correct missing VOWEL in the yellow box!',
+        svg: () => `
+          <rect x="85" y="14" width="480" height="46" rx="23" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+          <text x="325" y="45" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#a16207">Vowels:   a   •   e   •   i   •   o   •   u</text>
+          ${rows.map(([c1, v, c2, em], ri) => {
+            const y = 78 + ri * 108;
+            const col = ['#0284c7','#16a34a','#db2777','#ea580c','#7c3aed'][ri];
+            return `
+              <rect x="38" y="${y}" width="574" height="90" rx="18" fill="#f8fafc" stroke="${col}" stroke-width="2.8"/>
+              <text x="108" y="${y + 62}" text-anchor="middle" font-size="50">${em}</text>
+              <text x="235" y="${y + 62}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#0f172a">${c1}</text>
+              <rect x="285" y="${y + 12}" width="78" height="66" rx="14" fill="#fef9c3" stroke="#eab308" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="324" y="${y + 58}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" fill="#cbd5e1">?</text>
+              <text x="415" y="${y + 62}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#0f172a">${c2}</text>
+            `;
+          }).join('')}
+        `
+      });
+    });
+
+    // Pages 16–19: Rhyming Words Matching
+    const RHYMES = [
+      { title:'Rhyming Words Match (Part 1)', pairs:[['cat','hat'],['dog','log'],['pen','hen'],['bug','mug'],['sun','run']] },
+      { title:'Rhyming Words Match (Part 2)', pairs:[['cap','map'],['fan','van'],['lip','zip'],['pot','hot'],['net','jet']] },
+      { title:'Rhyming Words Match (Part 3)', pairs:[['pig','wig'],['bat','mat'],['can','pan'],['cot','dot'],['rug','hug']] },
+      { title:'Rhyming Words Match (Part 4)', pairs:[['red','bed'],['box','fox'],['cup','pup'],['bee','tree'],['star','car']] }
+    ];
+    RHYMES.forEach((rm) => {
+      const rightWords = [rm.pairs[2][1], rm.pairs[4][1], rm.pairs[0][1], rm.pairs[3][1], rm.pairs[1][1]];
+      PAGES.push({
+        title: rm.title,
+        inst: 'Read aloud and draw a line to match words that SOUND the same at the end!',
+        svg: () => rm.pairs.map((p, i) => {
+          const y = 78 + i * 116;
+          const col = ['#0284c7','#16a34a','#db2777','#ea580c','#7c3aed'][i];
+          return `
+            <rect x="48" y="${y - 40}" width="175" height="80" rx="18" fill="#f8fafc" stroke="${col}" stroke-width="3.5"/>
+            <text x="135" y="${y + 14}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="${col}">${p[0]}</text>
+            <circle cx="242" cy="${y}" r="8" fill="#16a34a"/>
+            <circle cx="408" cy="${y}" r="8" fill="#0f172a"/>
+            <rect x="428" y="${y - 40}" width="175" height="80" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+            <text x="515" y="${y + 14}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#0f172a">${rightWords[i]}</text>
+          `;
+        }).join('')
+      });
+    });
+
+    // Pages 20–23: High-Frequency Sight Words (6 words per page = 24 words!)
+    const SIGHT = [
+      ['the','and','is','in','it','to'],
+      ['you','he','she','we','my','me'],
+      ['for','are','on','at','up','go'],
+      ['can','see','big','like','come','play']
+    ];
+    SIGHT.forEach((words, si) => {
+      PAGES.push({
+        title: `Sight Words Practice (Set ${si + 1})`,
+        inst: 'Read each sight word out loud, color the bubble, and practice writing it twice!',
+        svg: () => words.map((w, i) => {
+          const y = 26 + i * 100;
+          const col = ['#0284c7','#16a34a','#db2777','#ea580c','#7c3aed','#0d9488'][i];
+          return `
+            <rect x="28" y="${y}" width="594" height="82" rx="16" fill="#f8fafc" stroke="${col}" stroke-width="2.6"/>
+            <rect x="44" y="${y + 13}" width="142" height="56" rx="14" fill="${col}"/>
+            <text x="115" y="${y + 53}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#ffffff">${w}</text>
+            <rect x="210" y="${y + 13}" width="180" height="56" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="300" y="${y + 52}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" fill="#cbd5e1">${w}</text>
+            <rect x="414" y="${y + 13}" width="188" height="56" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          `;
+        }).join('')
+      });
+    });
+
+    // Page 24: Certificate
+    PAGES.push({
+      noBanner: true,
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#7dd3fc" stroke-width="6" stroke-dasharray="14 10"/>
+        <g transform="translate(325,165) scale(2.8)">
+          <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+          <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+          <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#0284c7">Reading Star!</text>
+        <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#16a34a">Certificate of Achievement</text>
+        <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+        <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">has finished the</text>
+        <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ea580c">CVC, Rhyming &amp; Sight Words Book</text>
+        <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+        <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        <text x="95" y="135" text-anchor="middle" font-size="48">📖</text>
+        <text x="555" y="135" text-anchor="middle" font-size="48">🏆</text>
+        <text x="95" y="375" text-anchor="middle" font-size="48">⭐</text>
+        <text x="555" y="375" text-anchor="middle" font-size="48">🎉</text>
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • 3-Letter CVC Words, Rhyming &amp; Sight Words</span>
+              <span class="age-tag">Sr.KG (4.5–6 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          ${p.noBanner ? '' : `
+            <div class="task-banner">
+              <div>
+                <div class="task-title">${p.title}</div>
+                <div class="task-inst">${p.inst}</div>
+              </div>
+              <div class="legend">● Reading Fun</div>
+            </div>
+          `}
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>

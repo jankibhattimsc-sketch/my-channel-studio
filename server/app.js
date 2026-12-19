@@ -199,7 +199,8 @@ const DEFAULT_WHATSAPP_PAGE = {
     { id: 'j2', title: 'Beginning Phonics Sounds & Missing Letters', coverTitle: 'Beginning Phonics Sounds & Missing Letters', cat: 'Jr.KG', pages: 24, emoji: '🔊', url: '/pdfs/08_phonics_missing_letters_jrkg.pdf', coverUrl: '' },
     { id: 'j3', title: 'Numbers 1–50 Counting, Before/After & Missing', coverTitle: 'Numbers 1–50 Counting, Before/After & Missing', cat: 'Jr.KG', pages: 26, emoji: '🧮', url: '/pdfs/09_numbers_1_to_50_jrkg.pdf', coverUrl: '' },
     { id: 'j4', title: 'Brain Boosters (Mazes, Shadow & Odd One Out)', coverTitle: 'Brain Boosters (Mazes, Shadow & Odd One Out)', cat: 'Jr.KG', pages: 24, emoji: '🧩', url: '/pdfs/10_brain_boosters_jrkg.pdf', coverUrl: '' },
-    { id: 's1', title: 'Cursive Strokes & Small Cursive a–z', coverTitle: 'Cursive Strokes & Small Cursive a–z', cat: 'Sr.KG', pages: 30, emoji: '✍️', url: '/pdfs/11_cursive_strokes_az_srkg.pdf', coverUrl: '' }
+    { id: 's1', title: 'Cursive Strokes & Small Cursive a–z', coverTitle: 'Cursive Strokes & Small Cursive a–z', cat: 'Sr.KG', pages: 30, emoji: '✍️', url: '/pdfs/11_cursive_strokes_az_srkg.pdf', coverUrl: '' },
+    { id: 's2', title: '3-Letter CVC Words, Rhyming & Sight Words', coverTitle: '3-Letter CVC Words, Rhyming & Sight Words', cat: 'Sr.KG', pages: 24, emoji: '📖', url: '/pdfs/12_cvc_rhyming_sight_words_srkg.pdf', coverUrl: '' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
