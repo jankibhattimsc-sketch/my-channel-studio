@@ -549,7 +549,7 @@
     // ── 3. 100+ PDF TRACKER & PROMPT GENERATOR ──
     const BASE_PDFS = [
       // Nursery (25)
-      ['n1','Standing & Sleeping Lines Tracing','Nursery',15],
+      ['n1','Standing & Sleeping Lines Tracing','Nursery',15,'/pdfs/01_standing_sleeping_lines_nursery.html'],
       ['n2','Slanting & Curved Lines Practice','Nursery',15],
       ['n3','Zigzag, Loops & Wave Strokes','Nursery',15],
       ['n4','Big Capital Letters A to F Tracing','Nursery',12],
@@ -652,7 +652,7 @@
       ['b23','My Daily Routine & Good Habit Chart','Bonus & Coloring',10],
       ['b24','Alphabet Hat & Crown Craft Templates','Bonus & Coloring',26],
       ['b25','Complete 100-Page Mega Revision Test','Bonus & Coloring',25]
-    ].map(([id, title, cat, pages]) => ({ id, title, cat, pages }));
+    ].map(([id, title, cat, pages, url]) => ({ id, title, cat, pages, url: url || '' }));
 
     let trackerState = { doneIds: [], customItems: [] };
     let filterStatus = 'all';
@@ -767,7 +767,10 @@ Design & Content Rules:
                 <div class="pdf-meta">${item.cat} • ${item.pages || 15} A4 Pages</div>
               </div>
             </label>
-            <button type="button" class="btn btn-amber" style="padding:6px 11px; font-size:0.78rem; flex-shrink:0;" data-prompt-id="${item.id}">📋 Prompt</button>
+            <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+              ${item.url ? `<a href="${item.url}" target="_blank" class="btn btn-green" style="padding:6px 11px; font-size:0.78rem;">📄 ખોલો</a>` : ''}
+              <button type="button" class="btn btn-amber" style="padding:6px 11px; font-size:0.78rem;" data-prompt-id="${item.id}">📋 Prompt</button>
+            </div>
           </div>
         `;
       }).join('');
