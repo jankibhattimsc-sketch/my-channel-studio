@@ -126,13 +126,45 @@
       `
     });
 
-    // Pages 2–6: Tracing Numbers 1–10, 11–20, 21–30, 31–40, 41–50
+    // True single-dot centerline SVG paths for digits 0–9 (in 0..32 x 0..56 box)
+    const DIGIT_PATHS = {
+      '0': { d: ['M 16 4 C 28 4, 29 52, 16 52 C 3 52, 4 4, 16 4'], dot: [16, 4] },
+      '1': { d: ['M 9 14 L 18 4 L 18 52'], dot: [9, 14] },
+      '2': { d: ['M 5 16 C 5 4, 27 4, 27 17 C 27 29, 5 40, 5 52 L 28 52'], dot: [5, 16] },
+      '3': { d: ['M 6 12 C 12 4, 27 4, 27 16 C 27 26, 18 28, 12 28 C 20 28, 28 31, 28 41 C 28 52, 12 54, 5 46'], dot: [6, 12] },
+      '4': { d: ['M 23 52 L 23 4 L 4 36 L 29 36'], dot: [23, 4] },
+      '5': { d: ['M 26 4 L 7 4 L 6 26 C 12 21, 27 21, 27 38 C 27 52, 12 54, 5 46'], dot: [26, 4] },
+      '6': { d: ['M 25 9 C 16 1, 5 12, 5 32 C 5 50, 27 54, 27 38 C 27 25, 10 24, 6 33'], dot: [25, 9] },
+      '7': { d: ['M 4 5 L 28 5 L 11 52'], dot: [4, 5] },
+      '8': { d: ['M 16 26 C 6 26, 6 4, 16 4 C 26 4, 26 26, 16 26 C 4 26, 4 52, 16 52 C 28 52, 28 26, 16 26'], dot: [16, 4] },
+      '9': { d: ['M 26 22 C 22 31, 5 31, 5 17 C 5 3, 27 3, 27 24 C 27 44, 17 53, 8 49'], dot: [26, 22] }
+    };
+
+    function drawSingleDotNumber(num, cx, yTop, showDot = true) {
+      const s = String(num);
+      const digitW = 34;
+      const totalW = s.length * digitW;
+      let startX = cx - totalW / 2;
+      return s.split('').map((ch, idx) => {
+        const dp = DIGIT_PATHS[ch];
+        if (!dp) return '';
+        const tx = startX + idx * digitW;
+        return `
+          <g transform="translate(${tx},${yTop})">
+            ${dp.d.map(path => `<path d="${path}" fill="none" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.4 7.8"/>`).join('')}
+            ${showDot ? `<circle cx="${dp.dot[0]}" cy="${dp.dot[1]}" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>` : ''}
+          </g>
+        `;
+      }).join('');
+    }
+
+    // Pages 2–6: Single-Dot Tracing Numbers 1–10, 11–20, 21–30, 31–40, 41–50
     for (let g = 0; g < 5; g++) {
       const start = g * 10 + 1;
       const end = start + 9;
       PAGES.push({
-        title: `Trace & Practice Numbers ${start} to ${end}`,
-        inst: 'Trace each dotted number carefully inside the colorful guide box!',
+        title: `Single-Dot Trace: Numbers ${start} to ${end}`,
+        inst: 'Start at the green dot and connect the single dots neatly for each number!',
         svg: () => {
           let out = '';
           for (let i = 0; i < 10; i++) {
@@ -144,11 +176,12 @@
             const c = ['#0284c7','#16a34a','#db2777','#7c3aed','#ea580c'][row];
             out += `
               <rect x="${x}" y="${y}" width="286" height="106" rx="16" fill="#f8fafc" stroke="${c}" stroke-width="2.8"/>
-              <text x="${x + 56}" y="${y + 72}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="54" font-weight="700" fill="${c}">${num}</text>
-              <line x1="${x + 108}" y1="${y + 20}" x2="${x + 268}" y2="${y + 20}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <line x1="${x + 108}" y1="${y + 84}" x2="${x + 268}" y2="${y + 84}" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="${x + 150}" y="${y + 71}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="50" font-weight="700" fill="none" stroke="#334155" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round">${num}</text>
-              <text x="${x + 230}" y="${y + 71}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="50" font-weight="700" fill="none" stroke="#64748b" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round">${num}</text>
+              <text x="${x + 54}" y="${y + 72}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="${c}">${num}</text>
+              <line x1="${x + 104}" y1="${y + 24}" x2="${x + 272}" y2="${y + 24}" stroke="#fca5a5" stroke-width="1.3"/>
+              <line x1="${x + 104}" y1="${y + 52}" x2="${x + 272}" y2="${y + 52}" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="${x + 104}" y1="${y + 80}" x2="${x + 272}" y2="${y + 80}" stroke="#fca5a5" stroke-width="1.4"/>
+              ${drawSingleDotNumber(num, x + 148, y + 25, true)}
+              ${drawSingleDotNumber(num, x + 230, y + 25, false)}
             `;
           }
           return out;
