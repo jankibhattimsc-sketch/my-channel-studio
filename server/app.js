@@ -188,7 +188,15 @@ const DEFAULT_WHATSAPP_PAGE = {
     { title: 'Creative Coloring', subtitle: 'Bold Motor-Skill Outlines', imageUrl: '/images/kids_samples/promo_creative_coloring.jpg' },
     { title: 'A–Z Flashcards', subtitle: 'Cut, Play & Learn Cards', imageUrl: '/images/kids_samples/promo_az_flashcards.jpg' }
   ],
-  books: []
+  books: [
+    { id: 'n1', title: 'Standing & Sleeping Lines Tracing', coverTitle: 'Standing & Sleeping Lines Tracing', cat: 'Nursery', pages: 15, emoji: '✏️', url: '/pdfs/01_standing_sleeping_lines_nursery.pdf', coverUrl: '' },
+    { id: 'n2', title: 'Slanting & Curved Lines Practice', coverTitle: 'Slanting & Curved Lines Practice', cat: 'Nursery', pages: 15, emoji: '🌈', url: '/pdfs/02_slanting_curved_lines_nursery.pdf', coverUrl: '' },
+    { id: 'n3', title: 'Zigzag, Loops & Wave Strokes', coverTitle: 'Zigzag, Loops & Wave Strokes', cat: 'Nursery', pages: 15, emoji: '🌊', url: '/pdfs/03_zigzag_loops_waves_nursery.pdf', coverUrl: '' },
+    { id: 'n4', title: 'Big Capital Letters A to F Tracing', coverTitle: 'Big Capital Letters A to F Tracing', cat: 'Nursery', pages: 15, emoji: '🍎', url: '/pdfs/04_capital_a_to_f_tracing_nursery.pdf', coverUrl: '' },
+    { id: 'n5', title: 'Big Capital Letters G to Z Tracing', coverTitle: 'Big Capital Letters G to Z Tracing', cat: 'Nursery', pages: 22, emoji: '🍇', url: '/pdfs/05_capital_g_to_z_tracing_nursery.pdf', coverUrl: '' },
+    { id: 'n6', title: 'Numbers 1–10, Shapes, Colors & Opposites', coverTitle: 'Numbers 1–10, Shapes, Colors & Opposites', cat: 'Nursery', pages: 20, emoji: '🔢', url: '/pdfs/06_numbers_shapes_colors_opposites_nursery.pdf', coverUrl: '' },
+    { id: 'j1', title: 'Small Letters a–z + Aa–Zz Matching Book', coverTitle: 'Small Letters a–z + Aa–Zz Matching Book', cat: 'Jr.KG', pages: 16, emoji: '🅰️', url: '/pdfs/07_small_letters_az_matching_jrkg.pdf', coverUrl: '' }
+  ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
   try {
@@ -212,7 +220,7 @@ app.get('/api/whatsapp-page-config', (req, res) => {
           topBannerUrl: saved.topBannerUrl || DEFAULT_WHATSAPP_PAGE.topBannerUrl,
           heroImageUrl: saved.heroImageUrl || DEFAULT_WHATSAPP_PAGE.heroImageUrl,
           samples: mergedSamples,
-          books: Array.isArray(saved.books) ? saved.books : []
+          books: (Array.isArray(saved.books) && saved.books.length) ? saved.books : DEFAULT_WHATSAPP_PAGE.books
         }
       });
     }

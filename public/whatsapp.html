@@ -457,9 +457,9 @@
       <div class="tab-panel" id="level-panel"></div>
     </section>
 
-    <section id="bundle-books-section" class="sec" style="display:none; background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%); border-top:1px solid var(--border);">
+    <section id="bundle-books-section" class="sec" style="background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%); border-top:1px solid var(--border);">
       <h2 class="sec-title">📚 Books Included in This ₹51 Bundle</h2>
-      <p class="sec-sub" id="bundle-books-sub">Colorful A4 Print-Ready Workbooks • Instant Download</p>
+      <p class="sec-sub" id="bundle-books-sub">7 Complete Book Covers • 118+ Printable A4 Pages</p>
       <div id="bundle-books-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
       <a class="btn-wa rzp-link" href="https://rzp.io/rzp/HZcZvWRx" target="_blank" rel="noopener" style="margin-top:16px;">
         <span>Unlock All Books for ₹51 →</span>
@@ -724,15 +724,22 @@
       });
     }
 
+    const DEFAULT_BUNDLE_BOOKS = [
+      { id: 'n1', title: 'Standing & Sleeping Lines Tracing', coverTitle: 'Standing & Sleeping Lines Tracing', cat: 'Nursery', pages: 15, emoji: '✏️', url: '/pdfs/01_standing_sleeping_lines_nursery.pdf' },
+      { id: 'n2', title: 'Slanting & Curved Lines Practice', coverTitle: 'Slanting & Curved Lines Practice', cat: 'Nursery', pages: 15, emoji: '🌈', url: '/pdfs/02_slanting_curved_lines_nursery.pdf' },
+      { id: 'n3', title: 'Zigzag, Loops & Wave Strokes', coverTitle: 'Zigzag, Loops & Wave Strokes', cat: 'Nursery', pages: 15, emoji: '🌊', url: '/pdfs/03_zigzag_loops_waves_nursery.pdf' },
+      { id: 'n4', title: 'Big Capital Letters A to F Tracing', coverTitle: 'Big Capital Letters A to F Tracing', cat: 'Nursery', pages: 15, emoji: '🍎', url: '/pdfs/04_capital_a_to_f_tracing_nursery.pdf' },
+      { id: 'n5', title: 'Big Capital Letters G to Z Tracing', coverTitle: 'Big Capital Letters G to Z Tracing', cat: 'Nursery', pages: 22, emoji: '🍇', url: '/pdfs/05_capital_g_to_z_tracing_nursery.pdf' },
+      { id: 'n6', title: 'Numbers 1–10, Shapes, Colors & Opposites', coverTitle: 'Numbers 1–10, Shapes, Colors & Opposites', cat: 'Nursery', pages: 20, emoji: '🔢', url: '/pdfs/06_numbers_shapes_colors_opposites_nursery.pdf' },
+      { id: 'j1', title: 'Small Letters a–z + Aa–Zz Matching Book', coverTitle: 'Small Letters a–z + Aa–Zz Matching Book', cat: 'Jr.KG', pages: 16, emoji: '🅰️', url: '/pdfs/07_small_letters_az_matching_jrkg.pdf' }
+    ];
+
     function renderBundleBooks() {
       const sec = document.getElementById('bundle-books-section');
       const grid = document.getElementById('bundle-books-grid');
       const sub = document.getElementById('bundle-books-sub');
-      const books = Array.isArray(currentCfg.books) ? currentCfg.books : [];
-      if (!sec || !grid || !books.length) {
-        if (sec) sec.style.display = 'none';
-        return;
-      }
+      const books = (Array.isArray(currentCfg.books) && currentCfg.books.length) ? currentCfg.books : DEFAULT_BUNDLE_BOOKS;
+      if (!sec || !grid) return;
       sec.style.display = 'block';
       const totalPages = books.reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
       if (sub) sub.textContent = `${books.length} Complete Book Covers • ${totalPages}+ Printable A4 Pages`;
@@ -757,6 +764,7 @@
         `;
       }).join('');
     }
+    renderBundleBooks();
 
     async function loadConfig() {
       try {
