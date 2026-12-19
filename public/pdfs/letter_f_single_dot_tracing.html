@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter F — Single-Dot Tracing Book • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid #0284c7; padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #bae6fd; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: #e0f2fe; color: #0369a1; border: 1.5px solid #0284c7;
+      padding: 4px 12px; border-radius: 999px; font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: #f0f9ff; border: 1.5px solid #38bdf8;
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.32rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #bae6fd; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Letter F — Single-Dot Tracing Book (10 Pure A4 Pages)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Single-Dot Clean Style • Pure Topic: ONLY Letter F</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    // Pure SINGLE-DOT tracing (no gray double bar!)
+    function guideLines(yTop, h = 110) {
+      return `
+        <line x1="28" y1="${yTop}" x2="622" y2="${yTop}" stroke="#fca5a5" stroke-width="1.6"/>
+        <line x1="28" y1="${yTop + h * 0.5}" x2="622" y2="${yTop + h * 0.5}" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <line x1="28" y1="${yTop + h}" x2="622" y2="${yTop + h}" stroke="#fca5a5" stroke-width="1.8"/>
+      `;
+    }
+
+    // Capital F in 0..90 x 0..110 box — PURE SINGLE DOTS (• • •)
+    function dotF(x, y, scale = 1, showGuides = true) {
+      const sw = scale > 1.3 ? 4.8 : 4.2;
+      const gap = scale > 1.3 ? 11 : 12;
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <line x1="20" y1="8" x2="20" y2="102" stroke="#1e293b" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0.5 ${gap}"/>
+          <line x1="20" y1="8" x2="76" y2="8" stroke="#1e293b" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0.5 ${gap}"/>
+          <line x1="20" y1="54" x2="66" y2="54" stroke="#1e293b" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0.5 ${gap}"/>
+          ${showGuides ? `
+            <circle cx="20" cy="8" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+            <text x="8" y="18" font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#16a34a">1</text>
+            <text x="48" y="2" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#0284c7">2</text>
+            <text x="44" y="48" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#d97706">3</text>
+          ` : ''}
+        </g>
+      `;
+    }
+
+    // Small f in 0..60 x 0..110 box — PURE SINGLE DOTS
+    function dotf(x, y, scale = 1, showStart = true) {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <path d="M 46 18 C 46 6, 26 6, 26 24 L 26 102" fill="none" stroke="#1e293b" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="0.5 12"/>
+          <line x1="12" y1="52" x2="44" y2="52" stroke="#1e293b" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="0.5 12"/>
+          ${showStart ? `<circle cx="46" cy="18" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.6"/>` : ''}
+        </g>
+      `;
+    }
+
+    function fHero(word, emoji) {
+      return `
+        <rect x="36" y="18" width="578" height="232" rx="22" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+        ${dotF(95, 34, 1.8, true)}
+        <circle cx="445" cy="112" r="66" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+        <text x="445" y="135" text-anchor="middle" font-size="68">${emoji}</text>
+        <text x="445" y="224" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#0369a1">F is for ${word}</text>
+      `;
+    }
+
+    function traceRows(startY, rowCount, fn) {
+      let out = '';
+      for (let r = 0; r < rowCount; r++) {
+        const y = startY + r * 145;
+        out += guideLines(y, 110);
+        for (let c = 0; c < 5; c++) out += fn(48 + c * 116, y, r, c);
+      }
+      return out;
+    }
+
+    const PAGES = [
+      {
+        title: 'Letter F • F is for Fish!',
+        inst: 'Trace the giant single-dot F following 1 → 2 → 3, then trace every F below.',
+        svg: () => fHero('Fish', '🐟') + traceRows(295, 2, (x, y) => dotF(x, y, 0.96, true))
+      },
+      {
+        title: 'Letter F • F is for Flower!',
+        inst: 'Connect the single dots neatly to make clean Capital F letters.',
+        svg: () => fHero('Flower', '🌸') + traceRows(295, 2, (x, y) => dotF(x, y, 0.96, true))
+      },
+      {
+        title: 'Letter F • F is for Frog!',
+        inst: 'Trace straight down first, then across the top and middle lines.',
+        svg: () => fHero('Frog', '🐸') + traceRows(295, 2, (x, y) => dotF(x, y, 0.96, true))
+      },
+      {
+        title: 'Letter F • F is for Fox!',
+        inst: 'Practice tracing all 10 clean single-dot F letters below.',
+        svg: () => fHero('Fox', '🦊') + traceRows(295, 2, (x, y) => dotF(x, y, 0.96, false))
+      },
+      {
+        title: 'Full Page Practice: Capital F (15 Letters)',
+        inst: 'Trace the first row with dots, then trace and try on your own!',
+        svg: () => traceRows(35, 4, (x, y, r) => r < 3 ? dotF(x, y, 0.96, r === 0) : dotF(x, y, 0.96, false))
+      },
+      {
+        title: 'Lowercase f • Single-Dot Practice!',
+        inst: 'Start at the green dot, curve over and down, then cross the middle line.',
+        svg: () => `
+          <rect x="36" y="18" width="578" height="225" rx="22" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+          ${dotf(135, 34, 1.75, true)}
+          <circle cx="445" cy="112" r="64" fill="#ffffff" stroke="#16a34a" stroke-width="3.5"/>
+          <text x="445" y="135" text-anchor="middle" font-size="66">🍓</text>
+          <text x="445" y="218" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" font-weight="700" fill="#15803d">f is for Fruit</text>
+          ${traceRows(295, 2, (x, y) => dotf(x + 12, y, 0.96, true))}
+        `
+      },
+      {
+        title: 'Capital F & Small f Together (F f)',
+        inst: 'Trace each F f pair carefully using single-dot guides!',
+        svg: () => [40, 190, 340, 490].map(y =>
+          guideLines(y, 110) +
+          [40, 235, 430].map(x => dotF(x, y, 0.92, true) + dotf(x + 88, y, 0.92, true)).join('')
+        ).join('')
+      },
+      {
+        title: 'Full Page Practice: Single-Dot Ff Mastery',
+        inst: 'Trace all F and f pairs neatly inside the guide lines.',
+        svg: () => [40, 190, 340, 490].map(y =>
+          guideLines(y, 110) +
+          [40, 235, 430].map(x => dotF(x, y, 0.92, false) + dotf(x + 88, y, 0.92, false)).join('')
+        ).join('')
+      },
+      {
+        title: 'Find & Circle Every Letter F!',
+        inst: 'Look carefully at all the bubbles and circle ONLY the Capital F letters!',
+        svg: () => {
+          const letters = ['F','E','A','F','B','F','C','F','E','D','F','B','F','E','F','A'];
+          return letters.map((ch, i) => {
+            const cx = 100 + (i % 4) * 150;
+            const cy = 95 + Math.floor(i / 4) * 145;
+            return `
+              <circle cx="${cx}" cy="${cy}" r="50" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+              <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="52" font-weight="700" fill="#0f172a">${ch}</text>
+            `;
+          }).join('');
+        }
+      },
+      {
+        title: 'Super Star Finale: Letter F Champion!',
+        inst: 'Trace your final row of clean single-dot F & f to earn your Gold Star!',
+        svg: () => `
+          <g transform="translate(325,135)">
+            <circle cx="0" cy="0" r="105" fill="#fef9c3" stroke="#f59e0b" stroke-width="6"/>
+            <circle cx="0" cy="0" r="92" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+            <g transform="translate(0,-16) scale(2.3)">
+              <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+              <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+              <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <rect x="-102" y="46" width="204" height="34" rx="17" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="0" y="70" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#ffffff">LETTER F STAR!</text>
+          </g>
+          ${guideLines(305, 110)}
+          ${[48, 164, 280, 396, 512].map(x => dotF(x, 305, 0.96, true)).join('')}
+          ${guideLines(465, 110)}
+          ${[56, 172, 288, 404, 520].map(x => dotf(x, 465, 0.96, true)).join('')}
+        `
+      }
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => `
+      <section class="page">
+        <div class="page-header">
+          <div class="header-top">
+            <span class="page-badge">Page ${idx + 1} • Letter F Single-Dot Tracing</span>
+            <span class="age-tag">Nursery • Pure Topic: F</span>
+          </div>
+          <div class="name-date-row">
+            <div>Name: <span class="line-blank"></span></div>
+            <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+          </div>
+        </div>
+        <div class="task-banner">
+          <div>
+            <div class="task-title">${p.title}</div>
+            <div class="task-inst">${p.inst}</div>
+          </div>
+          <div class="legend">● Start Dot</div>
+        </div>
+        <div class="canvas-area">
+          <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Single-Dot Tracing Edition</span>
+          <span>Page ${idx + 1} of ${PAGES.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
