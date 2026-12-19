@@ -457,15 +457,6 @@
       <div class="tab-panel" id="level-panel"></div>
     </section>
 
-    <section id="bundle-books-section" class="sec" style="background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%); border-top:1px solid var(--border);">
-      <h2 class="sec-title">📚 Books Included in This ₹51 Bundle</h2>
-      <p class="sec-sub" id="bundle-books-sub">7 Complete Book Covers • 118+ Printable A4 Pages</p>
-      <div id="bundle-books-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
-      <a class="btn-wa rzp-link" href="https://rzp.io/rzp/HZcZvWRx" target="_blank" rel="noopener" style="margin-top:16px;">
-        <span>Unlock All Books for ₹51 →</span>
-      </a>
-    </section>
-
     <section class="sec sec-alt">
       <h2 class="sec-title">Worksheet Bundle Previews</h2>
       <p class="sec-sub">Crisp A4 Print-Ready Pages • Unlimited Printing Forever</p>
@@ -491,6 +482,13 @@
           <li>✓ Instant WhatsApp &amp; Google Drive PDF Access</li>
           <li>✓ Lifetime Access — Print Unlimited Copies</li>
         </ul>
+        <details id="bundle-books-section" style="background:#ffffff; border:1.5px solid #a7f3d0; border-radius:14px; padding:10px 12px; margin:2px 0 4px;">
+          <summary id="bundle-books-sub" style="cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; font-size:0.84rem; font-weight:800; color:#065f46; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span>📚 View Included Books (7 Books • 118+ Pages)</span>
+            <span style="font-size:0.78rem; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 8px; border-radius:999px;">Show ▾</span>
+          </summary>
+          <div id="bundle-books-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;"></div>
+        </details>
         <a class="btn-wa rzp-link" href="https://rzp.io/rzp/HZcZvWRx" target="_blank" rel="noopener">
           <span>Pay ₹51 &amp; Get Instant PDF Access →</span>
         </a>
@@ -742,7 +740,9 @@
       if (!sec || !grid) return;
       sec.style.display = 'block';
       const totalPages = books.reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
-      if (sub) sub.textContent = `${books.length} Complete Book Covers • ${totalPages}+ Printable A4 Pages`;
+      if (sub) {
+        sub.innerHTML = `<span>📚 View Included Books (${books.length} Books • ${totalPages}+ Pages)</span><span style="font-size:0.74rem; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 8px; border-radius:999px; white-space:nowrap;">Show ▾</span>`;
+      }
       const PAL = {
         'Nursery': { primary: '#16a34a', soft: '#dcfce7', bg: '#f0fdf4', badge: 'NURSERY' },
         'Jr.KG': { primary: '#0284c7', soft: '#e0f2fe', bg: '#f0f9ff', badge: 'JR.KG' },
