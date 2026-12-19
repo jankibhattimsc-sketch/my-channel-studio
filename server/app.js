@@ -178,7 +178,7 @@ const DEFAULT_WHATSAPP_PAGE = {
   subheadline: 'Replace screen time with joyful hands-on learning. Get crisp A4 printable PDFs for Alphabet Tracing, Counting, Phonics, Coloring & Flashcards in 60 seconds.',
   whatsappUrl: 'https://wa.me/?text=Hi%2C%20I%20want%20to%20order%20the%201000%2B%20Kids%20Worksheets%20Mega%20Bundle!',
   playStoreUrl: '',
-  metaPixelId: '',
+  metaPixelId: '1134052296123112',
   memberCountText: 'Trusted by 20,000+ Parents & Preschool Teachers',
   topBannerUrl: '/images/kids_samples/gyan_yatra_top_banner.jpg',
   heroImageUrl: '/images/kids_samples/hero_kidsbooks_cover.jpg',
