@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Star Certificates, Stickers &amp; Habit Chart • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #f59e0b); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .page-badge {
+      background: var(--pill-bg, #fef3c7); color: var(--pill-ink, #b45309);
+      border: 1.8px solid var(--accent, #f59e0b); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.86rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 6px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">🏆 Super Star Certificates, Stickers &amp; Habit Chart (12 A4 Pages • FREE BONUS)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Book 18 of 18 — Grand Finale!</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const PAGES = [];
+
+    // Page 1: Cover Page
+    PAGES.push({
+      accent:'#d97706', bg:'#fef3c7',
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#fffbeb" stroke="#fcd34d" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="182" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#d97706">Super Star</text>
+        <text x="325" y="238" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#0284c7">Certificates, Stickers</text>
+        <text x="325" y="290" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#16a34a">&amp; Habit Charts</text>
+        <rect x="145" y="326" width="360" height="52" rx="26" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="361" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ffffff">FREE REWARD BONUS PACK</text>
+        <text x="325" y="458" text-anchor="middle" font-size="76" letter-spacing="16">🏆 ⭐ 🎖️ ✅</text>
+        <rect x="150" y="538" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="568" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Ages 3 – 6 Years • 12 Printable Pages</text>
+      `
+    });
+
+    // Pages 2–6: 5 Printable Certificates
+    const CERTS = [
+      ['Super Star Learner!','For doing awesome work every single day!','#d97706','#fef3c7','🌟'],
+      ['Alphabet Master!','For reading and writing A to Z with joy!','#0284c7','#e0f2fe','📚'],
+      ['Math Champion!','For amazing counting, shapes & numbers!','#16a34a','#dcfce7','🧮'],
+      ['Best Behavior Award!','For kindness, sharing & listening well!','#db2777','#fce7f3','💖'],
+      ['No-Screen-Time Hero!','For loving books, coloring & creative play!','#7c3aed','#ede9fe','🦸']
+    ];
+    CERTS.forEach(([title, reason, col, bg, em]) => {
+      PAGES.push({
+        accent: col, bg,
+        svg: () => `
+          <rect x="24" y="18" width="602" height="604" rx="28" fill="${bg}" stroke="${col}" stroke-width="6"/>
+          <rect x="40" y="34" width="570" height="572" rx="22" fill="#ffffff" stroke="${col}" stroke-width="3" stroke-dasharray="12 8"/>
+          <g transform="translate(325,152) scale(2.7)">
+            <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+            <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+            <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <text x="325" y="278" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="${col}">${title}</text>
+          <text x="325" y="318" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#475569">CERTIFICATE OF ACHIEVEMENT</text>
+          <text x="325" y="366" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#334155">This award is proudly given to</text>
+          <line x1="115" y1="422" x2="535" y2="422" stroke="#334155" stroke-width="2.6" stroke-dasharray="6 6"/>
+          <text x="325" y="468" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#0f172a">${reason}</text>
+          <line x1="88" y1="542" x2="262" y2="542" stroke="#334155" stroke-width="2.2"/>
+          <text x="175" y="566" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Parent / Teacher</text>
+          <line x1="388" y1="542" x2="562" y2="542" stroke="#334155" stroke-width="2.2"/>
+          <text x="475" y="566" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+          <text x="105" y="135" text-anchor="middle" font-size="48">${em}</text>
+          <text x="545" y="135" text-anchor="middle" font-size="48">🏆</text>
+        `
+      });
+    });
+
+    // Pages 7–8: 2 Reward Sticker Sheets (12 stickers per page = 24 stickers!)
+    function stickerSheet(list, accent, bg, title) {
+      return {
+        accent, bg,
+        svg: () => `
+          <text x="325" y="34" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="${accent}">${title}</text>
+          ${list.map(([em, lbl, c], i) => {
+            const cx = 115 + (i % 3) * 210;
+            const cy = 122 + Math.floor(i / 3) * 134;
+            return `
+              <circle cx="${cx}" cy="${cy}" r="58" fill="#ffffff" stroke="${c}" stroke-width="4" stroke-dasharray="8 6"/>
+              <circle cx="${cx}" cy="${cy}" r="49" fill="${c}" opacity="0.14"/>
+              <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="44">${em}</text>
+              <text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" font-weight="700" fill="${c}">${lbl}</text>
+            `;
+          }).join('')}
+        `
+      };
+    }
+    PAGES.push(stickerSheet([
+      ['⭐','SUPER STAR!','#eab308'],['🏆','WINNER!','#d97706'],['👍','GREAT JOB!','#16a34a'],
+      ['🎨','ARTIST!','#db2777'],['📚','READER!','#0284c7'],['🧠','GENIUS!','#7c3aed'],
+      ['💯','PERFECT!','#dc2626'],['🌈','AWESOME!','#ea580c'],['🦁','BRAVE!','#ca8a04'],
+      ['🐝','BUSY BEE!','#0d9488'],['🚀','ROCKSTAR!','#2563eb'],['💖','SO KIND!','#e11d48']
+    ], '#db2777', '#fce7f3', '✂ Printable Reward Stickers (Sheet 1)'));
+
+    PAGES.push(stickerSheet([
+      ['🎉','YAY! DID IT!','#7c3aed'],['🥇','1ST PLACE!','#d97706'],['☀️','BRIGHT KID!','#ea580c'],
+      ['🦋','BEAUTIFUL!','#0284c7'],['🍎','HEALTHY!','#16a34a'],['🎵','HAPPY KID!','#db2777'],
+      ['✨','SPARKLE!','#eab308'],['🤝','GOOD FRIEND!','#0d9488'],['🧹','TIDY HELPER!','#2563eb'],
+      ['😴','EARLY SLEEP!','#4f46e5'],['😁','BIG SMILE!','#dc2626'],['👑','CHAMPION!','#ca8a04']
+    ], '#7c3aed', '#ede9fe', '✂ Printable Reward Stickers (Sheet 2)'));
+
+    // Pages 9–10: Weekly Good Habits Chart
+    function habitChart(title, habits, accent, bg) {
+      const days = ['M','T','W','T','F','S','S'];
+      return {
+        accent, bg,
+        svg: () => `
+          <text x="325" y="34" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="${accent}">${title}</text>
+          <text x="325" y="60" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="#64748b">Put a ✓ or star sticker every time you finish a habit!</text>
+          ${days.map((d, i) => `
+            <circle cx="${302 + i * 48}" cy="96" r="19" fill="${accent}"/>
+            <text x="${302 + i * 48}" y="102" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="18" font-weight="700" fill="#fff">${d}</text>
+          `).join('')}
+          ${habits.map(([em, lbl, c], r) => {
+            const y = 128 + r * 72;
+            return `
+              <rect x="26" y="${y}" width="598" height="60" rx="14" fill="#f8fafc" stroke="${c}" stroke-width="2.2"/>
+              <text x="58" y="${y + 40}" text-anchor="middle" font-size="30">${em}</text>
+              <text x="88" y="${y + 37}" font-family="Fredoka,sans-serif" font-size="19" font-weight="600" fill="#0f172a">${lbl}</text>
+              ${days.map((_, i) => `<rect x="${284 + i * 48}" y="${y + 12}" width="36" height="36" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2"/>`).join('')}
+            `;
+          }).join('')}
+        `
+      };
+    }
+    PAGES.push(habitChart('My Weekly Good Habits Chart (Week 1)', [
+      ['🪥','Brush Teeth 2x','#0284c7'],
+      ['🛁','Daily Bath','#0d9488'],
+      ['🍎','Eat Healthy Fruits','#16a34a'],
+      ['📚','Study 15 Mins','#7c3aed'],
+      ['🧸','Tidy Up Toys','#ea580c'],
+      ['🙏','Say Please & Thanks','#db2777'],
+      ['😴','Sleep On Time','#4f46e5']
+    ], '#16a34a', '#dcfce7'));
+
+    PAGES.push(habitChart('My Weekly Good Habits Chart (Week 2)', [
+      ['💧','Drink Enough Water','#0284c7'],
+      ['🥗','Eat Veggies Happily','#16a34a'],
+      ['📵','Zero Phone Time','#dc2626'],
+      ['🎨','Color / Draw Fun','#db2777'],
+      ['🤝','Share With Others','#ea580c'],
+      ['🏃','Play Outdoors','#0d9488'],
+      ['❤️','Help Mom & Dad','#7c3aed']
+    ], '#0284c7', '#e0f2fe'));
+
+    // Page 11: Morning & Bedtime Routine
+    PAGES.push({
+      accent:'#ea580c', bg:'#ffedd5',
+      svg: () => `
+        <rect x="28" y="20" width="286" height="598" rx="22" fill="#fffbeb" stroke="#f59e0b" stroke-width="3.5"/>
+        <text x="171" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#d97706">☀️ MORNING</text>
+        ${[['⏰','Wake Up Smiling'],['🪥','Brush My Teeth'],['🛁','Take a Bath'],['👕','Get Dressed'],['🥛','Healthy Breakfast'],['🎒','Ready to Learn!']].map(([em,t],i)=>`
+          <rect x="46" y="${96 + i * 82}" width="250" height="64" rx="14" fill="#fff" stroke="#fcd34d" stroke-width="2.2"/>
+          <text x="76" y="${138 + i * 82}" text-anchor="middle" font-size="30">${em}</text>
+          <text x="104" y="${135 + i * 82}" font-family="Fredoka,sans-serif" font-size="18" fill="#0f172a">${t}</text>
+        `).join('')}
+
+        <rect x="336" y="20" width="286" height="598" rx="22" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5"/>
+        <text x="479" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#4f46e5">🌙 BEDTIME</text>
+        ${[['🧸','Put Toys Away'],['🍽️','Yummy Dinner'],['🪥','Brush Teeth Again'],['🚿','Wash Hands & Face'],['📖','Read a Story'],['😴','Sweet Dreams!']].map(([em,t],i)=>`
+          <rect x="354" y="${96 + i * 82}" width="250" height="64" rx="14" fill="#fff" stroke="#a5b4fc" stroke-width="2.2"/>
+          <text x="384" y="${138 + i * 82}" text-anchor="middle" font-size="30">${em}</text>
+          <text x="412" y="${135 + i * 82}" font-family="Fredoka,sans-serif" font-size="18" fill="#0f172a">${t}</text>
+        `).join('')}
+      `
+    });
+
+    // Page 12: 30-Day Gold Star Challenge Chart
+    PAGES.push({
+      accent:'#d97706', bg:'#fef3c7',
+      svg: () => `
+        <text x="325" y="42" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="32" font-weight="700" fill="#d97706">⭐ 30-Day Star Challenge! ⭐</text>
+        <text x="325" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-size="18" font-weight="800" fill="#475569">Color one star every day you practice your worksheets!</text>
+        ${Array.from({length:30},(_,i)=>{
+          const col = i % 5, row = Math.floor(i / 5);
+          const cx = 85 + col * 120, cy = 132 + row * 80;
+          return `
+            <circle cx="${cx}" cy="${cy}" r="33" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+            <text x="${cx}" y="${cy + 10}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="#b45309">${i + 1}</text>
+          `;
+        }).join('')}
+        <rect x="65" y="578" width="520" height="44" rx="22" fill="#16a34a"/>
+        <text x="325" y="608" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="700" fill="#ffffff">Reward After 30 Stars: ________________________</text>
+      `
+    });
+
+    document.getElementById('workbook').innerHTML = PAGES.map((p, idx) => `
+      <section class="page" style="--accent:${p.accent}; --pill-bg:${p.bg}; --pill-ink:${p.accent};">
+        <div class="page-header">
+          <span class="page-badge">Page ${idx + 1} • Super Star Certificates, Stickers &amp; Habit Chart</span>
+          <span class="age-tag">Free Bonus Pack</span>
+        </div>
+        <div class="canvas-area">
+          <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+          <span>Page ${idx + 1} of ${PAGES.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>

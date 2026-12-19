@@ -205,7 +205,8 @@ const DEFAULT_WHATSAPP_PAGE = {
     { id: 's4', title: 'Clock Reading, Solar System, GK & Kids Sudoku', coverTitle: 'Clock Reading, Solar System, GK & Kids Sudoku', cat: 'Sr.KG', pages: 24, emoji: '🚀', url: '/pdfs/14_clock_solar_gk_sudoku_srkg.pdf', coverUrl: '' },
     { id: 'b1', title: 'A–Z Colorful Printable Flashcards', coverTitle: 'A–Z Colorful Printable Flashcards', cat: 'Bonus & Coloring', pages: 26, emoji: '🃏', url: '/pdfs/15_az_flashcards_bonus.pdf', coverUrl: '' },
     { id: 'b2', title: '1–50 & Shapes Printable Flashcards', coverTitle: '1–50 & Shapes Printable Flashcards', cat: 'Bonus & Coloring', pages: 20, emoji: '🔺', url: '/pdfs/16_numbers_shapes_flashcards_bonus.pdf', coverUrl: '' },
-    { id: 'b3', title: 'Mega Bold-Outline Coloring Book', coverTitle: 'Mega Bold-Outline Coloring Book', cat: 'Bonus & Coloring', pages: 20, emoji: '🎨', url: '/pdfs/17_mega_coloring_book_bonus.pdf', coverUrl: '' }
+    { id: 'b3', title: 'Mega Bold-Outline Coloring Book', coverTitle: 'Mega Bold-Outline Coloring Book', cat: 'Bonus & Coloring', pages: 20, emoji: '🎨', url: '/pdfs/17_mega_coloring_book_bonus.pdf', coverUrl: '' },
+    { id: 'b4', title: 'Super Star Certificates, Stickers & Habit Chart', coverTitle: 'Super Star Certificates, Stickers & Habit Chart', cat: 'Bonus & Coloring', pages: 12, emoji: '🏆', url: '/pdfs/18_certificates_stickers_habits_bonus.pdf', coverUrl: '' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
