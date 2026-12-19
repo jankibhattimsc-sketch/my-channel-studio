@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursive Strokes &amp; Small Cursive a–z • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Sacramento&family=Playwrite+GB+S:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 190mm; height: 277mm; background: #ffffff; border-radius: 20px;
+      border: 4px solid var(--accent, #7c3aed); padding: 9mm 10mm 7mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 7px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #ede9fe); color: var(--pill-ink, #6d28d9);
+      border: 1.8px solid var(--accent, #7c3aed); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.88rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.78rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.85rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #f5f3ff); border: 1.8px solid var(--accent, #7c3aed);
+      border-radius: 14px; padding: 9px 14px; margin: 7px 0 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.86rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; padding: 4px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.76rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 277mm; box-shadow: none; border-radius: 14px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">✍️ Cursive Strokes &amp; Small Cursive a–z (30 A4 Pages • Sr.KG)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const CURSIVE_FONT = "'Sacramento', 'Playwrite GB S', cursive";
+
+    const dotStroke = (d, sx, sy, col = '#1e293b') => `
+      <path d="${d}" fill="none" stroke="${col}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.5 10.5"/>
+      <circle cx="${sx}" cy="${sy}" r="6.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+    `;
+
+    const fourLines = (yTop) => `
+      <line x1="28" y1="${yTop}" x2="622" y2="${yTop}" stroke="#fca5a5" stroke-width="1.5"/>
+      <line x1="28" y1="${yTop + 34}" x2="622" y2="${yTop + 34}" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <line x1="28" y1="${yTop + 68}" x2="622" y2="${yTop + 68}" stroke="#93c5fd" stroke-width="1.8"/>
+      <line x1="28" y1="${yTop + 102}" x2="622" y2="${yTop + 102}" stroke="#fca5a5" stroke-width="1.5"/>
+    `;
+
+    const LETTERS = [
+      ['a','apple','🍎','#dc2626','#fee2e2'],
+      ['b','ball','⚽','#2563eb','#dbeafe'],
+      ['c','cat','🐱','#ea580c','#ffedd5'],
+      ['d','duck','🦆','#ca8a04','#fef9c3'],
+      ['e','egg','🥚','#db2777','#fce7f3'],
+      ['f','fish','🐟','#0284c7','#e0f2fe'],
+      ['g','grapes','🍇','#7c3aed','#ede9fe'],
+      ['h','hat','👒','#d97706','#fef3c7'],
+      ['i','ice','🍦','#e11d48','#ffe4e6'],
+      ['j','jug','🧃','#0d9488','#ccfbf1'],
+      ['k','kite','🪁','#0891b2','#cffafe'],
+      ['l','leaf','🍃','#16a34a','#dcfce7'],
+      ['m','moon','🌙','#4f46e5','#e0e7ff'],
+      ['n','nest','🪺','#15803d','#dcfce7'],
+      ['o','orange','🍊','#ea580c','#ffedd5'],
+      ['p','pig','🐷','#db2777','#fce7f3'],
+      ['q','queen','👑','#ca8a04','#fef9c3'],
+      ['r','rain','🌈','#e11d48','#ffe4e6'],
+      ['s','sun','☀️','#d97706','#fef9c3'],
+      ['t','tree','🌳','#16a34a','#dcfce7'],
+      ['u','umbrella','☂️','#2563eb','#dbeafe'],
+      ['v','van','🚐','#dc2626','#fee2e2'],
+      ['w','whale','🐳','#0284c7','#e0f2fe'],
+      ['x','x-ray','🎵','#7c3aed','#ede9fe'],
+      ['y','yo-yo','🪀','#db2777','#fce7f3'],
+      ['z','zebra','🦓','#0f172a','#f1f5f9']
+    ];
+
+    const PAGES = [];
+
+    // Page 1: Cover Page
+    PAGES.push({
+      noBanner: true, accent:'#7c3aed', bg:'#f5f3ff',
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="5" stroke-dasharray="12 10"/>
+        <rect x="115" y="56" width="420" height="44" rx="22" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+        <text x="325" y="86" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Gyan Yatra Digital Kidsbooks</text>
+        <text x="325" y="182" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="48" font-weight="700" fill="#7c3aed">Cursive Strokes</text>
+        <text x="325" y="238" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" font-weight="700" fill="#0284c7">&amp; Small Cursive</text>
+        <text x="325" y="318" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="88" fill="#ea580c">a – z</text>
+        <rect x="135" y="354" width="380" height="50" rx="25" fill="#ec4899" stroke="#be185d" stroke-width="3"/>
+        <text x="325" y="388" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="23" font-weight="700" fill="#ffffff">SR.KG HANDWRITING BOOK</text>
+        <text x="325" y="482" text-anchor="middle" font-size="56" letter-spacing="14">✍️ ⭐ 📚 🎨</text>
+        <rect x="150" y="540" width="350" height="44" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="325" y="570" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="21" font-weight="700" fill="#0369a1">Sr.KG • Ages 4.5 – 6 Years • 30 Pages</text>
+      `
+    });
+
+    // Page 2: Cursive Pre-Writing Strokes (Single-Dot Loops & Waves)
+    PAGES.push({
+      accent:'#7c3aed', bg:'#ede9fe',
+      title:'Cursive Warm-Up: Loops & Swings (Part 1)',
+      inst:'Start at the green dot and trace each smooth single-dot cursive stroke without lifting your pencil!',
+      svg: () => {
+        const upLoop = (y) => {
+          let d = `M 55 ${y}`; let x = 55;
+          for (let i = 0; i < 6; i++) { d += ` C ${x + 38} ${y}, ${x + 48} ${y - 82}, ${x + 28} ${y - 82} C ${x + 8} ${y - 82}, ${x + 18} ${y}, ${x + 90} ${y}`; x += 90; }
+          return dotStroke(d, 55, y, '#7c3aed');
+        };
+        const downLoop = (y) => {
+          let d = `M 55 ${y}`; let x = 55;
+          for (let i = 0; i < 6; i++) { d += ` C ${x + 38} ${y}, ${x + 48} ${y + 82}, ${x + 28} ${y + 82} C ${x + 8} ${y + 82}, ${x + 18} ${y}, ${x + 90} ${y}`; x += 90; }
+          return dotStroke(d, 55, y, '#0284c7');
+        };
+        const underCurve = (y) => {
+          let d = `M 55 ${y}`; let x = 55;
+          for (let i = 0; i < 6; i++) { d += ` Q ${x + 45} ${y + 72} ${x + 90} ${y}`; x += 90; }
+          return dotStroke(d, 55, y, '#16a34a');
+        };
+        return `
+          <text x="55" y="42" font-family="Fredoka,sans-serif" font-size="20" fill="#6d28d9">1. Upward Loops (for l, e, h, b, k):</text>
+          ${upLoop(150)}
+          <text x="55" y="218" font-family="Fredoka,sans-serif" font-size="20" fill="#0369a1">2. Downward Loops (for g, j, y, p):</text>
+          ${downLoop(255)}
+          <text x="55" y="405" font-family="Fredoka,sans-serif" font-size="20" fill="#15803d">3. Under-Curves (for i, u, w, t):</text>
+          ${underCurve(445)}
+          <text x="55" y="545" font-family="Fredoka,sans-serif" font-size="20" fill="#db2777">4. Flowing Waves:</text>
+          ${dotStroke('M 55 585 Q 110 535 165 585 T 275 585 T 385 585 T 495 585 T 595 585', 55, 585, '#db2777')}
+        `;
+      }
+    });
+
+    // Page 3: Cursive Warm-Up (Part 2 — Arches & C-Curves)
+    PAGES.push({
+      accent:'#0284c7', bg:'#e0f2fe',
+      title:'Cursive Warm-Up: Arches & C-Curves (Part 2)',
+      inst:'Trace these flowing arches and c-waves smoothly to get ready for cursive a–z!',
+      svg: () => {
+        const arch = (y, col) => {
+          let d = `M 55 ${y}`; let x = 55;
+          for (let i = 0; i < 6; i++) { d += ` Q ${x + 45} ${y - 76} ${x + 90} ${y}`; x += 90; }
+          return dotStroke(d, 55, y, col);
+        };
+        return `
+          <text x="55" y="45" font-family="Fredoka,sans-serif" font-size="20" fill="#ea580c">1. Over-Arches (for m, n, r):</text>
+          ${arch(145, '#ea580c')}
+          ${arch(255, '#db2777')}
+          <text x="55" y="325" font-family="Fredoka,sans-serif" font-size="20" fill="#0284c7">2. Connected c-Curves (for a, c, d, g, o, q):</text>
+          ${[65, 195, 325, 455].map(x => dotStroke(`M ${x + 80} 375 C ${x + 15} 345, ${x} 445, ${x + 75} 445 L ${x + 108} 410`, x + 80, 375, '#0284c7')).join('')}
+          <text x="55" y="505" font-family="Fredoka,sans-serif" font-size="20" fill="#16a34a">3. Smooth Infinity Loops:</text>
+          ${dotStroke('M 140 565 C 140 515, 220 515, 220 565 C 220 615, 140 615, 140 565', 140, 565, '#16a34a')}
+          ${dotStroke('M 330 565 C 330 515, 410 515, 410 565 C 410 615, 330 615, 330 565', 330, 565, '#7c3aed')}
+          ${dotStroke('M 480 565 C 480 515, 560 515, 560 565 C 560 615, 480 615, 480 565', 480, 565, '#ea580c')}
+        `;
+      }
+    });
+
+    // Pages 4–29: Dedicated cursive tracing page for every letter a–z
+    LETTERS.forEach(([ch, word, em, col, bg]) => {
+      PAGES.push({
+        accent: col, bg,
+        title: `Small Cursive Letter "${ch}" • ${word}`,
+        inst: `Look at the flowing cursive "${ch}", trace the dotted rows on the 4-line guide, then write on the last row!`,
+        svg: () => `
+          <rect x="30" y="16" width="590" height="196" rx="22" fill="${bg}" stroke="${col}" stroke-width="3"/>
+          <text x="155" y="162" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="168" fill="${col}">${ch}</text>
+          <circle cx="435" cy="96" r="54" fill="#ffffff" stroke="${col}" stroke-width="3"/>
+          <text x="435" y="116" text-anchor="middle" font-size="56">${em}</text>
+          <text x="435" y="186" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="48" fill="#0f172a">${word}</text>
+
+          ${fourLines(244)}
+          ${[90, 210, 330, 450, 570].map(x => `<text x="${x}" y="313" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="88" fill="#cbd5e1">${ch}</text>`).join('')}
+
+          ${fourLines(384)}
+          ${[90, 210, 330, 450, 570].map(x => `<text x="${x}" y="453" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="88" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="2.5 3.5">${ch}</text>`).join('')}
+
+          ${fourLines(524)}
+          <text x="90" y="593" text-anchor="middle" style="font-family:${CURSIVE_FONT};" font-size="88" fill="${col}" opacity="0.45">${ch}</text>
+          <text x="380" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="18" font-weight="700" fill="#94a3b8">Now try writing "${ch}" by yourself →</text>
+        `
+      });
+    });
+
+    // Page 30: Certificate
+    PAGES.push({
+      noBanner: true, accent:'#7c3aed', bg:'#f5f3ff',
+      svg: () => `
+        <rect x="28" y="20" width="594" height="600" rx="28" fill="#ffffff" stroke="#c4b5fd" stroke-width="6" stroke-dasharray="14 10"/>
+        <g transform="translate(325,165) scale(2.8)">
+          <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="-5.5" cy="-2" r="2.3" fill="#1e293b"/><circle cx="5.5" cy="-2" r="2.3" fill="#1e293b"/>
+          <circle cx="-9" cy="2" r="2.5" fill="#fda4af"/><circle cx="9" cy="2" r="2.5" fill="#fda4af"/>
+          <path d="M-4 3 Q0 7.5 4 3" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <text x="325" y="295" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#7c3aed">Cursive Star!</text>
+        <text x="325" y="338" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0284c7">Certificate of Achievement</text>
+        <text x="325" y="388" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">This is to proudly say that</text>
+        <line x1="125" y1="438" x2="525" y2="438" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <text x="325" y="476" text-anchor="middle" font-family="Nunito,sans-serif" font-size="20" font-weight="700" fill="#475569">has finished the</text>
+        <text x="325" y="514" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#ea580c">Cursive Strokes &amp; Small Cursive a–z Book</text>
+        <line x1="88" y1="568" x2="262" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="175" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Teacher / Parent</text>
+        <line x1="388" y1="568" x2="562" y2="568" stroke="#334155" stroke-width="2.2"/>
+        <text x="475" y="592" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" font-weight="700" fill="#64748b">Date</text>
+        <text x="95" y="135" text-anchor="middle" font-size="48">✍️</text>
+        <text x="555" y="135" text-anchor="middle" font-size="48">🏆</text>
+        <text x="95" y="375" text-anchor="middle" font-size="48">⭐</text>
+        <text x="555" y="375" text-anchor="middle" font-size="48">🎉</text>
+      `
+    });
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => `
+      <section class="page" style="--accent:${p.accent}; --pill-bg:${p.bg}; --pill-ink:${p.accent}; --soft-bg:${p.bg};">
+        <div class="page-header">
+          <div class="header-top">
+            <span class="page-badge">Page ${idx + 1} • Cursive Strokes &amp; Small Cursive a–z</span>
+            <span class="age-tag">Sr.KG (4.5–6 Yrs)</span>
+          </div>
+          <div class="name-date-row">
+            <div>Name: <span class="line-blank"></span></div>
+            <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+          </div>
+        </div>
+        ${p.noBanner ? '' : `
+          <div class="task-banner">
+            <div>
+              <div class="task-title">${p.title}</div>
+              <div class="task-inst">${p.inst}</div>
+            </div>
+            <div class="legend">● Cursive Fun</div>
+          </div>
+        `}
+        <div class="canvas-area">
+          <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+        </div>
+        <div class="page-footer">
+          <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+          <span>Page ${idx + 1} of ${PAGES.length}</span>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
