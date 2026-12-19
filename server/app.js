@@ -201,7 +201,8 @@ const DEFAULT_WHATSAPP_PAGE = {
     { id: 'j4', title: 'Brain Boosters (Mazes, Shadow & Odd One Out)', coverTitle: 'Brain Boosters (Mazes, Shadow & Odd One Out)', cat: 'Jr.KG', pages: 24, emoji: '🧩', url: '/pdfs/10_brain_boosters_jrkg.pdf', coverUrl: '' },
     { id: 's1', title: 'Cursive Strokes & Small Cursive a–z', coverTitle: 'Cursive Strokes & Small Cursive a–z', cat: 'Sr.KG', pages: 30, emoji: '✍️', url: '/pdfs/11_cursive_strokes_az_srkg.pdf', coverUrl: '' },
     { id: 's2', title: '3-Letter CVC Words, Rhyming & Sight Words', coverTitle: '3-Letter CVC Words, Rhyming & Sight Words', cat: 'Sr.KG', pages: 24, emoji: '📖', url: '/pdfs/12_cvc_rhyming_sight_words_srkg.pdf', coverUrl: '' },
-    { id: 's3', title: 'Numbers 51–100 + Visual Addition & Subtraction', coverTitle: 'Numbers 51–100 + Visual Addition & Subtraction', cat: 'Sr.KG', pages: 24, emoji: '➕', url: '/pdfs/13_numbers_51_100_add_sub_srkg.pdf', coverUrl: '' }
+    { id: 's3', title: 'Numbers 51–100 + Visual Addition & Subtraction', coverTitle: 'Numbers 51–100 + Visual Addition & Subtraction', cat: 'Sr.KG', pages: 24, emoji: '➕', url: '/pdfs/13_numbers_51_100_add_sub_srkg.pdf', coverUrl: '' },
+    { id: 's4', title: 'Clock Reading, Solar System, GK & Kids Sudoku', coverTitle: 'Clock Reading, Solar System, GK & Kids Sudoku', cat: 'Sr.KG', pages: 24, emoji: '🚀', url: '/pdfs/14_clock_solar_gk_sudoku_srkg.pdf', coverUrl: '' }
   ]
 };
 app.get('/api/whatsapp-page-config', (req, res) => {
