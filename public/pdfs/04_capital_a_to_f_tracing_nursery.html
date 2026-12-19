@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Capital Letters A to F Tracing • Gyan Yatra Digital Kidsbooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky; top: 0; z-index: 50;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .workbook { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 10px 40px; }
+    .page {
+      width: 186mm; height: 273mm; background: #ffffff; border-radius: 16px;
+      border: 3px solid var(--accent, #2563eb); padding: 10mm 11mm 8mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .page-badge {
+      background: var(--pill-bg, #dbeafe); color: var(--pill-ink, #1d4ed8);
+      border: 1.5px solid var(--accent, #2563eb); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600;
+    }
+    .age-tag {
+      font-size: 0.8rem; font-weight: 800; color: #475569; background: #f8fafc;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+    }
+    .name-date-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; font-size: 0.86rem; font-weight: 800; color: #334155; }
+    .line-blank { display: inline-block; border-bottom: 1.8px solid #94a3b8; width: 68%; height: 14px; vertical-align: bottom; }
+    .task-banner {
+      background: var(--soft-bg, #eff6ff); border: 1.5px solid var(--accent, #2563eb);
+      border-radius: 14px; padding: 10px 14px; margin: 8px 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-title { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: #0f172a; line-height: 1.2; }
+    .task-inst { font-size: 0.9rem; font-weight: 700; color: #334155; margin-top: 2px; }
+    .legend {
+      display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+      color: #15803d; background: #dcfce7; border: 1px solid #86efac;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .canvas-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; padding: 6px; margin: 4px 0;
+    }
+    .canvas-area svg { width: 100%; height: 100%; display: block; }
+    .page-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1.5px dashed #cbd5e1; padding-top: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .workbook { padding: 0; gap: 0; }
+      .page { width: 100%; height: 273mm; box-shadow: none; border-radius: 12px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong style="font-size:1.05rem;">📘 Big Capital Letters A to F Tracing (15 A4 Pages • Nursery)</strong>
+      <div style="font-size:0.8rem; color:#94a3b8;">Gyan Yatra Digital Kidsbooks • Press Ctrl+P → Save as PDF</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (A4)</button>
+  </div>
+
+  <div id="workbook" class="workbook"></div>
+
+  <script>
+    const SVG = {
+      apple: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <path d="M0 -18 Q5 -28 12 -25" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="9" cy="-24" rx="7" ry="4" fill="#22c55e" transform="rotate(-20 9 -24)"/>
+          <circle cx="0" cy="2" r="22" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+          <circle cx="-7" cy="-1" r="2.6" fill="#0f172a"/><circle cx="7" cy="-1" r="2.6" fill="#0f172a"/>
+          <circle cx="-11" cy="4" r="3" fill="#fca5a5"/><circle cx="11" cy="4" r="3" fill="#fca5a5"/>
+          <path d="M-5 6 Q0 11 5 6" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+        </g>`,
+      ball: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <circle cx="0" cy="0" r="23" fill="#fde047" stroke="#0f172a" stroke-width="2.4"/>
+          <path d="M-16 -16 Q0 0 -16 16" fill="none" stroke="#ef4444" stroke-width="5"/>
+          <path d="M16 -16 Q0 0 16 16" fill="none" stroke="#3b82f6" stroke-width="5"/>
+          <circle cx="0" cy="0" r="23" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="-6" cy="-3" r="2.3" fill="#0f172a"/><circle cx="6" cy="-3" r="2.3" fill="#0f172a"/>
+          <path d="M-4 4 Q0 8 4 4" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      cat: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <polygon points="-18,-10 -22,-30 -4,-20" fill="#fb923c" stroke="#c2410c" stroke-width="2.2"/>
+          <polygon points="18,-10 22,-30 4,-20" fill="#fb923c" stroke="#c2410c" stroke-width="2.2"/>
+          <circle cx="0" cy="0" r="22" fill="#fed7aa" stroke="#c2410c" stroke-width="2.4"/>
+          <circle cx="-7" cy="-3" r="2.4" fill="#0f172a"/><circle cx="7" cy="-3" r="2.4" fill="#0f172a"/>
+          <polygon points="-3,2 3,2 0,6" fill="#ec4899"/>
+          <path d="M-5 8 Q0 12 5 8" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="-26" y1="2" x2="-13" y2="4" stroke="#7c2d12" stroke-width="1.8"/>
+          <line x1="26" y1="2" x2="13" y2="4" stroke="#7c2d12" stroke-width="1.8"/>
+        </g>`,
+      duck: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <circle cx="0" cy="-4" r="20" fill="#fde047" stroke="#ca8a04" stroke-width="2.4"/>
+          <ellipse cx="14" cy="2" rx="11" ry="6" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+          <circle cx="-6" cy="-8" r="2.5" fill="#0f172a"/>
+          <circle cx="-10" cy="-2" r="3" fill="#fda4af"/>
+        </g>`,
+      egg: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <ellipse cx="0" cy="0" rx="18" ry="24" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <path d="M-15 6 L-6 1 L0 7 L7 1 L15 6" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="-6" cy="-6" r="2.3" fill="#0f172a"/><circle cx="6" cy="-6" r="2.3" fill="#0f172a"/>
+          <path d="M-4 -1 Q0 3 4 -1" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      fish: (x, y, s = 1.35) => `
+        <g transform="translate(${x},${y}) scale(${s})">
+          <polygon points="-20,0 -33,-12 -33,12" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2"/>
+          <ellipse cx="0" cy="0" rx="22" ry="15" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.4"/>
+          <circle cx="10" cy="-3" r="2.5" fill="#0f172a"/>
+          <path d="M7 5 Q11 8 15 5" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+      star: (x, y, col = '#facc15') => `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${col}" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+          <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`
+    };
+
+    // Crisp vector stroke paths in 0..100 x 0..110 local box for A-F
+    const LETTERS = {
+      A: { word: 'Apple', color: '#dc2626', bg: '#fee2e2', icon: SVG.apple, strokes: ['M 50 8 L 14 102', 'M 50 8 L 86 102', 'M 28 68 L 72 68'], dot: [50, 8] },
+      B: { word: 'Ball', color: '#2563eb', bg: '#dbeafe', icon: SVG.ball, strokes: ['M 20 8 L 20 102', 'M 20 8 C 82 8, 82 54, 20 54', 'M 20 54 C 86 54, 86 102, 20 102'], dot: [20, 8] },
+      C: { word: 'Cat', color: '#ea580c', bg: '#ffedd5', icon: SVG.cat, strokes: ['M 82 24 C 55 0, 14 14, 14 55 C 14 96, 55 110, 82 86'], dot: [82, 24] },
+      D: { word: 'Duck', color: '#ca8a04', bg: '#fef9c3', icon: SVG.duck, strokes: ['M 20 8 L 20 102', 'M 20 8 C 88 8, 88 102, 20 102'], dot: [20, 8] },
+      E: { word: 'Egg', color: '#16a34a', bg: '#dcfce7', icon: SVG.egg, strokes: ['M 22 8 L 22 102', 'M 22 8 L 80 8', 'M 22 54 L 70 54', 'M 22 102 L 82 102'], dot: [22, 8] },
+      F: { word: 'Fish', color: '#0284c7', bg: '#e0f2fe', icon: SVG.fish, strokes: ['M 24 8 L 24 102', 'M 24 8 L 82 8', 'M 24 55 L 72 55'], dot: [24, 8] }
+    };
+
+    function drawGuideLines(yTop, h = 110) {
+      return `
+        <line x1="30" y1="${yTop}" x2="620" y2="${yTop}" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="30" y1="${yTop + h * 0.5}" x2="620" y2="${yTop + h * 0.5}" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="30" y1="${yTop + h}" x2="620" y2="${yTop + h}" stroke="#fca5a5" stroke-width="2.5"/>
+      `;
+    }
+
+    function drawTraceLetter(ch, x, y, scale = 1, showDot = true) {
+      const L = LETTERS[ch];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          ${L.strokes.map(d => `
+            <path d="${d}" fill="none" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${d}" fill="none" stroke="${L.color}" stroke-width="4.5" stroke-dasharray="9 9" stroke-linecap="round" stroke-linejoin="round"/>
+          `).join('')}
+          ${showDot ? `<circle cx="${L.dot[0]}" cy="${L.dot[1]}" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2.2"/>` : ''}
+        </g>
+      `;
+    }
+
+    function introPage(ch) {
+      const L = LETTERS[ch];
+      return {
+        title: `Letter ${ch} • ${ch} is for ${L.word}!`,
+        inst: `Trace the big letter ${ch} starting from the green dot, then trace all the ${ch}s below.`,
+        svg: () => `
+          <rect x="40" y="20" width="570" height="235" rx="22" fill="${L.bg}" stroke="${L.color}" stroke-width="3"/>
+          ${drawTraceLetter(ch, 95, 42, 1.75, true)}
+          ${L.icon(435, 118, 1.8)}
+          <text x="435" y="228" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="${L.color}">${ch} for ${L.word}</text>
+          ${drawGuideLines(295, 110)}
+          ${[60, 200, 340, 480].map(x => drawTraceLetter(ch, x, 295, 1, true)).join('')}
+          ${drawGuideLines(465, 110)}
+          ${[60, 200, 340, 480].map(x => drawTraceLetter(ch, x, 465, 1, true)).join('')}
+        `
+      };
+    }
+
+    function practicePage(ch) {
+      const L = LETTERS[ch];
+      const pool = ['A','B','C','D','E','F'].filter(x => x !== ch);
+      const grid = [ch, pool[0], ch, pool[1], ch, pool[2]];
+      return {
+        title: `Practice ${ch} & Circle All the ${ch}'s!`,
+        inst: `Trace two rows of ${ch}, then find and circle every ${ch} in the bubbles below.`,
+        svg: () => `
+          ${drawGuideLines(35, 110)}
+          ${[55, 195, 335, 475].map(x => drawTraceLetter(ch, x, 35, 1, true)).join('')}
+          ${drawGuideLines(195, 110)}
+          ${[55, 195, 335, 475].map(x => drawTraceLetter(ch, x, 195, 1, true)).join('')}
+          <rect x="40" y="345" width="570" height="260" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+          <text x="325" y="382" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#0f172a">Find &amp; Circle Every Letter "${ch}"!</text>
+          ${grid.map((ltr, i) => {
+            const cx = 135 + (i % 3) * 190;
+            const cy = 455 + Math.floor(i / 3) * 95;
+            return `
+              <circle cx="${cx}" cy="${cy}" r="38" fill="${ltr === ch ? L.bg : '#ffffff'}" stroke="${L.color}" stroke-width="3"/>
+              <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" fill="#0f172a">${ltr}</text>
+            `;
+          }).join('')}
+        `
+      };
+    }
+
+    const THEMES = [
+      { accent: '#dc2626', pillBg: '#fee2e2', pillInk: '#b91c1c', softBg: '#fef2f2' },
+      { accent: '#2563eb', pillBg: '#dbeafe', pillInk: '#1d4ed8', softBg: '#eff6ff' },
+      { accent: '#ea580c', pillBg: '#ffedd5', pillInk: '#c2410c', softBg: '#fff7ed' },
+      { accent: '#ca8a04', pillBg: '#fef9c3', pillInk: '#a16207', softBg: '#fefce8' },
+      { accent: '#16a34a', pillBg: '#dcfce7', pillInk: '#15803d', softBg: '#f0fdf4' },
+      { accent: '#0284c7', pillBg: '#e0f2fe', pillInk: '#0369a1', softBg: '#f0f9ff' }
+    ];
+
+    const PAGES = [
+      introPage('A'), practicePage('A'),
+      introPage('B'), practicePage('B'),
+      introPage('C'), practicePage('C'),
+      introPage('D'), practicePage('D'),
+      introPage('E'), practicePage('E'),
+      introPage('F'), practicePage('F'),
+      {
+        title: 'Review A, B, C & Match the Pictures!',
+        inst: 'Trace A, B, C on top, then draw a line from each letter to its matching picture!',
+        svg: () => `
+          ${drawGuideLines(40, 110)}
+          ${drawTraceLetter('A', 95, 40, 1, true)}
+          ${drawTraceLetter('B', 275, 40, 1, true)}
+          ${drawTraceLetter('C', 455, 40, 1, true)}
+          ${[
+            ['A', 240, SVG.cat, 480, 240, '#dc2626'],
+            ['B', 385, SVG.apple, 480, 385, '#2563eb'],
+            ['C', 530, SVG.ball, 480, 530, '#ea580c']
+          ].map(([ch, y1, iconFn, ix, y2, col]) => `
+            <circle cx="130" cy="${y1}" r="42" fill="#f8fafc" stroke="${col}" stroke-width="3.5"/>
+            <text x="130" y="${y1 + 16}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="46" font-weight="700" fill="${col}">${ch}</text>
+            <circle cx="185" cy="${y1}" r="7" fill="#16a34a"/>
+            <circle cx="420" cy="${y2}" r="7" fill="${col}"/>
+            ${iconFn(500, y2, 1.35)}
+          `).join('')}
+        `
+      },
+      {
+        title: 'Review D, E, F & Match the Pictures!',
+        inst: 'Trace D, E, F on top, then draw a line from each letter to its matching picture!',
+        svg: () => `
+          ${drawGuideLines(40, 110)}
+          ${drawTraceLetter('D', 95, 40, 1, true)}
+          ${drawTraceLetter('E', 275, 40, 1, true)}
+          ${drawTraceLetter('F', 455, 40, 1, true)}
+          ${[
+            ['D', 240, SVG.fish, 480, 240, '#ca8a04'],
+            ['E', 385, SVG.duck, 480, 385, '#16a34a'],
+            ['F', 530, SVG.egg, 480, 530, '#0284c7']
+          ].map(([ch, y1, iconFn, ix, y2, col]) => `
+            <circle cx="130" cy="${y1}" r="42" fill="#f8fafc" stroke="${col}" stroke-width="3.5"/>
+            <text x="130" y="${y1 + 16}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="46" font-weight="700" fill="${col}">${ch}</text>
+            <circle cx="185" cy="${y1}" r="7" fill="#16a34a"/>
+            <circle cx="420" cy="${y2}" r="7" fill="${col}"/>
+            ${iconFn(500, y2, 1.35)}
+          `).join('')}
+        `
+      },
+      {
+        title: 'Super Star Finale: A to F Champion!',
+        inst: 'Trace all 6 letters A, B, C, D, E, F cleanly to earn your Gold Star Medal!',
+        svg: () => `
+          <g transform="translate(325,118)">
+            <circle cx="0" cy="0" r="96" fill="#fef9c3" stroke="#f59e0b" stroke-width="5"/>
+            <circle cx="0" cy="0" r="84" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="8 6"/>
+            <g transform="translate(0,-14) scale(2.1)">
+              <polygon points="0,-19 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="-4.5" cy="-2" r="2" fill="#0f172a"/><circle cx="4.5" cy="-2" r="2" fill="#0f172a"/>
+              <circle cx="-7.5" cy="1.5" r="2" fill="#fda4af"/><circle cx="7.5" cy="1.5" r="2" fill="#fda4af"/>
+              <path d="M-3.2 2.5 Q0 6 3.2 2.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <rect x="-94" y="42" width="188" height="32" rx="16" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="0" y="64" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="19" font-weight="700" fill="#ffffff">A–F CHAMPION!</text>
+          </g>
+          ${SVG.star(115, 75, '#38bdf8')} ${SVG.star(535, 75, '#f472b6')}
+          ${SVG.star(85, 165, '#34d399')} ${SVG.star(565, 165, '#a78bfa')}
+          ${drawGuideLines(285, 110)}
+          ${drawTraceLetter('A', 95, 285, 1, true)}
+          ${drawTraceLetter('B', 275, 285, 1, true)}
+          ${drawTraceLetter('C', 455, 285, 1, true)}
+          ${drawGuideLines(455, 110)}
+          ${drawTraceLetter('D', 95, 455, 1, true)}
+          ${drawTraceLetter('E', 275, 455, 1, true)}
+          ${drawTraceLetter('F', 455, 455, 1, true)}
+        `
+      }
+    ];
+
+    const root = document.getElementById('workbook');
+    root.innerHTML = PAGES.map((p, idx) => {
+      const th = THEMES[idx % THEMES.length];
+      return `
+        <section class="page" style="--accent:${th.accent}; --pill-bg:${th.pillBg}; --pill-ink:${th.pillInk}; --soft-bg:${th.softBg};">
+          <div class="page-header">
+            <div class="header-top">
+              <span class="page-badge">Page ${idx + 1} • Big Capital Letters A to F Tracing</span>
+              <span class="age-tag">Nursery (2.5–3.5 Yrs)</span>
+            </div>
+            <div class="name-date-row">
+              <div>Name: <span class="line-blank"></span></div>
+              <div>Date: <span class="line-blank" style="width:62%;"></span></div>
+            </div>
+          </div>
+          <div class="task-banner">
+            <div>
+              <div class="task-title">${p.title}</div>
+              <div class="task-inst">${p.inst}</div>
+            </div>
+            <div class="legend">● Start Here</div>
+          </div>
+          <div class="canvas-area">
+            <svg viewBox="0 0 650 640" preserveAspectRatio="xMidYMid meet">${p.svg()}</svg>
+          </div>
+          <div class="page-footer">
+            <span>Gyan Yatra Digital Kidsbooks • Printable A4 Edition</span>
+            <span>Page ${idx + 1} of ${PAGES.length}</span>
+          </div>
+        </section>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>
