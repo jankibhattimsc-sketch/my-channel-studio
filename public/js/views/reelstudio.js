@@ -864,35 +864,54 @@ Return ONLY the JSON array without markdown fences or extra text.`;
   container.querySelector('#rs-btn-copy-claude-prompt').addEventListener('click', () => {
     const topicVal = (container.querySelector('#rs-topic-input')?.value || currentTopic || '').trim();
     const isReel = aspectRatio === '9:16';
-    const ratioDesc = isReel ? '9:16 Vertical Reel (360x640 / 1080x1920 Portrait)' : '16:9 Landscape YouTube Video (1280x720 / 1920x1080 Widescreen)';
-    const claudePrompt = `Act as a Principal Broadcast Motion Designer & Gujarati Script Director (25+ years experience).
-Create BOTH:
-(A) A complete, self-contained single-file HTML5 (<!DOCTYPE html>...) animated video presentation, AND
-(B) The exact Scene-by-Scene Spoken Gujarati Voiceover Script ("શું બોલવાનું છે") right below it in chat.
+    const ratioDesc = isReel
+      ? '9:16 Vertical Reel / YouTube Short (1080x1920 Portrait, mobile-first safe zones)'
+      : '16:9 Landscape YouTube Video (1920x1080 Widescreen, broadcast documentary layout)';
+    const sceneCount = isReel ? '6-7 tight high-retention scenes (45-60 seconds total)' : '8-10 structured chapter scenes (60-120 seconds total)';
+    const claudePrompt = `You are an Elite Deep Researcher, Viral Gujarati Scriptwriter, and Principal Broadcast Motion-Graphics Director (25+ years experience).
 
-TOPIC: "${topicVal}"
-SCREEN FORMAT: ${ratioDesc}
+Your mission: Do DEEP, accurate research on the topic below FIRST, then deliver ALL THREE outputs cleanly:
+(A) Verified Research Summary (in short bullet points so every fact/number is 100% accurate),
+(B) Complete Self-Contained Single-File HTML5 Animated Video Presentation (<!DOCTYPE html>...) locked to ${aspectRatio}, AND
+(C) Exact Scene-by-Scene Spoken Gujarati Voiceover Script ("શું બોલવાનું છે") + Bonus Viral Titles/Hashtags right below the code.
 
-1. SCREEN-FIT & ZERO-OVERFLOW LOCK (CRITICAL):
-- Lock the stage strictly to 100% viewport (html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }) using Flexbox (justify-content:space-between) and responsive clamp() font sizes so TOP, MIDDLE, and BOTTOM zones fit cleanly inside the ${aspectRatio} screen with ZERO cut-off and ZERO scrollbars.
-- Load Google Fonts 'Anek Gujarati' & 'Noto Sans Gujarati'.
+📌 TOPIC: "${topicVal}"
+📐 SCREEN FORMAT: ${ratioDesc}
+⏱️ STRUCTURE: ${sceneCount}
 
-2. TOPIC-DRIVEN BESPOKE DESIGN (UNIQUE PER TOPIC):
-- Analyze THIS exact topic ("${topicVal}") and invent a unique, high-contrast color palette, custom inline SVG artwork/diagram, and motion rhythm specifically for THIS topic (no generic purple-neon AI-slop).
+---
 
-3. FULL REEL STRUCTURE (6-7 DETAILED TIMED SCENES, 45-60 SEC TOTAL):
-- Scene 1 (0-6s): 🔥 High-impact Hook headline + curiosity badge
-- Scenes 2-5 (6-48s): 4 rich, factual, exam/audience-useful visual scenes (each with: Top Zone = segmented progress bar + category pill + scene counter; Middle Zone = bold Gujarati headline + animated accent line + custom SVG visual + 2-3 staggered crisp cards; Bottom Zone = takeaway ticker + Play/Pause/Prev/Next/Restart/Fullscreen mini bar).
-- Final Scene (48-55s): ✅ Strong CTA ("Save • Share • Subscribe").
-- Use smooth CSS cubic-bezier(0.22, 1, 0.36, 1) entrance/stagger animations + auto-advance timer matching each scene's duration.
+### STEP 1: DEEP RESEARCH & FACT-CHECK (Before writing a single line!)
+- Think carefully and pull the 5-7 MOST important, verified, accurate facts, exact dates/numbers, myth-vs-reality insights, and practical takeaways specifically about "${topicVal}".
+- Eliminate all fluff, vague textbook filler, and unverified rumors.
+- Every statistic, name, date, rule, or step shown in the video MUST be clear and accurate.
 
-4. COMPLETE SPOKEN GUJARATI VOICEOVER SCRIPT (શું બોલવાનું છે):
-- Right below the HTML code in chat, give the COMPLETE word-for-word Gujarati Voiceover Script matched to every scene:
-  • [Scene 1 | 0:00-0:06] (જોશભર્યો અવાજ / Hook): "..."
-  • [Scene 2 | 0:06-0:16] (સ્પષ્ટ અને માહિતીપ્રદ): "..."
+### STEP 2: VIRAL HOOK & RETENTION ARCHITECTURE
+- Scene 1 (0-4s): Scroll-stopping Hook (strong question / shocking verified fact / myth-bust / urgency) + eye-catching badge.
+- Middle Scenes: Fast visual beat every 4-8 seconds — crisp headline, short punchy bullets, custom inline SVG artwork/diagram/chart/timeline that explains the fact visually (not just text walls!).
+- Final Scene: Memorable big takeaway + natural CTA ("Save • Share • Subscribe / Comment your next topic").
+
+### STEP 3: HTML5 ANIMATION & SCREEN-FIT LOCK (CRITICAL!)
+- Single self-contained HTML5 file (<!DOCTYPE html>...), zero external image dependencies, crisp inline SVGs, Google Fonts 'Anek Gujarati' & 'Noto Sans Gujarati'.
+- Lock the stage strictly to 100% viewport:
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; }
+- Use Flexbox (justify-content:space-between) + responsive clamp() typography so TOP, MIDDLE, and BOTTOM zones fit cleanly inside the ${aspectRatio} frame with ZERO cut-off and ZERO scrollbars.
+- ${isReel ? '9:16 Safe Zones: keep key text away from top 12% and bottom 18% (Reels UI icons cover edges).' : '16:9 Broadcast Framing: crisp balanced 2-column visual + text grid with cinematic depth.'}
+- TOPIC-DRIVEN BESPOKE ART DIRECTION: Invent a unique, high-contrast color palette (no generic purple-neon AI-slop), subtle ambient motion background, custom inline SVG illustrations/icons/infographics tailored specifically to "${topicVal}".
+- Smooth cubic-bezier(0.22, 1, 0.36, 1) staggered entrance animations, animated progress bar at top, auto-advance timer matched to each scene duration, plus clean compact controls: Play/Pause, Prev, Next, Restart, Fullscreen.
+
+### STEP 4: COMPLETE SPOKEN GUJARATI VOICEOVER SCRIPT (શું બોલવાનું છે)
+- Right below the HTML code in chat, provide the word-for-word Gujarati Voiceover Script matched to every scene:
+  • [Scene 1 | 0:00-0:05] (જોશભર્યો અવાજ / Hook): "..."
+  • [Scene 2 | 0:05-0:13] (સ્પષ્ટ અને વિશ્વસનીય): "..."
   • ...through Final Scene.
-- Write pure, natural, conversational spoken Gujarati (no robotic translation, no English brackets inside spoken lines) so I can read and record it directly below the Reel.`;
-    copyToClipboard(claudePrompt, '📋 Screen + Full Reel + Voice Script Master Prompt કોપી થઈ ગયો!');
+- Pure, natural, conversational spoken Gujarati with short punchy sentences and [pause] cues where needed (no robotic translation, no English brackets inside spoken words) so I can record it directly in YT Studio!
+
+### STEP 5: QUICK SEO & PUBLISHING PACK
+- 3 High-CTR Titles (Gujarati + optional English keywords)
+- Short engaging Reel/Video Description + 8 relevant Hashtags
+- 1 Pinned Comment idea to boost engagement.`;
+    copyToClipboard(claudePrompt, '📋 Deep Research + Animated Reel + Voice Script Prompt કોપી થઈ ગયો!');
   });
 
   // Live Mic Recorder directly below the Reel stage
