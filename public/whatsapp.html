@@ -678,7 +678,7 @@
           'Vibrant A to Z printable picture flashcards',
           'Animals, birds, fruits & vehicles decks',
           'Cut-and-play format for home & classroom',
-          'Included FREE with the ₹199 Mega Combo'
+          'Included FREE with the ₹51 Mega Bundle'
         ]
       }
     };
@@ -857,6 +857,7 @@
     document.querySelectorAll('.rzp-link').forEach((el) => {
       el.addEventListener('click', () => {
         if (window.fbq) window.fbq('track', 'InitiateCheckout', { value: 51, currency: 'INR' });
+        if (window.gtag) window.gtag('event', 'begin_checkout', { value: 51, currency: 'INR', items: [{ item_name: '18 Kids PDF Books Bundle', price: 51, quantity: 1 }] });
       });
     });
 
