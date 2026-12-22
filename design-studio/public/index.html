@@ -128,7 +128,7 @@
     <aside class="sidebar">
       <div class="field">
         <label>Project / Brand Name</label>
-        <input id="in-name" type="text" value="Special Kids Worksheets" />
+        <input id="in-name" type="text" placeholder="e.g. TET / TAT Prep, Kids Worksheets, Finance App..." value="" />
       </div>
 
       <div class="field">
@@ -153,7 +153,7 @@
 
       <div class="field">
         <label>Target Audience</label>
-        <input id="in-audience" type="text" value="Parents &amp; Special Education Teachers" />
+        <input id="in-audience" type="text" placeholder="e.g. Gujarat Govt Exam Students / Parents" value="" />
       </div>
 
       <div class="field">
@@ -169,7 +169,7 @@
 
       <div class="field">
         <label>Idea / Requirements</label>
-        <textarea id="in-desc">Printable learning worksheets and activity books for kids with tracing, phonics, and fine motor exercises.</textarea>
+        <textarea id="in-desc" placeholder="Describe your exact topic, features, or goal (leave blank to auto-design from Project Name)..."></textarea>
       </div>
 
       <div class="field">
@@ -549,7 +549,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            topic: document.getElementById('in-name').value.trim() || 'Kids Activity & Learning App',
+            topic: document.getElementById('in-name').value.trim() || 'My Custom App',
             targetType: document.getElementById('in-type').value,
             details: document.getElementById('in-desc').value.trim(),
             surfaceMode: document.getElementById('in-style').value === 'dark' ? 'dark' : 'light'

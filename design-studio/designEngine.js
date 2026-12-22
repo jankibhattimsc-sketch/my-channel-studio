@@ -741,6 +741,37 @@ Brief: ${desc}
 
 function pickTopicThemeProfile(text, isDark) {
   const t = String(text || '').toLowerCase();
+  if (/tet|tat|te tat|htat|gpsc|gsssb|talati|clerk|police|constable|upsc|ssc|rrb|neet|jee|board|exam|bharti|mcq|mock|syllabus|govt|gov|government|goverment|sarkari|anganwadi|competitive|test series/i.test(t)) {
+    return {
+      themeName: 'Academic Authority & Exam Focus (Unacademy + Testbook)',
+      rationale: 'Government exam & TET/TAT aspirants need calm, high-trust academic clarity: deep Royal Navy & Saffron/Gold accents, Plus Jakarta Sans/Inter typography, crisp MCQ cards, and distraction-free timer/progress dashboards.',
+      bg: isDark ? '#0B1220' : '#F6F8FC',
+      cardBg: isDark ? '#131E33' : '#FFFFFF',
+      border: isDark ? '#24324D' : '#E2E8F0',
+      text1: isDark ? '#F8FAFC' : '#0F172A',
+      text2: isDark ? '#94A3B8' : '#475569',
+      accent: '#1D4ED8',
+      heroGrad: 'linear-gradient(135deg, #0F2A56 0%, #1D4ED8 100%)',
+      statsGrad: 'linear-gradient(135deg, #065F46 0%, #059669 100%)',
+      headingFont: 'Plus Jakarta Sans',
+      bodyFont: 'Inter',
+      radiusCard: '16px',
+      tiles: [
+        'Royal Navy: bg #EFF6FF, border #BFDBFE, icon #1D4ED8',
+        'Success Emerald: bg #ECFDF5, border #A7F3D0, icon #059669',
+        'Merit Gold: bg #FFFBEB, border #FDE68A, icon #D97706',
+        'Alert Coral: bg #FEF2F2, border #FECACA, icon #DC2626'
+      ],
+      screens: [
+        'Screen 1 — Exam Goal & Track Picker: Clean subject/exam selector (TET 1, TET 2, TAT, GPSC, Talati), language toggle (Gujarati/English), and "Start Prep" button.',
+        'Screen 2 — Aspirant Study Home: Today Target hero card (Streak + Accuracy %), 2x2 quick tiles (Daily MCQ, Mock Tests, Old Papers, Current Affairs), and Continue Reading row.',
+        'Screen 3 — Syllabus & Notes Library: Subject-wise cards (Child Dev, Gujarati, Math, GK, History) with completion bars, PDF notes badge, and search/filter chips.',
+        'Screen 4 — Live Timed MCQ Quiz (Core Screen): Crisp question card, 4 clean selectable options A/B/C/D, countdown timer pill, bookmark icon, and instant explanation toggle.',
+        'Screen 5 — Result, Rank & Weak-Topic Stats: Score ring, Accuracy/Speed metrics, 7-day study bar chart, and Subject Accuracy breakdown.',
+        'Screen 6 — Saved PDFs, Alerts & Profile: Downloaded materials, Exam Notification alerts, Daily Reminder toggle, and subscription status.'
+      ]
+    };
+  }
   if (/kid|child|nursery|school|learn|worksheet|baby|toy|story|cartoon|abc|math|phonics|play/i.test(t)) {
     return {
       themeName: 'Joyful Montessori Playbook (Kids Colorful)',
@@ -902,7 +933,7 @@ function buildClaudeMasterPrompt(input) {
   const details = String(input.details || '').trim();
   const isDark = input.surfaceMode === 'dark';
 
-  const prof = pickTopicThemeProfile(`${topic} ${targetType} ${details}`, isDark);
+  const prof = pickTopicThemeProfile(`${topic} ${details} ${targetType}`, isDark);
 
   const prompt = `<role>
 You are a Principal UI/UX Design Director & Staff Frontend Engineer with 25 years of hands-on experience designing Apple Design Award, Duolingo, Headspace, Wise, and Linear-caliber mobile apps.
