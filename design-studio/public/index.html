@@ -551,8 +551,11 @@
           body: JSON.stringify({
             topic: document.getElementById('in-name').value.trim() || 'My Custom App',
             targetType: document.getElementById('in-type').value,
+            platform: document.getElementById('in-platform').value,
+            targetAudience: document.getElementById('in-audience').value.trim(),
+            stylePreference: document.getElementById('in-style').value,
             details: document.getElementById('in-desc').value.trim(),
-            surfaceMode: document.getElementById('in-style').value === 'dark' ? 'dark' : 'light'
+            surfaceMode: /dark/i.test(document.getElementById('in-style').value) ? 'dark' : 'light'
           })
         });
         const data = await resp.json();

@@ -141,8 +141,11 @@ router.post('/claude-prompt', (req, res) => {
     res.json({
       success: true,
       ...buildClaudeMasterPrompt({
-        topic: String(body.topic || body.appName || 'Kids Learning App').trim(),
+        topic: String(body.topic || body.appName || 'My Custom App').trim(),
         targetType: String(body.targetType || 'Mobile App UI (Interactive Artifact)').trim(),
+        platform: String(body.platform || 'Mobile App UI').trim(),
+        targetAudience: String(body.targetAudience || '').trim(),
+        stylePreference: String(body.stylePreference || 'Auto (Best 2026 Trend)').trim(),
         details: String(body.details || body.description || '').trim(),
         surfaceMode: String(body.surfaceMode || 'light').trim()
       })

@@ -930,62 +930,98 @@ function pickTopicThemeProfile(text, isDark) {
 function buildClaudeMasterPrompt(input) {
   const topic = String(input.topic || 'Personal Finance & Habit App').trim();
   const targetType = String(input.targetType || 'Mobile App UI (Interactive Multi-Screen Artifact)').trim();
+  const platform = String(input.platform || 'Mobile App UI').trim();
+  const targetAudience = String(input.targetAudience || '').trim();
+  const stylePreference = String(input.stylePreference || 'Auto (Best 2026 Trend)').trim();
   const details = String(input.details || '').trim();
   const isDark = input.surfaceMode === 'dark';
 
-  const prof = pickTopicThemeProfile(`${topic} ${details} ${targetType}`, isDark);
+  const prof = pickTopicThemeProfile(`${topic} ${targetAudience} ${details} ${targetType}`, isDark);
+
+  const deepScreenSpecs = prof.screens.map((s, idx) => {
+    const [screenTitle, ...rest] = s.split(':');
+    const summary = rest.join(':').trim();
+    const num = idx + 1;
+    const isCore = num === 4;
+    return `### ${num}. ${screenTitle.trim()}
+- **Primary Goal:** ${summary || `Core workflow step ${num} for "${topic}".`}
+- **Top Bar Layout:** Left = ${num === 1 ? 'Brand mark + step indicator' : num === 4 ? 'Back arrow button (44×44px tap zone) + timer/status pill' : 'Concise 1–3 word screen title'}; Right = ${num === 2 ? 'Notification bell with unread dot + avatar pill' : num === 4 ? 'Bookmark/save toggle icon' : 'Filter or quick-action icon button'}.
+- **Main Visual Content:** Populate with **100% realistic, domain-authentic sample data** specifically for "${topic}"${targetAudience ? ` tailored to ${targetAudience}` : ''} (NO lorem ipsum, NO generic placeholders).
+- **Key UI Components:** ${num === 1 ? 'Hero value visual, segmented selector pills, tactile primary CTA button ("Continue" / "Start").' : num === 2 ? 'Gradient Hero Focus Card (1 bold metric + progress bar + primary CTA), 2×2 Quick-Action pastel tiles with 1.75px outline SVG icons, and 2–3 recent activity rows.' : num === 3 ? 'Live working search input, horizontal scrollable filter chips (All + 3–4 topic categories), sorted card list with completion/status badges and metadata.' : isCore ? 'THE SHOWCASE SCREEN — fully interactive core experience (live working quiz/action/tracker state, instant visual feedback colors for success/warning, progress indicator bar, and sticky bottom action button).' : num === 5 ? 'Gradient Analytics Summary Card, interactive 7-day SVG bar/sparkline chart with highlighted peak day, accuracy/completion stat grid (`tabular-nums`), and actionable weak-area highlight list.' : 'User summary header card, grouped rounded settings list with working interactive toggle switches, saved/downloaded items drawer, and clear action buttons.'}
+- **Interactive States Required:** Default, Hover/Active press feedback (\`scale(0.98)\`), Loading shimmer skeleton (optional toggle), Empty state with helpful prompt, and Active selected state with brand accent border.`;
+  }).join('\n\n');
 
   const prompt = `<role>
-You are a Principal UI/UX Design Director & Staff Frontend Engineer with 25 years of hands-on experience designing Apple Design Award, Duolingo, Headspace, Wise, and Linear-caliber mobile apps.
+You are a **Principal UI/UX Design Director & Staff Frontend Architect** with 30 years of hands-on experience building Apple Design Award, Duolingo, Wise, Unacademy, Headspace, and Linear-caliber products.
 </role>
 
-<task>
-Design and build a **complete, colorful, interactive 6-Screen Mobile App UI** tailored specifically for:
-**Topic / App Name:** "${topic}" (${targetType})
-${details ? `**Product Brief & Goals:** ${details}` : ''}
-**Selected Visual Direction:** ${prof.themeName}
-**Graphic Design Rationale:** ${prof.rationale}
-</task>
+<project_brief>
+- **Topic / Product Name:** "${topic}"
+- **Product Type:** ${targetType}
+- **Platform:** ${platform}
+- **Target Audience:** ${targetAudience || 'Real end-users looking for fast clarity, trust, and effortless daily use'}
+- **Visual Direction:** ${prof.themeName}${stylePreference && stylePreference !== 'Auto (Best 2026 Trend)' ? ` (User Hint: ${stylePreference})` : ''}
+- **Specific Goals & Requirements:** ${details || `Design and engineer a deeply thoughtful, topic-authentic experience built specifically for "${topic}". Every label, metric, card, category, and interactive flow MUST match this exact domain and audience.`}
+- **Design Rationale:** ${prof.rationale}
+</project_brief>
 
-<design_system>
-1. **Mobile Viewport & Frame:**
-   - Render inside a sleek, centered \`390px × 844px\` mobile device frame on desktop (and full-bleed \`100%\` width on mobile screens), with a clean top status bar, smooth scrollable content area, and a **fixed 4-tab Bottom Navigation Bar** (\`Home\`, \`Library\`, \`Stats\`, \`Profile\`).
-2. **Topic-Matched Color Palette (Curated by 25-Yr Graphic Designer):**
-   - Main Canvas: \`${prof.bg}\` | Card Surface: \`${prof.cardBg}\` | Hairline Border: \`1px solid ${prof.border}\`
-   - Primary Ink: \`${prof.text1}\` | Secondary Metadata: \`${prof.text2}\`
-   - Primary Brand Accent: \`${prof.accent}\`
-   - Hero Gradient Card: \`${prof.heroGrad}\` with crisp white text
-   - Analytics Gradient Card: \`${prof.statsGrad}\` with crisp white text
-   - Category Pastel Tints (for 2×2 feature tiles & status pills):
-     * ${prof.tiles.join('\n     * ')}
-3. **Typography & Tactile Craft:**
-   - Fonts: **"${prof.headingFont}"** (headings, \`font-weight: 800; letter-spacing: -0.02em\`) + **"${prof.bodyFont}"** (body, \`font-variant-numeric: tabular-nums\` on all numbers).
-   - Radius: \`${prof.radiusCard}\` cards, \`14px\` tactile buttons with subtle 3D bottom lip (\`border-bottom: 3px solid\`).
-   - Icons: **ONLY** crisp \`1.8px\` stroke monochrome/tinted SVG icons inside \`38×38px\` white rounded-square pills. NO random emojis inside buttons or tabs.
-</design_system>
+<deep_design_system>
+### 1. Viewport, Grid & Spacing (4pt Spatial System)
+- **Frame:** Centered sleek \`390px × 844px\` realistic mobile frame on desktop with subtle outer shadow & soft neutral backdrop; **full-bleed \`100%\` width** on actual mobile screens.
+- **Safe Areas:** Top status bar (\`44px\`), scrollable content pane with \`20px\` horizontal padding, bottom fixed navigation (\`72px\`, backdrop-blur surface, safe-area inset).
+- **Spacing Tokens:** \`4px\` (tight icon gap) • \`8px\` (pill/chip gap) • \`12px\` (inner row gap) • \`16px\` (between cards) • \`20px\` (outer margin) • \`24px\` (section break).
+- **Elevation & Radius:** Cards \`${prof.radiusCard}\` with \`1px solid ${prof.border}\` + soft ambient shadow \`0 4px 16px rgba(15, 23, 42, 0.05)\`; Buttons \`14px\` with subtle tactile press lip; Pills/Chips \`999px\`.
 
-<minimal_text_and_whitespace_law>
-CRITICAL — THIS IS WHAT MAKES IT LOOK HUMAN-CRAFTED INSTEAD OF AI-GENERATED:
-AI designs fail because they cram TOO MUCH TEXT inside every card. Follow these strict word limits:
-1. **Strict Word Caps (NEVER EXCEED):**
-   - Screen Title: **1–3 words** (e.g., "Daily Practice", "Cashflow", "Today").
-   - Card Title: **2–3 words max**.
-   - Card Subtitle / Meta: **1 short line, max 4–5 words** (e.g., "12 sheets • 8 min", "Today, 10:15 AM").
-   - Button Label: **1–2 words max** (e.g., "Continue", "Add Entry", "Start").
-   - Bottom Tab Label: **1 word** (e.g., "Home", "Library", "Stats", "Profile").
-2. **ZERO Paragraphs Inside Cards:** NEVER write full sentences or explanations inside cards, tiles, or hero banners. Show **1 bold metric + 2-word label** instead of prose.
-3. **50% Whitespace Rule:** Keep generous \`20px\` outer screen padding, \`18px\` card padding, and \`14px–16px\` gaps between cards. Max **3–4 components** visible per screen scroll — calm, airy, Apple/Airbnb/Duolingo clarity.
-4. **Zero AI Clichés & Zero Emojis:** NEVER use "Unleash", "Elevate", "Seamless", "Next-Gen", "Unlock", "Empower", or "Welcome back, User!". Use ONLY crisp \`1.75px\` outline SVG icons inside clean \`38×38px\` pills.
-</minimal_text_and_whitespace_law>
+### 2. Curated Color Palette (WCAG AA Contrast Verified)
+- **Canvas Background:** \`${prof.bg}\`
+- **Card Surface:** \`${prof.cardBg}\`
+- **Hairline Border:** \`${prof.border}\`
+- **Primary Ink:** \`${prof.text1}\` | **Secondary Metadata Ink:** \`${prof.text2}\`
+- **Primary Brand Accent:** \`${prof.accent}\`
+- **Hero Gradient Card:** \`${prof.heroGrad}\` (crisp \`#FFFFFF\` text)
+- **Analytics Gradient Card:** \`${prof.statsGrad}\` (crisp \`#FFFFFF\` text)
+- **Semantic Category Tints (2×2 Tiles & Badges):**
+  * ${prof.tiles.join('\n  * ')}
 
-<all_screens_specification>
-Build **ALL 6 TAILORED SCREENS** for **"${topic}"** with working navigation and ultra-clean minimal text:
+### 3. Typography Scale (Google Fonts Loaded)
+- **Heading Font:** **"${prof.headingFont}"** (\`letter-spacing: -0.02em\`)
+- **Body / UI Font:** **"${prof.bodyFont}"** (\`font-variant-numeric: tabular-nums\` on ALL numbers, prices, timers, counts, and percentages)
+- **Exact Scale:**
+  * Display / Hero Metric: \`32px / 800\` (\`line-height: 1.1\`)
+  * Screen Title (H1): \`22px / 800\` (\`line-height: 1.2\`)
+  * Section Header (H2): \`16px / 700\` (\`line-height: 1.3\`)
+  * Card Title (H3): \`15px / 700\` (\`line-height: 1.3\`)
+  * Body / List Row: \`14px / 500\` (\`line-height: 1.45\`)
+  * Caption / Badge / Meta: \`12px / 600\` (\`line-height: 1.3\`)
 
-${prof.screens.map((s, idx) => `${idx + 1}. **${s}**`).join('\n\n')}
-</all_screens_specification>
+### 4. Iconography & Motion Choreography
+- **Icons:** Crisp inline SVG outline icons (\`stroke-width="1.8"\`, \`stroke-linecap="round"\`, \`stroke-linejoin="round"\`) inside \`38×38px\` rounded-square tinted pills. **NO random emojis** inside buttons, headers, or nav tabs.
+- **Micro-Interactions:** Smooth \`220ms cubic-bezier(0.22, 1, 0.36, 1)\` screen/tab transitions, tactile button press (\`transform: scale(0.97)\`), animated progress bars on mount, smooth toggle switches, and subtle active indicator pill on Bottom Navigation.
+</deep_design_system>
+
+<domain_authenticity_and_ux_law>
+1. **100% Topic-Locked Content:** Every single title, category, card, metric, badge, sample question/item, and chart label MUST belong strictly to **"${topic}"**${targetAudience ? ` for **${targetAudience}**` : ''}. ZERO unrelated template leftovers.
+2. **Crisp Scannable Copy (Human-Crafted Feel):**
+   - Screen Titles: **1–3 words** | Card Titles: **2–4 words** | Meta line: **4–6 words max** | Button labels: **1–2 words**.
+   - Prefer **1 bold metric + concise label** over long boring paragraphs inside cards.
+3. **Zero AI Clichés:** NEVER use "Unleash", "Elevate", "Seamless", "Next-Gen", "Unlock", or "Empower".
+4. **Touch & Accessibility:** Minimum \`44×44px\` tap targets, crisp focus rings, high text contrast everywhere, smooth mobile scrolling with hidden ugly scrollbars.
+</domain_authenticity_and_ux_law>
+
+<detailed_6_screen_architecture>
+Build **ALL 6 FULLY INTERACTIVE, CONNECTED SCREENS** with real working React/JS state (no dead buttons, no fake static screens):
+
+${deepScreenSpecs}
+</detailed_6_screen_architecture>
+
+<navigation_and_data_architecture>
+- **Working Routing / State:** Clicking any Bottom Tab (\`Home\`, \`Library\`, \`Stats\`, \`Profile\`), hero CTA, card, back button, filter chip, search input, toggle switch, or core action button MUST actually update the UI state smoothly.
+- **Rich Realistic Seed Data:** Include **at least 6–8 realistic domain items/records** in the Library/List and **real interactive functionality** on Screen 4 (the core workflow screen) so users can test the full experience live.
+- **Bonus Quick UX Polish:** Add subtle toast feedback on save/bookmark/submit actions and clean visual confirmation banners.
+</navigation_and_data_architecture>
 
 <output_contract>
-Before writing code, silently cut 70% of the text from every screen so it looks like a real Senior Designer at Apple/Duolingo/Wise crafted it. Output ONE complete, self-contained, immediately runnable React or HTML/CSS/JS Artifact implementing all 6 screens cleanly.
+Deliver **ONE complete, self-contained, immediately runnable single-file HTML5 / React Artifact** with Google Fonts loaded, clean semantic CSS/Tailwind, inline crisp SVG icons, full interactive state across all 6 screens, zero TODOs, zero broken links, and zero truncated code. Double-check every label against **"${topic}"** before outputting.
 </output_contract>`;
 
   return {
