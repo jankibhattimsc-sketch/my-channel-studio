@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier-25 — Clean UI/UX Prompt &amp; Design System Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --emerald: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 800; }
+    .badge {
+      font-size: 0.74rem; padding: 4px 10px; border-radius: 999px;
+      background: #EFF6FF; color: var(--primary); font-weight: 700;
+    }
+    .layout { display: grid; grid-template-columns: 340px 1fr; flex: 1; }
+    .sidebar {
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 9px 12px; font-family: inherit; font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+    textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
+      border: 1px solid transparent; cursor: pointer; transition: all .15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--subtle); }
+    .main { padding: 24px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; max-width: 1120px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .pg-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 0.78rem; color: var(--muted);
+    }
+    .dot-row { display: inline-flex; gap: 4px; align-items: center; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+    .prompt-box {
+      background: #0F172A; color: #F1F5F9; border-radius: 10px;
+      padding: 16px; font-size: 0.84rem; line-height: 1.65; white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .swatch {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+    }
+    .swatch-color { height: 40px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); }
+    .swatch-name { font-size: 0.72rem; color: var(--muted); text-transform: capitalize; }
+    .swatch-hex { font-size: 0.8rem; font-weight: 700; font-family: monospace; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    iframe#live-iframe {
+      width: 100%; height: 640px; border: 1px solid var(--border); border-radius: 12px; background: #fff;
+      transition: width .25s ease;
+    }
+    iframe#live-iframe.mobile { width: 390px; margin: 0 auto; display: block; }
+    .hidden { display: none !important; }
+    details summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    @media (max-width: 900px) {
+      .layout, .grid-2 { grid-template-columns: 1fr; }
+      .main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Atelier-30</span>
+      <span class="badge">30-Year UI/UX Director</span>
+    </div>
+    <div id="model-status" style="font-size:0.8rem; font-weight:600; color:var(--emerald);">Ready</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="field">
+        <label>Project / Brand Name</label>
+        <input id="in-name" type="text" value="Special Kids Worksheets" />
+      </div>
+
+      <div class="field">
+        <label>Design Type</label>
+        <select id="in-type">
+          <option>Kids / Education Platform</option>
+          <option>Website &amp; Web App</option>
+          <option>Mobile App (iOS/Android)</option>
+          <option>SaaS Dashboard</option>
+          <option>E-Commerce Store</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Platform</label>
+        <select id="in-platform">
+          <option>Responsive Web + Mobile</option>
+          <option>Mobile App UI</option>
+          <option>Desktop Web App</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Target Audience</label>
+        <input id="in-audience" type="text" value="Parents &amp; Special Education Teachers" />
+      </div>
+
+      <div class="field">
+        <label>2026 Theme / Trend</label>
+        <select id="in-style">
+          <option value="Auto (Best 2026 Trend)">Auto (Best 2026 Trend)</option>
+          <option value="Warm Tactile Editorial">Warm Tactile &amp; Calm</option>
+          <option value="Bento Grid Dark Luxury">Bento Grid Dark Luxury</option>
+          <option value="Quiet Luxury Minimalist">Quiet Luxury Minimalist</option>
+          <option value="Serene Clinical Bio-Minimalism">Serene Clinical / Wellness</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Idea / Requirements</label>
+        <textarea id="in-desc">Printable learning worksheets and activity books for kids with tracing, phonics, and fine motor exercises.</textarea>
+      </div>
+
+      <div class="field">
+        <label>AI Model</label>
+        <select id="in-model">
+          <option value="auto">Auto (Best Available)</option>
+          <option value="gemini">Gemini 2.5 Pro</option>
+          <option value="openai">OpenAI GPT-4o</option>
+        </select>
+      </div>
+
+      <details>
+        <summary>Optional API Keys (Gemini / OpenAI)</summary>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+          <input id="in-gemini-key" type="password" placeholder="Gemini API Key (AIza...)" />
+          <input id="in-openai-key" type="password" placeholder="OpenAI API Key (sk-...)" />
+        </div>
+      </details>
+
+      <button id="btn-generate-claude" class="btn btn-primary" type="button" style="width:100%;">
+        🧠 Generate Claude Master Prompt (All 6 Screens)
+      </button>
+      <button id="btn-generate-appui" class="btn btn-emerald" type="button" style="margin-top:8px; width:100%;">
+        📱 Preview 3-Screen Mobile Mockup
+      </button>
+      <button id="btn-generate" class="btn btn-ghost" type="button" style="margin-top:8px; width:100%;">
+        Website Page Prompts
+      </button>
+    </aside>
+
+    <main class="main">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="claude">1. 🧠 Claude Master Prompt (All 6 Screens)</button>
+        <button class="tab-btn" data-tab="appui">2. 📱 Mobile App UI Preview</button>
+        <button class="tab-btn" data-tab="master">3. Web Blueprint</button>
+        <button class="tab-btn" data-tab="pages">4. Page Prompts</button>
+        <button class="tab-btn" data-tab="system">5. Colors &amp; Fonts</button>
+        <button class="tab-btn" data-tab="live">6. Web Live Preview</button>
+      </div>
+
+      <!-- TAB 1: MASTER PROMPT -->
+      <section id="tab-master" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="pg-header">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--emerald); text-transform:uppercase;">Best for ChatGPT / Gemini Image Mockup (12-Line Sharp Blueprint)</div>
+              <h2 id="out-short-title" style="font-size:1.15rem; margin-top:2px;">Short &amp; Sharp Blueprint Prompt</h2>
+            </div>
+            <button id="btn-copy-short" class="btn btn-emerald" type="button">Copy 12-Line Blueprint</button>
+          </div>
+          <div id="out-short-prompt" class="prompt-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="pg-header">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase;">30-Year Veteran Full Specification</div>
+              <h2 id="out-master-theme" style="font-size:1.15rem; margin-top:2px;">—</h2>
+            </div>
+            <button id="btn-copy-master" class="btn btn-primary" type="button">Copy Full Prompt</button>
+          </div>
+          <div id="out-master-prompt" class="prompt-box"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PAGE-BY-PAGE PROMPTS -->
+      <section id="tab-pages" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase;">Selected Theme</div>
+            <h2 id="out-theme-top" style="font-size:1.2rem; margin-top:2px;">—</h2>
+            <div id="out-trend-top" style="font-size:0.84rem; color:var(--muted); margin-top:2px;"></div>
+          </div>
+          <button id="btn-copy-all-pages" class="btn btn-emerald" type="button">Copy All Page Prompts</button>
+        </div>
+        <div id="out-page-prompts" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- TAB 2: DESIGN SYSTEM -->
+      <section id="tab-system" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <h3 style="margin-bottom:6px;">25-Year Veteran Rationale</h3>
+          <p id="out-rationale" style="font-size:0.9rem; color:var(--muted); line-height:1.65;"></p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Color Palette (Click to Copy Hex)</h3>
+          <div id="out-swatches" class="swatches"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Typography</h3>
+            <div id="out-typo" style="font-size:0.88rem; color:var(--muted); line-height:1.7;"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Layout &amp; Spacing</h3>
+            <div id="out-layout" style="font-size:0.88rem; color:var(--muted); line-height:1.7;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE PREVIEW -->
+      <section id="tab-live" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:8px;">
+            <button id="btn-view-desktop" class="btn btn-ghost" type="button">Desktop</button>
+            <button id="btn-view-mobile" class="btn btn-ghost" type="button">Mobile</button>
+          </div>
+          <button id="btn-download-html" class="btn btn-primary" type="button">Download HTML</button>
+        </div>
+        <iframe id="live-iframe" title="Clean Live Preview"></iframe>
+      </section>
+
+      <!-- TAB 5: PREMIUM 3-SCREEN APP UI -->
+      <section id="tab-appui" class="tab-pane hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="pg-header">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--emerald); text-transform:uppercase;">25-Year Veteran Mobile App UI • Zero AI-Slop Copy</div>
+              <h2 id="appui-theme" style="font-size:1.15rem; margin-top:2px;">3-Screen App UI Preview &amp; Master Prompt</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-copy-appui-prompt" class="btn btn-primary" type="button">Copy Veteran App Prompt</button>
+              <button id="btn-download-appui-html" class="btn btn-emerald" type="button">Download App UI HTML</button>
+            </div>
+          </div>
+          <div id="appui-rules" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+          <div id="appui-prompt-box" class="prompt-box" style="max-height:190px;"></div>
+        </div>
+        <iframe id="appui-iframe" title="3-Screen App UI Preview" style="width:100%; height:790px; border:1px solid var(--border); border-radius:14px; background:#fff;"></iframe>
+      </section>
+
+      <!-- TAB 6: CLAUDE HIGH-LEVEL PROMPT ONLY -->
+      <section id="tab-claude" class="tab-pane" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="pg-header">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:#7C3AED; text-transform:uppercase;">XML-Structured Claude Master Prompt • Anti-AI-Slop + 25-Yr Veteran Spec</div>
+              <h2 id="claude-theme" style="font-size:1.15rem; margin-top:2px;">Claude High-Level Prompt</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-copy-claude-prompt" class="btn btn-primary" type="button">📋 Copy Claude Prompt</button>
+              <a href="https://claude.ai/new" target="_blank" class="btn btn-emerald" style="text-decoration:none;">🚀 Open Claude ↗</a>
+            </div>
+          </div>
+          <div id="claude-rationale" style="font-size:0.84rem; color:#475569; margin-bottom:10px; padding:10px 12px; background:#F1F5F9; border-radius:10px; display:none;"></div>
+          <div id="claude-prompt-box" class="prompt-box" style="max-height:560px; white-space:pre-wrap;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let latestDesign = null;
+    document.getElementById('in-gemini-key').value = localStorage.getItem('atelier25_gemini_key') || '';
+    document.getElementById('in-openai-key').value = localStorage.getItem('atelier25_openai_key') || '';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    const API_BASE = window.location.pathname.startsWith('/design-studio') ? '/api/design-studio' : '/api';
+
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        const data = await res.json();
+        const el = document.getElementById('model-status');
+        if (data.models?.geminiConfigured) el.textContent = 'Gemini 2.5 Pro Ready';
+        else if (data.models?.openaiConfigured) el.textContent = 'OpenAI GPT-4o Ready';
+        else el.textContent = 'Atelier-25 Engine Ready';
+      } catch (_) {}
+    }
+
+    async function generateDesign() {
+      const btn = document.getElementById('btn-generate');
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+
+      const geminiKey = document.getElementById('in-gemini-key').value.trim();
+      const openaiKey = document.getElementById('in-openai-key').value.trim();
+      localStorage.setItem('atelier25_gemini_key', geminiKey);
+      localStorage.setItem('atelier25_openai_key', openaiKey);
+
+      try {
+        const res = await fetch(`${API_BASE}/design/architect`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectName: document.getElementById('in-name').value,
+            projectType: document.getElementById('in-type').value,
+            platform: document.getElementById('in-platform').value,
+            targetAudience: document.getElementById('in-audience').value,
+            stylePreference: document.getElementById('in-style').value,
+            description: document.getElementById('in-desc').value,
+            preferredModel: document.getElementById('in-model').value,
+            geminiApiKey: geminiKey,
+            openaiApiKey: openaiKey
+          })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Failed');
+        latestDesign = data.design;
+        renderOutput(data);
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Clean Page Prompts';
+      }
+    }
+
+    function renderOutput(data) {
+      const d = data.design;
+      document.getElementById('out-short-prompt').textContent = d.shortBlueprint || '';
+      document.getElementById('out-master-theme').textContent = `${d.themeName} (${data.modelUsed})`;
+      document.getElementById('out-master-prompt').textContent = d.masterPrompt || '';
+      document.getElementById('out-theme-top').textContent = `${d.themeName} (${data.modelUsed})`;
+      document.getElementById('out-trend-top').textContent = d.trendDirection;
+      document.getElementById('out-rationale').textContent = d.rationale;
+
+      const swatchesEl = document.getElementById('out-swatches');
+      swatchesEl.innerHTML = Object.entries(d.colors || {}).map(([name, hex]) => `
+        <div class="swatch" onclick="navigator.clipboard.writeText('${hex}'); this.querySelector('.swatch-hex').textContent='Copied!'; setTimeout(()=>this.querySelector('.swatch-hex').textContent='${hex}', 900);">
+          <div class="swatch-color" style="background:${hex};"></div>
+          <div class="swatch-name">${name}</div>
+          <div class="swatch-hex">${hex}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('out-typo').innerHTML = `
+        <div><strong>Heading:</strong> ${d.typography.headingFont} (${d.typography.headingWeight})</div>
+        <div><strong>Body:</strong> ${d.typography.bodyFont}</div>
+        <div style="margin-top:6px;">${d.typography.scaleNote}</div>
+      `;
+
+      document.getElementById('out-layout').innerHTML = `
+        <div><strong>Grid:</strong> ${d.layoutSystem.grid}</div>
+        <div><strong>Radius:</strong> ${d.layoutSystem.radius}</div>
+        <div><strong>Motion:</strong> ${d.layoutSystem.microInteractions}</div>
+      `;
+
+      document.getElementById('live-iframe').srcdoc = d.liveHtml;
+
+      const pagesWrap = document.getElementById('out-page-prompts');
+      const pageList = Array.isArray(d.pagePrompts) ? d.pagePrompts : [];
+      pagesWrap.innerHTML = pageList.map((pg, idx) => {
+        const dots = (pg.swatches || [d.colors.background, d.colors.surface, d.colors.primary, d.colors.accent])
+          .map(hex => `<span class="dot" style="background:${hex};" title="${hex}"></span>`).join('');
+        return `
+          <div class="card">
+            <div class="pg-header">
+              <div>
+                <h3 style="font-size:1.05rem;">${pg.pageName}</h3>
+                <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">${pg.goal}</div>
+              </div>
+              <button type="button" class="btn btn-primary copy-pg-btn" data-pg-idx="${idx}">Copy Prompt</button>
+            </div>
+            <div class="meta-strip">
+              <div class="meta-pill"><span class="dot-row">${dots}</span> <span>${pg.colorGuide}</span></div>
+              <div class="meta-pill"><strong>Icons:</strong> <span>${pg.iconSet}</span></div>
+            </div>
+            <div class="prompt-box">${pg.prompt}</div>
+          </div>
+        `;
+      }).join('');
+
+      pagesWrap.querySelectorAll('.copy-pg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = pageList[Number(btn.dataset.pgIdx)];
+          if (!item) return;
+          navigator.clipboard.writeText(item.prompt);
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy Prompt'), 1200);
+        });
+      });
+    }
+
+    async function copyTextSafe(txt) {
+      if (!txt) return false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          return true;
+        }
+      } catch (_) {}
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      return true;
+    }
+
+    document.getElementById('btn-copy-short').addEventListener('click', async () => {
+      const txt = document.getElementById('out-short-prompt').textContent;
+      if (!txt) return;
+      await copyTextSafe(txt);
+      const b = document.getElementById('btn-copy-short');
+      b.textContent = 'Copied!';
+      setTimeout(() => (b.textContent = 'Copy 12-Line Blueprint'), 1200);
+    });
+
+    document.getElementById('btn-copy-master').addEventListener('click', async () => {
+      const txt = document.getElementById('out-master-prompt').textContent;
+      if (!txt) return;
+      await copyTextSafe(txt);
+      const b = document.getElementById('btn-copy-master');
+      b.textContent = 'Copied!';
+      setTimeout(() => (b.textContent = 'Copy Full Prompt'), 1200);
+    });
+
+    let latestAppUi = null;
+    async function generateAppUi() {
+      const b = document.getElementById('btn-generate-appui');
+      b.disabled = true;
+      b.textContent = 'Building 3-Screen App UI...';
+      try {
+        const resp = await fetch(`${API_BASE}/app-ui`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            appName: document.getElementById('in-name').value.trim() || 'FocusLedger',
+            category: document.getElementById('in-type').value,
+            description: document.getElementById('in-desc').value.trim(),
+            surfaceMode: document.getElementById('in-style').value === 'dark' ? 'dark' : 'light'
+          })
+        });
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error || 'Failed');
+        latestAppUi = data;
+        document.getElementById('appui-theme').textContent = `${data.themeName} — 3-Screen Mobile UI`;
+        document.getElementById('appui-rules').innerHTML = (data.antiAiRules || []).map(r => `<span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:700;">✓ ${r}</span>`).join('');
+        document.getElementById('appui-prompt-box').textContent = data.veteranPrompt || '';
+        document.getElementById('appui-iframe').srcdoc = data.screensHtml || '';
+        document.querySelector('.tab-btn[data-tab="appui"]')?.click();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        b.disabled = false;
+        b.textContent = '📱 Generate Premium App UI (3 Screens)';
+      }
+    }
+
+    document.getElementById('btn-generate-appui').addEventListener('click', generateAppUi);
+    document.getElementById('btn-copy-appui-prompt').addEventListener('click', async () => {
+      const txt = latestAppUi?.veteranPrompt || '';
+      if (!txt) return;
+      await copyTextSafe(txt);
+      const b = document.getElementById('btn-copy-appui-prompt');
+      b.textContent = 'Copied!';
+      setTimeout(() => (b.textContent = 'Copy Veteran App Prompt'), 1200);
+    });
+    document.getElementById('btn-download-appui-html').addEventListener('click', () => {
+      if (!latestAppUi?.screensHtml) return;
+      const blob = new Blob([latestAppUi.screensHtml], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'premium_app_ui_3screens.html';
+      a.click();
+    });
+
+    let latestClaudePrompt = '';
+    async function generateClaudePrompt() {
+      const b = document.getElementById('btn-generate-claude');
+      b.disabled = true;
+      b.textContent = 'Building Claude Master Prompt...';
+      try {
+        const resp = await fetch(`${API_BASE}/claude-prompt`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: document.getElementById('in-name').value.trim() || 'Kids Activity & Learning App',
+            targetType: document.getElementById('in-type').value,
+            details: document.getElementById('in-desc').value.trim(),
+            surfaceMode: document.getElementById('in-style').value === 'dark' ? 'dark' : 'light'
+          })
+        });
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error || 'Failed');
+        latestClaudePrompt = data.prompt || '';
+        document.getElementById('claude-theme').textContent = `Claude Master Prompt • ${data.themeName}`;
+        const ratEl = document.getElementById('claude-rationale');
+        if (ratEl && data.rationale) {
+          ratEl.innerHTML = `<b>🎨 Theme &amp; Font Choice (${data.fonts || ''}):</b> ${data.rationale}`;
+          ratEl.style.display = 'block';
+        }
+        document.getElementById('claude-prompt-box').textContent = latestClaudePrompt;
+        document.querySelector('.tab-btn[data-tab="claude"]')?.click();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        b.disabled = false;
+        b.textContent = '🧠 Claude High-Level Prompt Only';
+      }
+    }
+
+    document.getElementById('btn-generate-claude').addEventListener('click', generateClaudePrompt);
+    document.getElementById('btn-copy-claude-prompt').addEventListener('click', async () => {
+      if (!latestClaudePrompt) return;
+      await copyTextSafe(latestClaudePrompt);
+      const b = document.getElementById('btn-copy-claude-prompt');
+      b.textContent = '✓ Copied!';
+      setTimeout(() => (b.textContent = '📋 Copy Claude Prompt'), 1300);
+    });
+
+    document.getElementById('btn-generate').addEventListener('click', generateDesign);
+    generateClaudePrompt();
+    document.getElementById('btn-copy-all-pages').addEventListener('click', () => {
+      const list = latestDesign?.pagePrompts || [];
+      if (!list.length) return;
+      const combined = list.map(p => `${p.pageName}\nIcons: ${p.iconSet}\nColors: ${p.colorGuide}\n\n${p.prompt}`).join('\n\n========================================\n\n');
+      navigator.clipboard.writeText(combined);
+      const b = document.getElementById('btn-copy-all-pages');
+      b.textContent = 'All Copied!';
+      setTimeout(() => (b.textContent = 'Copy All Page Prompts'), 1300);
+    });
+
+    document.getElementById('btn-view-desktop').addEventListener('click', () => {
+      document.getElementById('live-iframe').classList.remove('mobile');
+    });
+    document.getElementById('btn-view-mobile').addEventListener('click', () => {
+      document.getElementById('live-iframe').classList.add('mobile');
+    });
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      if (!latestDesign?.liveHtml) return;
+      const blob = new Blob([latestDesign.liveHtml], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'atelier25-ui-mockup.html';
+      a.click();
+    });
+
+    checkHealth();
+    generateDesign();
+  </script>
+</body>
+</html>

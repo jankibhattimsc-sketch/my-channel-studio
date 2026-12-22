@@ -24,6 +24,7 @@ const settingsRoutes = require('./routes/settings');
 const voiceRoutes = require('./routes/voice');
 const plannerRoutes = require('./routes/planner');
 const previewRoutes = require('./routes/preview');
+const designStudioRoutes = require('./routes/designStudio');
 const avatarRoutes = require('./routes/avatar');
 const worksheetsRoutes = require('./routes/worksheets');
 
@@ -440,6 +441,7 @@ app.use('/api/voice', voiceRoutes);
 app.use('/voice', voiceRoutes);
 app.use('/api/planner', plannerRoutes);
 app.use('/api/preview', previewRoutes);
+app.use('/api/design-studio', designStudioRoutes);
 app.use('/api/avatar', avatarRoutes);
 app.use('/api/worksheet-studio', worksheetsRoutes);
 app.use('/api/ads-report', require('./routes/adsReport'));
@@ -517,6 +519,11 @@ app.get(['/preview', '/preview.html'], (req, res) => {
 // Route for Desktop Mobile App Simulator & Preview
 app.get(['/app-preview', '/simulator', '/app-preview.html', '/mobile-preview'], (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'app-preview.html'));
+});
+
+// Route for Atelier-25 UI/UX & Claude Design Studio
+app.get(['/design-studio', '/design-studio/'], (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'design-studio', 'public', 'index.html'));
 });
 
 // Route for Creator AI Studio
