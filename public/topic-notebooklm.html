@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-Click Topic + NotebookLM Prompt Tool • Gyan Yatra Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #12264a;
+      --blue: #2563eb;
+      --emerald: #059669;
+      --purple: #7c3aed;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      border-bottom: 3px solid #e6a817;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .topbar a {
+      color: #fde68a;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 8px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+    .sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .grid-inputs { grid-template-columns: 1fr; }
+      .grid-outputs { grid-template-columns: 1fr !important; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #f8fafc;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .grid-outputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .out-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pill-blue { background: #eff6ff; color: var(--blue); }
+    .pill-purple { background: #f5f3ff; color: var(--purple); }
+    .prompt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      min-height: 300px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #064e3b;
+      color: #ecfdf5;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>⚡</span>
+      <span>1-Click Topic + NotebookLM Prompt Tool</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/design-studio">🎨 Design Studio</a>
+      <a href="/#reelstudio">🎬 Reel Studio</a>
+      <a href="/">← Main Studio</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>એક જ ક્લિકમાં Topic Prompt + NotebookLM Prompt બનાવો</h2>
+      <p class="sub">ફક્ત તમારો વિષય (Topic) લખો → બટન દબાવો → બંને રેડી Prompt તરત Copy કરીને ChatGPT / Claude / NotebookLM માં Paste કરો.</p>
+
+      <div class="grid-inputs">
+        <div class="field">
+          <label for="in-topic">📌 તમારો Topic / વિષય *</label>
+          <input id="in-topic" type="text" placeholder="દા.ત. આંગણવાડી ભરતી 2026 / TET 2 ઇતિહાસ / Kids Screen Time" />
+        </div>
+        <div class="field">
+          <label for="in-lang">🌐 ભાષા (Language)</label>
+          <select id="in-lang">
+            <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+            <option value="Hindi">હિન્દી (Hindi)</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-format">📐 Format</label>
+          <select id="in-format">
+            <option value="9:16 Vertical Reel / YouTube Short (45–60 sec)">9:16 Reel / Short (45–60s)</option>
+            <option value="16:9 YouTube Video (6–8 min)">16:9 YouTube Video (6–8m)</option>
+            <option value="Printable PDF / E-Book Guide">Printable PDF / Guide</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-gen" class="btn btn-primary" type="button">⚡ 1-Click: બંને Prompt બનાવો</button>
+        <button id="btn-copy-both" class="btn btn-navy" type="button">📋 બંને એકસાથે Copy કરો</button>
+        <button id="btn-open-nlm" class="btn btn-outline" type="button">↗ NotebookLM ખોલો</button>
+      </div>
+    </section>
+
+    <section class="grid-outputs">
+      <div class="card">
+        <div class="out-header">
+          <div>
+            <span class="pill pill-blue">Prompt 1 • Topic Research &amp; Script</span>
+            <h2 style="margin-top:4px;">🎯 Topic Master Prompt</h2>
+          </div>
+          <button id="btn-copy-topic" class="btn btn-emerald" type="button" style="padding:8px 14px; font-size:0.82rem;">📋 Copy</button>
+        </div>
+        <div id="out-topic" class="prompt-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="out-header">
+          <div>
+            <span class="pill pill-purple">Prompt 2 • Google NotebookLM</span>
+            <h2 style="margin-top:4px;">📓 NotebookLM Master Prompt</h2>
+          </div>
+          <button id="btn-copy-nlm" class="btn btn-purple" type="button" style="padding:8px 14px; font-size:0.82rem;">📋 Copy</button>
+        </div>
+        <div id="out-nlm" class="prompt-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const topicEl = document.getElementById('in-topic');
+    const langEl = document.getElementById('in-lang');
+    const formatEl = document.getElementById('in-format');
+    const outTopicEl = document.getElementById('out-topic');
+    const outNlmEl = document.getElementById('out-nlm');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(window.__tToast);
+      window.__tToast = setTimeout(() => { toastEl.style.display = 'none'; }, 2000);
+    }
+
+    async function copyText(text, label) {
+      if (!text.trim()) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(label);
+    }
+
+    function buildPrompts() {
+      const topic = (topicEl.value || '').trim() || 'TET 2 History Important Questions';
+      const lang = langEl.value;
+      const format = formatEl.value;
+
+      const topicPrompt = `You are a Top Viral Scriptwriter, Deep Researcher & Content Strategist.
+
+Do deep, accurate, fact-checked research on the topic below and write a high-retention, crystal-clear production pack in natural ${lang}.
+
+📌 TOPIC: "${topic}"
+📐 FORMAT: ${format}
+🌐 LANGUAGE: ${lang}
+
+### OUTPUT STRUCTURE:
+1. **Verified Fact-Check Brief (5–7 Bullet Points):**
+   - Exact dates, numbers, rules, key names, or core principles.
+   - Common myths vs. reality (great for hooks).
+2. **3 Scroll-Stopping Hooks (0–3 sec):**
+   - Curiosity gap / surprising fact / urgent question.
+3. **Complete Spoken Script / Content Outline:**
+   - Natural spoken ${lang} (short punchy sentences, [pause] cues, zero robotic translation).
+   - Clear beat-by-beat flow: Hook → Problem/Context → Core Value Points → Big Takeaway → Strong CTA (Save / Share / Subscribe).
+4. **Visual & Animation Plan (Every 3–5 seconds):**
+   - Exact on-screen bold keywords (max 3–6 words per frame) + simple graphic/B-roll idea matching ${format}.
+5. **SEO & Publishing Pack:**
+   - 5 High-CTR Titles
+   - Ready-to-paste Description
+   - 10 Targeted Hashtags
+   - 1 Pinned Comment idea for engagement.`;
+
+      const nlmPrompt = `Act as a Senior Research Analyst & Audio/Video Producer inside NotebookLM.
+
+Analyze ONLY the verified sources I have uploaded in this notebook about "${topic}", and produce a complete, structured, source-grounded output in clear ${lang}:
+
+### TASK 1: Executive Briefing (No fluff)
+- Top 10 most important verified facts, numbers, dates, eligibility/rules, or practical takeaways strictly grounded in the sources.
+- Clearly flag any contradictions, missing details, or important warnings found in the documents.
+
+### TASK 2: Viral Content & Script Angles
+- 5 high-curiosity video/reel topic titles based on the strongest facts in these sources.
+- A crisp 60-second spoken ${lang} script (Hook → 3 key points → Summary → CTA) with exact source citations.
+
+### TASK 3: Audio Overview / Deep Dive Podcast Instructions
+- Create an engaging, natural 2-host conversational overview in ${lang} (friendly, crystal-clear, practical, focused on what Indian listeners need to know right now about "${topic}").
+- Avoid generic intros; start immediately with the most useful takeaway.
+
+### TASK 4: Ready-to-Use FAQ & Study Sheet
+- 8 most-asked real-world questions with concise, accurate answers from the sources.
+- 5 bullet-point revision notes suitable for slides, carousels, or printable PDFs.`;
+
+      outTopicEl.textContent = topicPrompt;
+      outNlmEl.textContent = nlmPrompt;
+    }
+
+    document.getElementById('btn-gen').addEventListener('click', () => {
+      buildPrompts();
+      showToast('✅ બંને Prompts તૈયાર થઈ ગયા!');
+    });
+
+    topicEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        buildPrompts();
+        showToast('✅ બંને Prompts તૈયાર થઈ ગયા!');
+      }
+    });
+
+    document.getElementById('btn-copy-topic').addEventListener('click', () => {
+      copyText(outTopicEl.textContent, '✅ Topic Prompt Copy થઈ ગયો!');
+    });
+
+    document.getElementById('btn-copy-nlm').addEventListener('click', () => {
+      copyText(outNlmEl.textContent, '✅ NotebookLM Prompt Copy થઈ ગયો!');
+    });
+
+    document.getElementById('btn-copy-both').addEventListener('click', () => {
+      const combined = `=== 1. TOPIC MASTER PROMPT ===\n\n${outTopicEl.textContent}\n\n\n=== 2. NOTEBOOKLM MASTER PROMPT ===\n\n${outNlmEl.textContent}`;
+      copyText(combined, '✅ બંને Prompts એકસાથે Copy થઈ ગયા!');
+    });
+
+    document.getElementById('btn-open-nlm').addEventListener('click', () => {
+      window.open('https://notebooklm.google.com/', '_blank', 'noopener');
+    });
+
+    // Generate default preview on load
+    buildPrompts();
+  </script>
+</body>
+</html>

@@ -526,6 +526,11 @@ app.get(['/design-studio', '/design-studio/'], (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'design-studio', 'public', 'index.html'));
 });
 
+// Route for Standalone 1-Click Topic + NotebookLM Prompt Tool
+app.get(['/topic-notebooklm', '/notebooklm', '/topic-notebooklm.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'topic-notebooklm.html'));
+});
+
 // Route for Creator AI Studio
 app.get('/studio', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
