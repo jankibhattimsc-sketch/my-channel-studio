@@ -626,7 +626,7 @@ ${slidesBlock}
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <label for="input-script-pdf-top" class="btn btn-outline btn-sm" style="border-color: #38bdf8; color: #38bdf8; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
               <span>📄</span> PDF અપલોડ કરો
-              <input type="file" id="input-script-pdf-top" accept=".pdf,.pptx,.ppt" style="display: none;" />
+              <input type="file" id="input-script-pdf-top" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx,application/vnd.ms-powerpoint,.ppt" style="display: none;" />
             </label>
             <button id="btn-open-folder-notebook-script" class="btn btn-outline btn-sm" style="border-color: #8b5cf6; color: #c4b5fd; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
               <span>📝</span> નોટબુક
@@ -659,7 +659,7 @@ ${slidesBlock}
           <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;">
             <label for="input-script-pdf-main" class="btn btn-primary" style="font-weight: 800; font-size: 1rem; padding: 13px 30px; background: linear-gradient(135deg, #0284c7, #0369a1); border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.45); cursor: pointer; display: inline-flex; align-items: center; gap: 10px;">
               <span>📤</span> PDF પસંદ કરો (Upload PDF)
-              <input type="file" id="input-script-pdf-main" accept=".pdf,.pptx,.ppt" style="display: none;" />
+              <input type="file" id="input-script-pdf-main" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx,application/vnd.ms-powerpoint,.ppt" style="display: none;" />
             </label>
             <button id="btn-goto-slides-action" class="btn btn-outline" style="border-color: rgba(255,255,255,0.25); color: #cbd5e1; font-weight: 700; padding: 13px 22px;">
               <span>📑</span> ૨. Slide Prompt જુઓ
@@ -693,7 +693,7 @@ ${slidesBlock}
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <label for="input-script-pdf-change" class="btn btn-outline btn-sm" style="border-color: rgba(56,189,248,0.4); color: #38bdf8; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
               <span>🔄</span> નવી PDF અપલોડ કરો
-              <input type="file" id="input-script-pdf-change" accept=".pdf,.pptx,.ppt" style="display: none;" />
+              <input type="file" id="input-script-pdf-change" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx,application/vnd.ms-powerpoint,.ppt" style="display: none;" />
             </label>
             <button id="btn-toggle-content-summary" class="btn btn-outline btn-sm" style="border-color: rgba(56,189,248,0.4); color: #38bdf8; font-weight: 700;">
               ${showContentSummary ? '▲ સારાંશ છુપાવો' : '▼ કન્ટેન્ટ સારાંશ જુઓ (' + slides.length + ' સ્લાઇડ્સ)'}

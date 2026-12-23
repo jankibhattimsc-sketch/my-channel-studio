@@ -207,6 +207,16 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
     return null;
   }
 
+  function base64DataUrlToUint8Array(dataUrl) {
+    const raw = String(dataUrl || '');
+    const b64 = raw.includes(',') ? raw.split(',')[1] : raw;
+    const binary = atob(b64.replace(/\s/g, ''));
+    const len = binary.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
   let cachedPdfDoc = null;
   async function getLoadedPdfDoc() {
     if (cachedPdfDoc) return cachedPdfDoc;
@@ -214,12 +224,22 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
     try {
       const pdfjs = await getPdfjsLib();
       if (!pdfjs) return null;
-      const docParams = activePresentationRecord?.dataUrl
-        ? { data: atob(activePresentationRecord.dataUrl.split(',')[1] || activePresentationRecord.dataUrl) }
-        : { url: pdfViewUrl };
-      const loadingTask = pdfjs.getDocument(docParams);
-      cachedPdfDoc = await loadingTask.promise;
-      return cachedPdfDoc;
+      // Prefer server URL first (lighter on mobile/tablet memory & works across devices),
+      // fallback to decoded Uint8Array from local dataUrl.
+      if (pdfViewUrl) {
+        try {
+          cachedPdfDoc = await pdfjs.getDocument({ url: pdfViewUrl }).promise;
+          return cachedPdfDoc;
+        } catch (urlErr) {
+          console.warn('[SlideVoiceStudio] PDF URL load failed, falling back to local bytes:', urlErr?.message || urlErr);
+        }
+      }
+      if (activePresentationRecord?.dataUrl) {
+        const bytes = base64DataUrlToUint8Array(activePresentationRecord.dataUrl);
+        cachedPdfDoc = await pdfjs.getDocument({ data: bytes }).promise;
+        return cachedPdfDoc;
+      }
+      return null;
     } catch (e) {
       console.warn('[SlideVoiceStudio] getLoadedPdfDoc error:', e);
       return null;
@@ -266,7 +286,7 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
   }
 
   async function renderPdfSlideImages() {
-    if (!isPdfPresentation || !pdfViewUrl || isPdfPreRendering) return;
+    if (!isPdfPresentation || (!pdfViewUrl && !activePresentationRecord?.dataUrl) || isPdfPreRendering) return;
     isPdfPreRendering = true;
     try {
       const pdfDoc = await getLoadedPdfDoc();
@@ -1369,7 +1389,7 @@ export function mountSlideVoiceStudio(targetContainer, options = {}) {
               </button>
               <label class="btn btn-outline btn-xs" style="cursor: pointer; font-size: 0.75rem; padding: 5px 12px; border-color: #38bdf8; color: #38bdf8; font-weight: 700; margin: 0;">
                 <span>📁</span> ${importedMeta ? 'PDF બદલો' : 'PDF અપલોડ કરો'}
-                <input type="file" id="svr-file-input" accept=".pdf,.pptx,.ppt" style="display: none;" />
+                <input type="file" id="svr-file-input" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx,application/vnd.ms-powerpoint,.ppt" style="display: none;" />
               </label>
               <button type="button" id="svr-btn-jump-to-video" class="btn btn-primary btn-xs" style="background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 800; padding: 5px 14px; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 5px;">
                 <span>🎬</span> ૫. ક્લિપ જોડાણ (Clip Combiner) ➔
